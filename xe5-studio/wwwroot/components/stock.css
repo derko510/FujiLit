@@ -1,0 +1,208 @@
+/* FujiLit world kit: stock tabs, stock tiles, rebate strips. DESIGN.md 7.3.
+   Kit tokens are declared with zero specificity so the shell's :root values always win. */
+:where(:root) {
+  --plate: #d9dbd9;
+  --plate-edge: rgba(255, 255, 255, .7);
+  --rebate: #0b0b0a;
+  --edgeprint: #e8b04a;
+  --engrave: #7a7d78;
+  --scrim: linear-gradient(to top, rgba(0, 0, 0, .6), transparent);
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) {
+    --plate: #232524;
+    --plate-edge: rgba(255, 255, 255, .08);
+    --engrave: #8d908a;
+  }
+}
+:where(:root[data-theme="dark"]) {
+  --plate: #232524;
+  --plate-edge: rgba(255, 255, 255, .08);
+  --engrave: #8d908a;
+}
+
+/* The edge voice: marks only (codes, film-simulation names, slot codes). */
+.fl-edge {
+  font-family: var(--font-edge);
+  font-stretch: 75%;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* ---- Film swatch (stock.tab): the film's box colours as a small two-tone chip ----
+   10x14, radius 2: main colour with the band colour as its right third. A hairline ring
+   keeps near-black stocks (Acros, Monochrome) and pale bands readable on any ground. */
+.fl-stock {
+  --fl-swatch-ring: rgba(0, 0, 0, .22);
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--stock-main) 0 62%, var(--stock-band) 62% 100%);
+  box-shadow: inset 0 0 0 1px var(--fl-swatch-ring);
+  vertical-align: middle;
+  user-select: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .fl-stock { --fl-swatch-ring: rgba(255, 255, 255, .24); }
+}
+:root[data-theme="dark"] .fl-stock,
+.fl-rebate .fl-stock,
+.fl-film.is-overlay .fl-stock { --fl-swatch-ring: rgba(255, 255, 255, .24); }
+.fl-stock.is-unknown { background: transparent; box-shadow: inset 0 0 0 1px currentColor; opacity: .6; }
+/* Old markup that still carries a code child shows only the swatch. */
+.fl-stock-code { display: none; }
+
+/* ---- Film badge (stock.badge): the film-simulation badge from the user's mockup ----
+   A near-black pill in both themes (a canister label, not a themed chip): 23px, one solid swatch
+   8x11 in the film's badge colour, the short name in a bold condensed face at 12px (the type floor, review P2-12), tracked .065em.
+   .is-overlay is the same label over photos, a touch more transparent with a lighter rim. */
+@font-face {
+  font-family: "Badge Condensed";
+  src: local("Arial Narrow Bold"), local("ArialNarrow-Bold");
+  font-weight: 700;
+}
+.fl-film {
+  --fl-film-bg: #151618;
+  --fl-film-line: rgba(255, 255, 255, .17);
+  --fl-film-ink: #f6f3ed;
+  --fl-film-sub: rgba(246, 243, 237, .62);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 23px;
+  padding: 3px 8px 3px 5px;
+  border: 1px solid var(--fl-film-line);
+  border-radius: 999px;
+  background: var(--fl-film-bg);
+  color: var(--fl-film-ink);
+  vertical-align: middle;
+  user-select: none;
+  white-space: nowrap;
+}
+.fl-film.is-overlay {
+  --fl-film-bg: rgba(21, 22, 24, .93);
+  --fl-film-line: rgba(255, 255, 255, .25);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.fl-film-swatch {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 11px;
+  border-radius: 2px;
+  background: var(--stock-swatch, var(--stock-main));
+}
+.fl-film.is-unknown .fl-film-swatch { background: transparent; box-shadow: inset 0 0 0 1px currentColor; opacity: .6; }
+.fl-film-name,
+.fl-film-count {
+  font: 700 var(--text-caption)/1 "Badge Condensed", "Arial Narrow", "Roboto Condensed", var(--font-edge), sans-serif;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+}
+.fl-film-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fl-film-count {
+  flex: none;
+  color: var(--fl-film-sub);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+@media (forced-colors: active) {
+  .fl-film { border-color: CanvasText; }
+  .fl-film-swatch, .fl-stock { forced-color-adjust: none; }
+}
+
+/* ---- Large stock tile: no-photo and failed-photo ---- */
+.fl-stock-tile {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--stock-main);
+  color: var(--stock-ink);
+  border-radius: inherit;
+  user-select: none;
+}
+.fl-stock-tile::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12%;
+  background: var(--stock-band);
+}
+.fl-stock-tile-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  box-sizing: border-box;
+  width: 88%;
+  padding: 0 16px;
+  min-width: 0;
+}
+.fl-stock-tile-code {
+  max-width: 100%;
+  font-family: var(--font-edge);
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: var(--text-large);
+  line-height: var(--lh-large);
+  overflow-wrap: anywhere;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.fl-stock-tile-name {
+  max-width: 100%;
+  font-size: var(--text-name);
+  line-height: var(--lh-name);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fl-stock-tile.is-compact .fl-stock-tile-inner { padding: 0 8px; }
+.fl-stock-tile.is-compact .fl-stock-tile-code { font-size: var(--text-title); line-height: 20px; }
+.fl-stock-tile.is-compact .fl-stock-tile-name { display: none; }
+
+/* ---- Rebate strip: black, amber edge print ---- */
+.fl-rebate {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 0 8px 0 6px;
+  background: var(--rebate);
+  color: var(--edgeprint);
+  border-radius: 0 0 2px 2px;
+  overflow: hidden;
+  user-select: none;
+}
+.fl-rebate.is-round { border-radius: 2px; }
+.fl-rebate.is-square { border-radius: 0; }
+.fl-rebate-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--text-edge);
+  line-height: var(--lh-edge);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-top: 1px;
+}
+.fl-rebate-right {
+  flex: none;
+  font-size: var(--text-edge);
+  line-height: var(--lh-edge);
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}

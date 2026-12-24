@@ -1,0 +1,222 @@
+/* FujiLit — Camera bag (U6). Tokens come from styles.css (DESIGN.md 7.2); the :where(:root) block below only
+   fills in tokens the shell hasn't defined yet. It has zero specificity, so the shell's values always win. */
+:where(:root) {
+  --plate: #d9dbd9; --plate-edge: rgba(255,255,255,.7); --window: #f3f4f3; --grouped: #e9ebe9; --cell: #ffffff;
+  --label: #1a1b1a; --label-2: #5c5f5b; --label-3: #6b6e69; --hairline: rgba(0,0,0,.14);
+  --fill: rgba(0,0,0,.06); --fill-2: rgba(0,0,0,.10); --accent: #0a7d45; --on-accent: #ffffff;
+  --red: #c1272d; --red-text: #c1272d; --orange: #9a5b00; --rebate: #0b0b0a; --edgeprint: #e8b04a; --engrave: #7a7d78;
+  --shadow-float: 0 12px 32px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.08);
+  --ease: cubic-bezier(.2,.8,.2,1); --spring: cubic-bezier(.16,1,.3,1);
+  --titlebar-h: 40px;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root) {
+    --plate: #232524; --plate-edge: rgba(255,255,255,.08); --window: #161716; --grouped: #1d1f1e; --cell: #272928;
+    --label: #ecece8; --label-2: #a9aba6; --label-3: #7f827d; --hairline: rgba(255,255,255,.10);
+    --fill: rgba(255,255,255,.07); --fill-2: rgba(255,255,255,.12); --accent: #35c27a; --on-accent: #0b0b0a;
+    --red: #d93a34; --red-text: #ff6b61; --orange: #f2b33d; --engrave: #8d908a;
+    --shadow-float: 0 12px 32px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.3);
+  }
+}
+
+/* ---------- shared bits (used by bag and load) ---------- */
+.fjb-vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Buttons are the shell's .btn family (styles.css, review P2-8); only our own focus rings and phone sizes live here. */
+.fjb-knurl:focus-visible, .fjb-slot-label:focus-visible, .fjb-pick-slot:focus-visible, .fjb-rv-row:focus-visible,
+.fjb-check:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fjb-bag .btn-plain[hidden] { display: none; }
+.fjb-plan-btn { margin-left: -8px; }
+.fjb-spinner {
+  width: 14px; height: 14px; flex: none; border-radius: 50%;
+  border: 1.6px solid var(--fill-2); border-top-color: var(--label-2);
+  animation: fjb-spin 700ms linear infinite;
+}
+@keyframes fjb-spin { to { transform: rotate(360deg); } }
+
+.fjb-stock {
+  position: relative; display: inline-flex; align-items: center; flex: none;
+  width: 30px; height: 16px; border-radius: 2px; overflow: hidden;
+  background: var(--st-main); color: var(--st-ink);
+}
+.fjb-stock::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 5px; background: var(--st-band); }
+.fjb-stock-code { padding-left: 4px; font: 600 var(--text-caption)/var(--lh-caption) var(--font-edge); font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase; }
+
+.fjb-ph { position: relative; display: inline-block; flex: none; overflow: hidden; border-radius: 2px; background: var(--fill); }
+.fjb-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--dur-base, 200ms) var(--ease); }
+.fjb-ph.loaded img { opacity: 1; }
+.fjb-ph-tile {
+  position: absolute; inset: 0; display: grid; place-items: center; background: var(--st-main, var(--plate));
+  color: var(--st-ink, var(--engrave)); font: 600 var(--text-caption)/1 var(--font-edge); font-stretch: 75%; letter-spacing: .06em;
+}
+.fjb-ph-tile::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 12%; background: var(--st-band, transparent); }
+.fjb-ph-tile span { position: relative; padding-right: 12%; }
+.fjb-ph-row { width: 48px; height: 32px; }
+.fjb-ph-mini { width: 24px; height: 16px; }
+.fjb-ph-mini .fjb-ph-tile span { display: none; }
+.fjb-ph-tile40, .fjb-ph-fill { width: 100%; height: 100%; display: block; border-radius: 0; }
+
+.fjb-verbatim { white-space: pre; overflow: hidden; text-overflow: ellipsis; min-width: 0; user-select: text; }
+.fjb-slot-code { font: 600 var(--text-caption)/14px var(--font-edge); font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase; color: var(--label-3); }
+.fjb-index-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); flex: none; }
+.fjb-slot-engrave { font: 600 var(--text-caption)/1 var(--font-edge); font-stretch: 75%; letter-spacing: .06em; color: var(--engrave); }
+
+.fjb-tag {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 3px; flex: none;
+  font: 500 var(--text-caption)/1 var(--font-ui); color: var(--orange);
+  background: color-mix(in srgb, var(--orange), transparent 88%); border: 1px solid color-mix(in srgb, var(--orange), transparent 55%);
+}
+
+/* ---------- popovers (slot picker, chooser, confirm) ---------- */
+/* The shared .fl-popover skin (styles.css: surface, radius, shadow, border, entrance); only what differs here:
+   fixed above the sheet and the drawer, roomier padding, and a closing fade (review P2-3). */
+.fjb-pop.fl-popover { position: fixed; z-index: 1200; padding: 12px; min-width: 0; font: 400 var(--text-body)/var(--lh-body) var(--font-ui); }
+.fjb-pop.closing { animation: fjb-pop-out var(--dur-fast, 120ms) var(--ease) both; }
+@keyframes fjb-pop-out { to { opacity: 0; transform: scale(.98); } }
+.fjb-pop-title { margin: 0 0 12px; font-weight: 600; }
+.fjb-pop-hint { margin: 12px 0 0; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+
+.fjb-pick-strip { display: grid; grid-template-columns: repeat(7, 44px); gap: 8px; }
+/* Each slot is the shared slot tile (components/slot.js): its own index-dot row above, photo or film colours. */
+.fjb-pick-slot {
+  position: relative; display: grid; justify-items: center; gap: 4px; padding: 0; margin: 0;
+  border: 0; background: transparent; color: var(--label); cursor: pointer; border-radius: 5px; font: inherit;
+}
+.fjb-pick-tile { display: grid; }
+.fjb-pick-tile .fl-slot-tile { transition: box-shadow var(--dur-fast, 150ms) var(--ease), transform var(--dur-fast, 150ms) var(--ease); }
+.fjb-pick-slot:hover .fl-slot-tile { box-shadow: inset 0 1px 0 var(--plate-edge), 0 0 0 1px var(--label-3); }
+.fjb-pick-slot:active .fl-slot-tile { transform: scale(.96); }
+.fjb-pick-slot.current .fl-slot-tile { box-shadow: 0 0 0 2px var(--accent); }
+.fjb-pick-n { font: 600 var(--text-caption)/var(--lh-caption) var(--font-ui); }
+.fjb-pick-face { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 5px; background: var(--plate); }
+
+/* ---------- the bag (inside the shell's drawer #bag-panel; own screen on phone) ---------- */
+.fjb-bag {
+  display: flex; flex-direction: column; height: 100%; min-height: 0;
+  background: var(--grouped); color: var(--label);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui);
+}
+.fjb-bag-head { display: flex; align-items: flex-start; gap: 12px; padding: 24px 16px 12px 24px; }
+.fjb-bag-titles { flex: 1; min-width: 0; }
+.fjb-bag-title { margin: 0; font: 600 var(--text-title)/var(--lh-title) var(--font-display, var(--font-ui)); letter-spacing: -.01em; }
+.fjb-bag-sub { margin: 4px 0 0; color: var(--label-2); }
+.fjb-bag-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 16px; scrollbar-width: thin; scrollbar-color: var(--fill-2) transparent; }
+.fjb-bag-list { display: grid; gap: 8px; }
+.fjb-bag-list.is-dragging .fjb-bag-row:not(.dragging) { transition: transform var(--dur-base, 200ms) var(--ease); }
+
+.fjb-bag-row {
+  position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) 30px; align-items: center; gap: 8px;
+  min-height: 76px; padding: 8px 8px 8px 4px; border-radius: 8px;
+  background: var(--cell); border: 1px solid var(--hairline);
+}
+.fjb-bag-row.dragging, .fjb-bag-row.lifted { z-index: 2; box-shadow: var(--shadow-float); }
+.fjb-bag-row.lifted { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+.fjb-knurl {
+  display: grid; place-items: center; align-self: stretch; width: 24px; padding: 0; border: 0; border-radius: 5px;
+  background: transparent; color: var(--label-3); cursor: grab; touch-action: none;
+}
+.fjb-knurl:hover { color: var(--label-2); background: var(--fill); }
+.fjb-knurl:active { background: var(--fill-2); }
+.fjb-bag-row.dragging .fjb-knurl { cursor: grabbing; }
+
+.fjb-bag-body { display: grid; gap: 6px; min-width: 0; }
+.fjb-bag-line1 { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fjb-slot-label {
+  display: inline-flex; align-items: baseline; gap: 6px; flex: none; height: 28px; padding: 0 8px; margin-left: -2px;
+  border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--label); cursor: pointer; font: inherit;
+  align-items: center;
+}
+.fjb-slot-label:hover { background: var(--fill); border-color: var(--hairline); }
+.fjb-slot-label:active { background: var(--fill-2); }
+.fjb-slot-n { font: 600 var(--text-caption)/var(--lh-caption) var(--font-ui); }
+.fjb-bag-name { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: text; }
+.fjb-bag-replaces { display: flex; align-items: center; gap: 6px; min-width: 0; padding-left: 8px; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+.fjb-bag-rep-word { flex: none; color: var(--label-3); }
+.fjb-bag-rep-muted { color: var(--label-3); }
+.fjb-remove { align-self: start; }
+.fjb-remove:hover { color: var(--red-text); }
+
+.fjb-bag-foot { padding: 12px 24px 24px; border-top: 1px solid var(--hairline); display: grid; gap: 12px; }
+.fjb-bag-foot[hidden] { display: none; }
+.fjb-bag-stay, .fjb-bag-note { margin: 0; color: var(--label-2); }
+.fjb-bag-note { display: flex; align-items: center; gap: 8px; }
+/* Body without slots over USB: a plain note, then one row per sim with Open. */
+.fjb-hand-note { display: grid; gap: 4px; padding: 12px; border-radius: 8px; background: var(--cell); border: 1px solid var(--hairline); color: var(--label-2); }
+.fjb-hand-note p { margin: 0; max-width: 60ch; }
+.fjb-hand-lead { color: var(--label); font-weight: 600; }
+.fjb-hand-actions { display: flex; }
+/* Per-sim fit on this body (the shell's fit()): only when it isn't a plain "loads". */
+.fjb-bag-fit { padding-left: 8px; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--orange); }
+.fjb-bag-row.is-hand .fjb-bag-fit { padding-left: 0; }
+.fjb-bag-row.is-hand { grid-template-columns: minmax(0, 1fr) auto auto; min-height: 56px; padding: 8px 8px 8px 12px; }
+.fjb-bag-row.is-hand .fjb-remove { align-self: center; }
+
+.fjb-bag-warn { margin: 0; color: var(--red-text); }
+.fjb-bag-replaces.is-warn { color: var(--red-text); }
+.fjb-plan-btn { margin-top: 4px; }
+.fjb-bag-back { display: none; }
+
+/* Plan mode: every slot in order; the ones nothing is staged for keep what they have. */
+.fjb-keep-row { background: transparent; border-style: dashed; }
+.fjb-keep-gutter { width: 24px; align-self: stretch; }
+.fjb-slot-label.is-static { cursor: default; }
+.fjb-slot-label.is-static:hover { background: transparent; border-color: transparent; }
+.fjb-bag-name.is-keep { font-weight: 400; color: var(--label-2); }
+.fjb-keep-choose { align-self: center; margin: 0; }
+.fjb-bag.is-plan .fjb-bag-row { grid-template-columns: 24px minmax(0, 1fr) auto; }
+
+.fjb-chooser { width: 300px; max-width: calc(100vw - 16px); }
+.fjb-choose-list { display: grid; gap: 2px; max-height: 320px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--fill-2) transparent; }
+.fjb-choose-item {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 2px 8px; border: 0; border-radius: 5px;
+  background: transparent; color: var(--label); font: 600 var(--text-name)/var(--lh-name) var(--font-ui); text-align: left; cursor: pointer;
+}
+.fjb-choose-item:hover, .fjb-choose-item:focus-visible { background: var(--fill); outline: none; }
+.fjb-choose-item:active { background: var(--fill-2); }
+.fjb-choose-item:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.fjb-choose-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fjb-ph-mini40 { width: 40px; height: 28px; }
+.fjb-chooser .fl-empty.is-inline { margin: 0; }
+.fjb-chooser .fl-empty-text { margin: 0; }
+.fjb-choose-foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--hairline); }
+/* Empty bag: the shared .fl-empty, inline. */
+.fjb-bag-empty.fl-empty { margin: 16px 8px; }
+.fjb-bag-empty .fl-empty-title, .fjb-bag-empty .fl-empty-text { margin: 0; }
+.fjb-bag-empty .fl-empty-text { max-width: 36ch; }
+
+/* Phone: the bag is its own screen */
+@media (max-width: 719px) {
+  .fjb-bag { padding-bottom: env(safe-area-inset-bottom); }
+  .fjb-bag-head { padding: 16px 12px 8px 16px; }
+  /* On phone the title-bar Bag button sits here and closes the bag; it would cover our close button. */
+  .fjb-bag-head > .fjb-bag-close { display: none; }
+  /* A visible way out on the bag's own screen: a 44px Back chevron before the title. */
+  .fjb-bag-head { align-items: center; padding-left: 4px; gap: 4px; }
+  .fjb-bag-head > .fjb-bag-back { display: inline-grid; width: 44px; height: 44px; flex: none; color: var(--label); align-self: flex-start; }
+  .fjb-bag .btn-plain { min-height: 44px; }
+  .fjb-keep-choose { padding: 0 8px; }
+  .fjb-bag.is-plan .fjb-bag-row { grid-template-columns: 8px minmax(0, 1fr) auto; }
+  .fjb-bag.is-plan .fjb-keep-gutter { width: 8px; }
+  .fjb-bag-title { font-size: var(--text-large); line-height: var(--lh-large); font-weight: 700; letter-spacing: -.02em; }
+  .fjb-bag-scroll { padding: 4px 12px 16px; }
+  .fjb-bag-foot { padding: 12px 16px 16px; background: var(--plate); box-shadow: inset 0 1px 0 var(--plate-edge); }
+  .fjb-bag .btn-lg { height: 44px; }
+  .fjb-bag .icon-btn { width: 44px; height: 44px; }
+  .fjb-bag-row { grid-template-columns: 32px minmax(0, 1fr) 44px; }
+  .fjb-knurl { width: 32px; }
+  .fjb-slot-label { height: 44px; min-width: 44px; }
+  .fjb-pick-strip { grid-template-columns: repeat(7, 44px); gap: 4px; }
+  /* The bag is the whole screen here: the floating title-bar cluster (Import, Bag) would sit on top of it, and the
+     Back chevron is the way out (review P2-10). */
+  body:has(#bag-panel .fjb-bag) .titlebar { display: none; }
+  /* The demo strip sits just above the tab bar; keep the Load button clear of it. */
+  .is-demo .fjb-bag { padding-bottom: calc(env(safe-area-inset-bottom) + var(--demo-strip-h, 24px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fjb-bag-list.is-dragging .fjb-bag-row:not(.dragging) { transition: none; }
+  .fjb-pop, .fjb-pop.closing { animation: none; }
+  .fjb-spinner { animation: none; border-top-color: var(--label); }
+  .fjb-pick-slot:active .fl-slot-tile { transform: none; }
+}

@@ -1,0 +1,507 @@
+/* FujiLit screenshot import: drop overlay, reading sheet, review sheet, title bar button.
+   Tokens and sizes from DESIGN.md section 7. Boldness lives in the rebate strip and edge print only. */
+
+/* ------------------------------------------------------------------ title bar button */
+/* The shared .icon-btn (styles.css) carries hover, press, focus and disabled (review round 3, P2-3/P2-5); this only
+   widens it for the "Import" label. Phone: a 44px square, label hidden (review P2-14). */
+.icon-btn.fl-imp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  min-width: var(--hit);
+  padding: 0 10px 0 8px;
+  color: var(--label);
+  font: 500 var(--text-body)/var(--lh-body) var(--font-ui);
+  white-space: nowrap;
+}
+@media (max-width: 1039px) { .fl-imp-btn-label { display: none; } .icon-btn.fl-imp-btn { padding: 0; justify-content: center; } }
+@media (max-width: 719px) { .icon-btn.fl-imp-btn { width: 44px; height: 44px; background: var(--window); } }
+
+/* ------------------------------------------------------------------ shared: rebate strip with edge print */
+.fl-imp-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 22px;
+  padding: 0 8px;
+  background: var(--rebate);
+  border-radius: 0 0 2px 2px;
+  min-width: 0;
+}
+.fl-imp-edge {
+  color: var(--edgeprint);
+  font-size: 12px;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.fl-imp-edge-end { margin-left: auto; flex: none; }
+
+/* ------------------------------------------------------------------ drop overlay */
+.fl-imp-drop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147481500; /* above the connection card and search, below the HUD and drag preview */
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--scrim-sheet);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+  pointer-events: none;
+}
+.fl-imp-drop::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 2px dashed var(--accent);
+  border-radius: 12px;
+}
+.fl-imp-drop.is-on { opacity: 1; }
+.fl-imp-drop-card {
+  position: relative;
+  width: 400px;
+  max-width: 100%;
+  border-radius: 12px;
+  background: var(--rebate);
+  box-shadow: var(--shadow-float);
+  padding: 12px 12px 0;
+  overflow: hidden;
+  transform: translateY(16px) scale(.98);
+  transition: transform var(--dur-slow) var(--spring);
+}
+.fl-imp-drop.is-on .fl-imp-drop-card { transform: none; }
+.fl-imp-drop-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 32px 24px;
+  border-radius: 2px;
+  background: #1a1b1a;
+  color: #ffffff;
+}
+.fl-imp-drop-icon { color: var(--edgeprint); margin-bottom: 4px; }
+.fl-imp-drop-title { font: 600 20px/24px var(--font-display); letter-spacing: -.01em; text-wrap: balance; }
+.fl-imp-drop-sub { font-size: var(--text-body); line-height: var(--lh-body); color: rgba(255, 255, 255, .72); }
+.fl-imp-drop-strip { margin: 0 -12px; border-radius: 0; height: 26px; padding: 0 20px; }
+
+/* ------------------------------------------------------------------ import chooser (Import button, Ctrl+O)
+   One big drop box on a floating card; clicking the box opens File Explorer. Bottom sheet on phone. */
+.fl-imp-chooser {
+  position: fixed;
+  inset: 0;
+  z-index: 2147481200; /* above sheets and the connection card, below the drop overlay and HUD */
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.fl-imp-chooser-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim-sheet);
+  /* The user asked for a softened backdrop here; kept light so the app still reads behind it. */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease);
+}
+.fl-imp-chooser-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 640px;
+  height: min(520px, calc(100vh - 48px));
+  max-width: 100%;
+  border-radius: 12px;
+  background: var(--cell);
+  color: var(--label);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(12px) scale(.96);
+  transition: opacity var(--dur-base) var(--ease), transform var(--dur-slow) var(--spring);
+}
+.fl-imp-chooser.is-open .fl-imp-chooser-scrim { opacity: 1; }
+.fl-imp-chooser.is-open .fl-imp-chooser-card { opacity: 1; transform: none; }
+.fl-imp-chooser.is-closing .fl-imp-chooser-card { transition-duration: var(--dur-fast), var(--dur-base); transition-timing-function: var(--ease); }
+.fl-imp-chooser.is-closing { pointer-events: none; }
+
+.fl-imp-chooser-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 8px 0 24px;
+  border-bottom: 1px solid var(--hairline);
+  flex: none;
+}
+.fl-imp-chooser-title { margin: 0; flex: 1; font: 600 20px/24px var(--font-display); letter-spacing: -.01em; }
+.fl-imp-chooser-x {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--label-2);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.fl-imp-chooser-x:hover { background: var(--fill); color: var(--label); }
+.fl-imp-chooser-x:active { background: var(--fill-2); }
+.fl-imp-chooser-x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The drop box: the whole thing is one button. */
+.fl-imp-zone {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 24px;
+  border: 2px dashed var(--hairline);
+  border-color: color-mix(in srgb, var(--label) 24%, transparent);
+  border-radius: 8px;
+  background: var(--grouped);
+  color: var(--label);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease), transform var(--dur-slow) var(--spring);
+}
+.fl-imp-zone:hover { border-color: color-mix(in srgb, var(--label) 40%, transparent); }
+.fl-imp-zone:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fl-imp-zone-icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--label-2);
+  transition: color var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease), transform var(--dur-slow) var(--spring);
+}
+.fl-imp-zone-title { font: 600 20px/24px var(--font-display); letter-spacing: -.01em; text-wrap: balance; }
+.fl-imp-zone-sub { max-width: 44ch; font-size: var(--text-body); line-height: var(--lh-body); color: var(--label-2); text-wrap: pretty; }
+/* "Select from computer": the shared filled-green .btn (a normal rectangle, review P2-8), drawn as a span
+   because the whole drop zone is the button. */
+.fl-imp-zone-cta.btn { margin-top: 16px; pointer-events: none; }
+.fl-imp-zone:hover .fl-imp-zone-cta { filter: brightness(1.08); }
+/* A file is being dragged over the window while the chooser is open. */
+.fl-imp-zone.is-over {
+  border-color: var(--accent);
+  border-style: solid;
+  background: color-mix(in srgb, var(--accent) 10%, var(--grouped));
+  transform: scale(1.015);
+}
+.fl-imp-zone.is-over .fl-imp-zone-icon {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  transform: translateY(-4px);
+}
+
+.fl-imp-chooser-foot {
+  margin: 0;
+  padding: 12px 24px 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--label-2);
+  text-align: center;
+  flex: none;
+}
+
+/* Phone: a bottom sheet. */
+@media (max-width: 719px) {
+  .fl-imp-chooser { place-items: end stretch; padding: 0; }
+  .fl-imp-chooser-card {
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 48px);
+    border-radius: 12px 12px 0 0;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    opacity: 1;
+    transform: translateY(100%);
+    transition: transform var(--dur-slow) var(--spring);
+  }
+  .fl-imp-chooser.is-closing .fl-imp-chooser-card { transition: transform var(--dur-base) var(--ease); }
+  .fl-imp-chooser-head { height: 56px; padding-left: 16px; }
+  .fl-imp-chooser-head::before { /* grabber */
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: var(--fill-2);
+  }
+  .fl-imp-zone { flex: none; min-height: 300px; margin: 16px 16px 0; }
+  .fl-imp-zone-sub { font-size: var(--text-body); line-height: var(--lh-body); }
+  .fl-imp-zone-cta.btn { height: 44px; }
+  .fl-imp-chooser-foot { display: none; } /* no Win+Shift+S on a phone */
+}
+
+/* ------------------------------------------------------------------ reading sheet */
+.fl-imp { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.fl-imp-scan-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 24px 24px;
+}
+.fl-imp-scan { margin: 0; width: 148px; }
+.fl-imp-scan-frame {
+  position: relative;
+  height: 220px;
+  background: var(--rebate);
+  border-radius: 2px 2px 0 0;
+  overflow: hidden;
+}
+.fl-imp-scan-frame img { width: 100%; height: 100%; object-fit: contain; opacity: .82; }
+.fl-imp-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--edgeprint);
+  animation: fl-imp-scan 1.6s var(--ease) infinite alternate;
+}
+@keyframes fl-imp-scan { from { transform: translateY(0); } to { transform: translateY(218px); } }
+.fl-imp-scan .fl-imp-strip { border-radius: 0 0 2px 2px; }
+.fl-imp-more { align-self: center; }
+@media (prefers-reduced-motion: reduce) {
+  .fl-imp-scan-line { animation: fl-imp-blink 1.2s linear infinite alternate; top: 50%; }
+  .fl-imp-drop-card { transition: none; transform: none; }
+  .fl-imp-chooser-card, .fl-imp-chooser.is-open .fl-imp-chooser-card { transform: none; transition: opacity var(--dur-fast) linear; }
+  .fl-imp-chooser:not(.is-open) .fl-imp-chooser-card { opacity: 0; }
+  .fl-imp-zone, .fl-imp-zone-icon, .fl-imp-zone-cta { transition: border-color var(--dur-fast) linear, background-color var(--dur-fast) linear, color var(--dur-fast) linear; }
+  .fl-imp-zone.is-over, .fl-imp-zone.is-over .fl-imp-zone-icon { transform: none; }
+}
+@keyframes fl-imp-blink { from { opacity: 1; } to { opacity: .2; } }
+
+/* ------------------------------------------------------------------ review sheet */
+@media (min-width: 720px) {
+  .sheet.fl-imp-sheet-review { width: 920px; height: min(760px, calc(100vh - 48px)); }
+}
+.fl-imp-head { flex-direction: row; align-items: flex-start; gap: 16px; }
+.fl-imp-head-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.fl-imp-pager { display: flex; align-items: center; gap: 2px; flex: none; margin-top: -3px; }
+.fl-imp-pager-text { min-width: 52px; text-align: center; font-size: var(--text-body); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--label-2); }
+
+.fl-imp-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  padding: 0 0 0 24px;
+}
+.fl-imp-shotcol { display: flex; flex-direction: column; min-height: 0; padding-bottom: 16px; }
+.fl-imp-shot {
+  flex: 1;
+  min-height: 0;
+  background: var(--rebate);
+  border-radius: 2px 2px 0 0;
+  overflow: hidden;
+}
+.fl-imp-shot img { width: 100%; height: 100%; object-fit: contain; }
+.fl-imp-shotcol .fl-imp-strip .stock-tab, .fl-imp-shotcol .fl-imp-strip > :first-child:not(.fl-imp-edge) { flex: none; }
+
+.fl-imp-pick { display: flex; align-items: center; gap: 12px; padding-top: 12px; }
+.fl-imp-pick-thumb {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 32px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--rebate);
+}
+.fl-imp-pick-thumb img { position: absolute; max-width: none; }
+.fl-imp-pick-thumb img.is-whole { position: static; width: 100%; height: 100%; object-fit: contain; }
+.fl-imp-pick-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.fl-imp-pick-title { font-size: var(--text-body); line-height: var(--lh-body); font-weight: 600; }
+.fl-imp-pick-btn { flex: none; }
+
+.fl-imp-formcol {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 24px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  scrollbar-gutter: stable;
+}
+.fl-imp-form { display: flex; flex-direction: column; gap: 16px; }
+.fl-imp-label-row { display: flex; align-items: center; gap: 8px; }
+.fl-imp-name { height: 36px; font-size: 15px; font-weight: 600; }
+.fl-imp-name[aria-invalid="true"] { border-color: var(--red-text); }
+.fl-imp-notes {
+  height: auto;
+  min-height: 52px;
+  padding: 6px 8px;
+  line-height: 18px;
+  resize: none;
+}
+.fl-imp-notes:focus-visible, .fl-imp-name:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.text-input::placeholder { color: var(--label-3); }
+.fl-imp input, .fl-imp textarea { caret-color: var(--accent); }
+
+.fl-imp-group { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.fl-imp-group-title { font: 600 var(--text-body)/var(--lh-body) var(--font-ui); color: var(--label); }
+.fl-imp-list { border-radius: 8px; background: var(--grouped); overflow: hidden; }
+.fl-imp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 8px 6px 12px;
+}
+.fl-imp-row + .fl-imp-row { border-top: 1px solid var(--hairline); }
+.fl-imp-row.is-low { background: var(--fill); } /* amber stays on the tag itself (DESIGN.md 7.8) */
+.fl-imp-row-label { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.fl-imp-label { font-size: var(--text-body); line-height: var(--lh-body); }
+.fl-imp-row.is-empty .fl-imp-label { color: var(--label-2); }
+
+/* Segmented control: the shared .fl-seg / .fl-seg-btn (styles.css). These are radios, so the chosen one carries
+   aria-checked; it takes the same chosen look as aria-pressed there. */
+.fl-imp-seg { flex: none; }
+.fl-imp-seg .fl-seg-btn { min-width: 52px; padding: 0 10px; }
+.fl-imp-seg .fl-seg-btn[aria-checked="true"] { background: var(--cell); color: var(--label); font-weight: 600; box-shadow: inset 0 0 0 1px var(--hairline); }
+
+/* stepper */
+.fl-imp-step { display: inline-flex; align-items: center; flex: none; gap: 2px; }
+.fl-imp-step-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background: var(--cell);
+  color: var(--label);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.fl-imp-step-btn:hover { background: var(--fill); }
+.fl-imp-step-btn:active { background: var(--fill-2); }
+.fl-imp-step-btn:disabled { opacity: .45; }
+.fl-imp-step-val {
+  min-width: 64px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 5px;
+  text-align: center;
+  font: 500 var(--text-body)/28px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+.fl-imp-row.is-empty .fl-imp-step-val { color: var(--label-3); font-weight: 400; font-size: 12px; }
+.fl-imp-step-val:focus-visible { outline-offset: 0; }
+
+/* select */
+.fl-imp-select-wrap { position: relative; flex: none; display: inline-flex; align-items: center; }
+.fl-imp-select {
+  appearance: none;
+  height: 30px;
+  min-width: 180px;
+  max-width: 220px;
+  padding: 0 28px 0 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background: var(--cell);
+  color: var(--label);
+  font: 500 var(--text-body)/var(--lh-body) var(--font-ui);
+}
+.fl-imp-select:hover { background: var(--fill); }
+.fl-imp-select:focus-visible { outline-offset: 0; }
+.fl-imp-select option { background: var(--cell); color: var(--label); }
+.fl-imp-select-wrap svg { position: absolute; right: 8px; pointer-events: none; color: var(--label-2); }
+.fl-imp-row.is-empty .fl-imp-select { color: var(--label-2); font-weight: 400; }
+
+/* nothing read */
+.fl-imp-unread { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 8px 0 0; max-width: 46ch; }
+.fl-imp-unread-icon { color: var(--label-2); }
+.fl-imp-unread-text { font-size: var(--text-body); line-height: var(--lh-body); color: var(--label-2); }
+
+/* What we read */
+.fl-imp-raw { border-top: 1px solid var(--hairline); padding-top: 4px; }
+.fl-imp-raw-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  list-style: none;
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--label);
+  border-radius: 5px;
+}
+.fl-imp-raw-sum::-webkit-details-marker { display: none; }
+.fl-imp-raw-sum svg { color: var(--label-2); transition: transform var(--dur-base) var(--ease); }
+.fl-imp-raw[open] .fl-imp-raw-sum svg { transform: rotate(180deg); }
+.fl-imp-raw-text {
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--grouped);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--label-2);
+  white-space: pre-wrap;
+  user-select: text;
+}
+
+.fl-imp-foot .btn { min-width: 0; }
+.fl-imp-foot .btn svg { flex: none; }
+.fl-imp-spin { width: 14px; height: 14px; }
+.fl-imp-add.is-in-bag:disabled { opacity: 1; color: var(--label-2); }
+.fl-imp-save:disabled { opacity: 1; color: var(--label-2); }
+.fl-imp-fav { gap: 6px; }
+.fl-imp-fav.is-faved:disabled { opacity: 1; color: var(--label-2); }
+.fl-imp-fav svg.is-on { fill: var(--red-text, var(--red)); stroke: var(--red-text, var(--red)); }
+
+/* One backdrop for the whole import flow (review P2-13): the reading and review sheets soften the app
+   behind them exactly like the chooser does. Scoped to import's own sheets. */
+.sheet-layer:has(.fl-imp-sheet-review, .fl-imp-sheet-reading) .sheet-backdrop {
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ------------------------------------------------------------------ phone: bottom sheet, screenshot on top */
+@media (max-width: 719px) {
+  .sheet.fl-imp-sheet-review { height: 92vh; }
+  .fl-imp-main { display: flex; flex-direction: column; overflow-y: auto; padding: 0 16px; gap: 16px; }
+  .fl-imp-shotcol { flex: none; padding-bottom: 0; }
+  .fl-imp-shot { flex: none; height: 200px; }
+  .fl-imp-formcol { overflow: visible; padding: 0 0 24px; scrollbar-gutter: auto; }
+  .fl-imp-head { padding-left: 16px; padding-right: 16px; }
+  .fl-imp-foot { padding-left: 16px; padding-right: 16px; }
+  .fl-imp-foot .grow { display: none; }
+  .fl-imp-foot .fl-imp-save, .fl-imp-foot .fl-imp-fav, .fl-imp-foot .fl-imp-add { flex: 1; }
+  .fl-imp-label { font-size: var(--text-body); line-height: var(--lh-body); }
+  .fl-imp-row { flex-wrap: wrap; min-height: 52px; }
+  .fl-imp-seg .fl-seg-btn { min-width: 56px; }
+  .fl-imp-step-btn { width: 36px; height: 36px; }
+  .fl-imp-step-val { height: 36px; line-height: 36px; font-size: 15px; }
+  .fl-imp-select { height: 36px; font-size: 15px; min-width: 0; max-width: 100%; }
+  .fl-imp-name { height: 44px; font-size: var(--text-body); }
+  .fl-imp-scan { width: 120px; }
+  .fl-imp-scan-frame { height: 180px; }
+  @keyframes fl-imp-scan { from { transform: translateY(0); } to { transform: translateY(178px); } }
+}

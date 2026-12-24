@@ -1,0 +1,359 @@
+{
+ "ID": 42697,
+ "title": "Fujifilm X-Trans III + X-T3 &amp; X-T30 Film Simulation Recipe: Mystery Chrome",
+ "URL": "https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/",
+ "date": "2022-12-09T18:18:29+00:00",
+ "tags": {
+  "Camera Settings": {
+   "ID": 5189587,
+   "name": "Camera Settings",
+   "slug": "camera-settings",
+   "description": "",
+   "post_count": 227,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:camera-settings",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:camera-settings/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Classic Chrome": {
+   "ID": 71902344,
+   "name": "Classic Chrome",
+   "slug": "classic-chrome",
+   "description": "",
+   "post_count": 94,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Classic Chrome film simulation": {
+   "ID": 304207805,
+   "name": "Classic Chrome film simulation",
+   "slug": "classic-chrome-film-simulation",
+   "description": "",
+   "post_count": 70,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome-film-simulation",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome-film-simulation/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Classic Chrome settings": {
+   "ID": 668168166,
+   "name": "Classic Chrome settings",
+   "slug": "classic-chrome-settings",
+   "description": "",
+   "post_count": 58,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome-settings",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome-settings/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Film Simulation": {
+   "ID": 24761809,
+   "name": "Film Simulation",
+   "slug": "film-simulation",
+   "description": "",
+   "post_count": 779,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Film Simulation recipe": {
+   "ID": 668168168,
+   "name": "Film Simulation recipe",
+   "slug": "film-simulation-recipe",
+   "description": "",
+   "post_count": 766,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-recipe",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-recipe/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Film Simulation Recipes": {
+   "ID": 700781550,
+   "name": "Film Simulation Recipes",
+   "slug": "film-simulation-recipes",
+   "description": "",
+   "post_count": 392,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-recipes",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-recipes/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Film Simulation Settings": {
+   "ID": 646940799,
+   "name": "Film Simulation Settings",
+   "slug": "film-simulation-settings",
+   "description": "",
+   "post_count": 415,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-settings",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-settings/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fuji X Weekly Live": {
+   "ID": 756429796,
+   "name": "Fuji X Weekly Live",
+   "slug": "fuji-x-weekly-live",
+   "description": "",
+   "post_count": 32,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly-live",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly-live/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm": {
+   "ID": 51064,
+   "name": "Fujifilm",
+   "slug": "fujifilm",
+   "description": "",
+   "post_count": 1787,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm blog": {
+   "ID": 333524182,
+   "name": "Fujifilm blog",
+   "slug": "fujifilm-blog",
+   "description": "",
+   "post_count": 1544,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm Blogger": {
+   "ID": 687062553,
+   "name": "Fujifilm Blogger",
+   "slug": "fujifilm-blogger",
+   "description": "",
+   "post_count": 1438,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blogger",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blogger/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm camera blog": {
+   "ID": 670559657,
+   "name": "Fujifilm camera blog",
+   "slug": "fujifilm-camera-blog",
+   "description": "",
+   "post_count": 854,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-camera-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-camera-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm camera settings": {
+   "ID": 669241802,
+   "name": "Fujifilm camera settings",
+   "slug": "fujifilm-camera-settings",
+   "description": "",
+   "post_count": 416,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-camera-settings",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-camera-settings/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm Classic Chrome": {
+   "ID": 693920337,
+   "name": "Fujifilm Classic Chrome",
+   "slug": "fujifilm-classic-chrome",
+   "description": "",
+   "post_count": 36,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-classic-chrome",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-classic-chrome/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm Film Simulation": {
+   "ID": 668168165,
+   "name": "Fujifilm Film Simulation",
+   "slug": "fujifilm-film-simulation",
+   "description": "",
+   "post_count": 701,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-film-simulation",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-film-simulation/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm film simulation recipe": {
+   "ID": 701027598,
+   "name": "Fujifilm film simulation recipe",
+   "slug": "fujifilm-film-simulation-recipe",
+   "description": "",
+   "post_count": 295,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-film-simulation-recipe",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-film-simulation-recipe/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm film simulation settings": {
+   "ID": 669404922,
+   "name": "Fujifilm film simulation settings",
+   "slug": "fujifilm-film-simulation-settings",
+   "description": "",
+   "post_count": 329,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-film-simulation-settings",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-film-simulation-settings/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm Live": {
+   "ID": 726668939,
+   "name": "Fujifilm Live",
+   "slug": "fujifilm-live",
+   "description": "",
+   "post_count": 34,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-live",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-live/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm recipes": {
+   "ID": 703316122,
+   "name": "Fujifilm recipes",
+   "slug": "fujifilm-recipes",
+   "description": "",
+   "post_count": 299,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-recipes",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-recipes/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm x-h1": {
+   "ID": 598245741,
+   "name": "Fujifilm x-h1",
+   "slug": "fujifilm-x-h1",
+   "description": "",
+   "post_count": 18,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-x-h1",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-x-h1/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Photography blog": {
+   "ID": 184994,
+   "name": "Photography blog",
+   "slug": "photography-blog",
+   "description": "",
+   "post_count": 998,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:photography-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:photography-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "SOOC": {
+   "ID": 7763668,
+   "name": "SOOC",
+   "slug": "sooc",
+   "description": "",
+   "post_count": 117,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:sooc",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:sooc/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "SOOC Live": {
+   "ID": 723271326,
+   "name": "SOOC Live",
+   "slug": "sooc-live",
+   "description": "",
+   "post_count": 86,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:sooc-live",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:sooc-live/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Tame Your Fujifilm": {
+   "ID": 720823185,
+   "name": "Tame Your Fujifilm",
+   "slug": "tame-your-fujifilm",
+   "description": "",
+   "post_count": 89,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:tame-your-fujifilm",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:tame-your-fujifilm/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  }
+ },
+ "content": "<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42705\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52552168318_ed21c9f8d1_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552168318_ed21c9f8d1_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52552168318_ed21c9f8d1_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552168318_ed21c9f8d1_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552168318_ed21c9f8d1_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42705\" /><figcaption class=\"wp-element-caption\"><em>Backlit Lightbulbs </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1 &#8211; &#8220;Mystery Chrome&#8221;</figcaption></figure>\n</div>\n\n\n<p class=\"wp-block-paragraph\">During <a rel=\"noreferrer noopener\" href=\"https://youtu.be/pso4qft2StU\" target=\"_blank\">this last <em>SOOC </em>broadcast</a>, we attempted something never done before by anyone ever: create a new <a rel=\"noreferrer noopener\" href=\"https://fujixweekly.com/recipes/\" target=\"_blank\">Film Simulation Recipe</a> live on YouTube (<a rel=\"noreferrer noopener\" href=\"https://youtu.be/pso4qft2StU?t=7759\" target=\"_blank\">which you can find at the 2:09:19 mark</a>, if you missed the show). It was all done randomly. We spun wheels, used random number apps and programs, picked paper out of a hat, conducted a couple polls, and even had a kid pick a number—this recipe was a group effort created by you using chance. A special Thank You to everyone who participated! This was, of course, for fun. I would say that this is the least serious recipe ever to be published on this website, but that doesn&#8217;t mean you can&#8217;t use it for serious photography, because you absolutely can!</p>\n\n\n\n<p class=\"wp-block-paragraph\">After completing the recipe, we took up name suggestions from the audience, and then ran a poll to decide which to go with, and &#8220;Mystery Chrome&#8221; won by a significant margin. The mystery is, perhaps, whether or not this is any good, or if anyone will actually use it—or maybe because it was all a mystery as it was being formed, parameter-by-parameter. We (as in the hosts, the guests, and those in the audience) also programmed this recipe into our cameras right away, and while still broadcasting live, we captured a picture, uploaded it, and shared them in the show (my picture is below). That&#8217;s the power of Fujifilm cameras and Film Simulation Recipes: within minutes of creating a recipe, people can program it into their cameras, capture an image, and share it across the globe—it can be that quick. Amazing!</p>\n\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42699\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551899585_b5a04e03d5_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551899585_b5a04e03d5_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551899585_b5a04e03d5_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551899585_b5a04e03d5_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551899585_b5a04e03d5_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42699\" /><figcaption class=\"wp-element-caption\"><em>Slides</em> &#8211; Buckeye, AZ &#8211; Fujifilm X-H1 &#8211; &#8220;Mystery Chrome&#8221; </figcaption></figure>\n</div>\n\n\n<p class=\"wp-block-paragraph\">Interestingly, this recipe—completely by luck—has a Kodak-like reversal film look, thanks to Classic Chrome, the white balance, and Highlight/Shadow settings. I think it&#8217;s somewhat similar to <a rel=\"noreferrer noopener\" href=\"https://fujixweekly.com/2021/10/12/history-poetry-of-kodachrome/\" target=\"_blank\">Kodachrome</a> 200—it&#8217;s not quite right for that, but certainly in the ballpark, and probably the closest recipe on this website for that film. This is a high-contrast recipe, and is best for use in low-contrast situations or to achieve bold results in mid or high contrast scenarios. It certainly has the potential to be well-liked, but I don&#8217;t suspect it will be anyone&#8217;s go-to recipe for everyday photography.</p>\n\n\n\n<p class=\"wp-block-paragraph\">If it were up to me, I would make one modifications to Mystery Chrome: Noise Reduction to -4 instead of +4. I&#8217;m not a big fan of the in-camera Noise Reduction, and I like to take it all the way down. For internet viewing, and even 8&#8243; x 12&#8243; prints, you&#8217;ll have a hard time even noticing the difference between +4 and -4, but if you zoom in or print larger, it becomes more obvious. Maybe you prefer the increased Noise Reduction; personally, I do not. All of the photos in this article were captured with Noise Reduction set to +4.</p>\n\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42700\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551166917_dca56d4d08_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551166917_dca56d4d08_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551166917_dca56d4d08_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551166917_dca56d4d08_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551166917_dca56d4d08_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42700\" /><figcaption class=\"wp-element-caption\"><em>Twin Flags </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1 &#8211; &#8220;Mystery Chrome&#8221;</figcaption></figure>\n</div>\n\n\n<p class=\"wp-block-paragraph\">This Mystery Chrome Film Simulation Recipe is compatible with all Fujifilm X-Trans III cameras—X-Pro2, X100F, X-E3, X-T2, X-T20, and X-H1—plus the X-T3 and X-T30 by simply setting Color Chrome Effect to Off. For newer X-Trans IV cameras, additionally set Color Chrome FX Blue to Off, Clarity to 0, and choose a Grain size (either Small or Large)—if you use it on X-Trans V cameras, blues will render slightly more deeply. For GFX, shadows will render slightly less dark, which you might actually prefer.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Classic Chrome<br>Dynamic Range: DR400<br>Highlight: +3<br>Shadow: +4<br>Color: 0</strong><br><strong>Color Chrome Effect: N/A (X-Trans III) or Off (X-T3/X-T30)<br>Sharpness: -4<br>Noise Reduction: +4<br>Grain: Strong<br>White Balance: Daylight, +3 Red &amp; -5 Blue<br>ISO: Auto up to ISO 6400<br>Exposure Compensation: +1/3 to +2/3 (typically)</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">Example photographs, all camera-made JPEGs captured using this “Mystery Chrome” Film Simulation Recipe on my Fujifilm X-H1:</p>\n\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42702\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52552100185_58618f861e_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552100185_58618f861e_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52552100185_58618f861e_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552100185_58618f861e_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552100185_58618f861e_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42702\" /><figcaption class=\"wp-element-caption\"><em>Slides Plus Canisters </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42726\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52552097770_92511f1f5a_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552097770_92511f1f5a_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52552097770_92511f1f5a_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552097770_92511f1f5a_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552097770_92511f1f5a_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42726\" /><figcaption class=\"wp-element-caption\"><em>Corvette Abstract </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42703\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551919034_d1f39f42f6_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551919034_d1f39f42f6_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551919034_d1f39f42f6_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551919034_d1f39f42f6_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551919034_d1f39f42f6_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42703\" /><figcaption class=\"wp-element-caption\"><em>Taco Lamp </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42731\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52552166213_a9e1646ba0_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552166213_a9e1646ba0_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52552166213_a9e1646ba0_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552166213_a9e1646ba0_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552166213_a9e1646ba0_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42731\" /><figcaption class=\"wp-element-caption\"><em>Happy Girl </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42704\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52552168338_a695f1671e_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552168338_a695f1671e_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52552168338_a695f1671e_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552168338_a695f1671e_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552168338_a695f1671e_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42704\" /><figcaption class=\"wp-element-caption\"><em>Late Bloomer </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"534\" data-attachment-id=\"42709\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551917989_4ba9e7da7e_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551917989_4ba9e7da7e_c.jpg?fit=799%2C534&amp;ssl=1\" data-orig-size=\"799,534\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551917989_4ba9e7da7e_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551917989_4ba9e7da7e_c.jpg?fit=799%2C534&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551917989_4ba9e7da7e_c.jpg?resize=799%2C534&#038;ssl=1\" alt=\"\" class=\"wp-image-42709\" /><figcaption class=\"wp-element-caption\"><em>Rainbow Trumpets </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42721\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52552167038_e49ccf4362_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167038_e49ccf4362_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52552167038_e49ccf4362_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167038_e49ccf4362_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167038_e49ccf4362_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42721\" /><figcaption class=\"wp-element-caption\"><em>Wren in Rome </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1 </figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42711\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52552167168_4eda41de6e_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167168_4eda41de6e_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52552167168_4eda41de6e_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167168_4eda41de6e_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167168_4eda41de6e_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42711\" /><figcaption class=\"wp-element-caption\"><em>Traffic Flag </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large is-resized\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" data-attachment-id=\"42706\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52552097790_cf228e708c_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552097790_cf228e708c_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52552097790_cf228e708c_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552097790_cf228e708c_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552097790_cf228e708c_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42706\" width=\"799\" height=\"533\" /><figcaption class=\"wp-element-caption\"><em>Pergola Lights</em> &#8211; Buckeye, AZ &#8211; Fujifilm X-H1  </figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"534\" data-attachment-id=\"42708\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551918019_9a81ff33a9_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551918019_9a81ff33a9_c.jpg?fit=799%2C534&amp;ssl=1\" data-orig-size=\"799,534\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551918019_9a81ff33a9_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551918019_9a81ff33a9_c.jpg?fit=799%2C534&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551918019_9a81ff33a9_c.jpg?resize=799%2C534&#038;ssl=1\" alt=\"\" class=\"wp-image-42708\" /><figcaption class=\"wp-element-caption\"><em>Autumn Rainbow </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42714\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551917149_cfc01832e0_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551917149_cfc01832e0_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551917149_cfc01832e0_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551917149_cfc01832e0_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551917149_cfc01832e0_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42714\" /><figcaption class=\"wp-element-caption\"><em>Amber Autumn </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"799\" height=\"533\" data-attachment-id=\"42723\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52552095720_f3b7798c55_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552095720_f3b7798c55_c.jpg?fit=799%2C533&amp;ssl=1\" data-orig-size=\"799,533\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52552095720_f3b7798c55_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552095720_f3b7798c55_c.jpg?fit=799%2C533&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552095720_f3b7798c55_c.jpg?resize=799%2C533&#038;ssl=1\" alt=\"\" class=\"wp-image-42723\" /><figcaption class=\"wp-element-caption\"><em>Brilliant Leaf </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"533\" height=\"799\" data-attachment-id=\"42716\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52552167063_a10750a625_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167063_a10750a625_c.jpg?fit=533%2C799&amp;ssl=1\" data-orig-size=\"533,799\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52552167063_a10750a625_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167063_a10750a625_c.jpg?fit=533%2C799&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167063_a10750a625_c.jpg?resize=533%2C799&#038;ssl=1\" alt=\"\" class=\"wp-image-42716\" /><figcaption class=\"wp-element-caption\"><em>Yellow Tree </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"533\" height=\"799\" data-attachment-id=\"42719\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551166757_18d3699513_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551166757_18d3699513_c.jpg?fit=533%2C799&amp;ssl=1\" data-orig-size=\"533,799\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551166757_18d3699513_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551166757_18d3699513_c.jpg?fit=533%2C799&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551166757_18d3699513_c.jpg?resize=533%2C799&#038;ssl=1\" alt=\"\" class=\"wp-image-42719\" /><figcaption class=\"wp-element-caption\"><em>Bougainvillea &amp; Palm Fronds </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"533\" height=\"799\" data-attachment-id=\"42725\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551165942_dd5d5f1d05_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551165942_dd5d5f1d05_c.jpg?fit=533%2C799&amp;ssl=1\" data-orig-size=\"533,799\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551165942_dd5d5f1d05_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551165942_dd5d5f1d05_c.jpg?fit=533%2C799&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551165942_dd5d5f1d05_c.jpg?resize=533%2C799&#038;ssl=1\" alt=\"\" class=\"wp-image-42725\" /><figcaption class=\"wp-element-caption\"><em>Contrasty Tree </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"533\" height=\"799\" data-attachment-id=\"42718\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551624726_0c8afb3a8c_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551624726_0c8afb3a8c_c.jpg?fit=533%2C799&amp;ssl=1\" data-orig-size=\"533,799\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551624726_0c8afb3a8c_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551624726_0c8afb3a8c_c.jpg?fit=533%2C799&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551624726_0c8afb3a8c_c.jpg?resize=533%2C799&#038;ssl=1\" alt=\"\" class=\"wp-image-42718\" /><figcaption class=\"wp-element-caption\"><em>Saguaro Brothers </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"533\" height=\"799\" data-attachment-id=\"42712\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551624831_da5905c8a0_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551624831_da5905c8a0_c.jpg?fit=533%2C799&amp;ssl=1\" data-orig-size=\"533,799\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551624831_da5905c8a0_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551624831_da5905c8a0_c.jpg?fit=533%2C799&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551624831_da5905c8a0_c.jpg?resize=533%2C799&#038;ssl=1\" alt=\"\" class=\"wp-image-42712\" /><figcaption class=\"wp-element-caption\"><em>Tall Saguaro </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"533\" height=\"799\" data-attachment-id=\"42715\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52552167083_e3c448ebcb_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167083_e3c448ebcb_c.jpg?fit=533%2C799&amp;ssl=1\" data-orig-size=\"533,799\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52552167083_e3c448ebcb_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167083_e3c448ebcb_c.jpg?fit=533%2C799&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52552167083_e3c448ebcb_c.jpg?resize=533%2C799&#038;ssl=1\" alt=\"\" class=\"wp-image-42715\" /><figcaption class=\"wp-element-caption\"><em>Little Cactus </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1 </figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"533\" height=\"799\" data-attachment-id=\"42727\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551165857_843ed1199e_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551165857_843ed1199e_c.jpg?fit=533%2C799&amp;ssl=1\" data-orig-size=\"533,799\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551165857_843ed1199e_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551165857_843ed1199e_c.jpg?fit=533%2C799&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551165857_843ed1199e_c.jpg?resize=533%2C799&#038;ssl=1\" alt=\"\" class=\"wp-image-42727\" /><figcaption class=\"wp-element-caption\"><em>Brixton Boy </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"533\" height=\"799\" data-attachment-id=\"42728\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551623761_c52acd5bf5_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551623761_c52acd5bf5_c.jpg?fit=533%2C799&amp;ssl=1\" data-orig-size=\"533,799\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551623761_c52acd5bf5_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551623761_c52acd5bf5_c.jpg?fit=533%2C799&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551623761_c52acd5bf5_c.jpg?resize=533%2C799&#038;ssl=1\" alt=\"\" class=\"wp-image-42728\" /><figcaption class=\"wp-element-caption\"><em>Out of the Shadows </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"533\" height=\"799\" data-attachment-id=\"42724\" data-permalink=\"https://fujixweekly.com/2022/12/09/fujifilm-x-trans-iii-x-t3-x-t30-film-simulation-recipe-mystery-chrome/52551165982_a2cefeef65_c/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551165982_a2cefeef65_c.jpg?fit=533%2C799&amp;ssl=1\" data-orig-size=\"533,799\" data-comments-opened=\"1\" data-image-meta=\"{&quot;credit&quot;:&quot;RITCHIE ROESCH&quot;,&quot;copyright&quot;:&quot;RITCHIE ROESCH&quot;}\" data-image-title=\"52551165982_a2cefeef65_c\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551165982_a2cefeef65_c.jpg?fit=533%2C799&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2022/12/52551165982_a2cefeef65_c.jpg?resize=533%2C799&#038;ssl=1\" alt=\"\" class=\"wp-image-42724\" /><figcaption class=\"wp-element-caption\"><em>Blending In </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-H1</figcaption></figure>\n</div>\n\n\n<p class=\"wp-block-paragraph\">Find this Film Simulation Recipe and over 250 more on the&nbsp;<a rel=\"noreferrer noopener\" href=\"https://fujixweekly.com/app/\" target=\"_blank\">Fuji X Weekly — Film Recipes App</a>!</p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\"><div class=\"wp-block-image\">\n<figure class=\"aligncenter\"><a href=\"https://play.google.com/store/apps/details?id=com.fujixweekly.FujiXWeekly\" target=\"_blank\" rel=\"noreferrer noopener\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"646\" height=\"250\" data-attachment-id=\"22616\" data-permalink=\"https://fujixweekly.com/2021/03/01/its-here-introducing-the-fuji-x-weekly-film-recipes-app-for-android/img_5106-2/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2021/03/img_5106.jpg?fit=646%2C250&amp;ssl=1\" data-orig-size=\"646,250\" data-comments-opened=\"1\" data-image-meta=\"{&quot;orientation&quot;:&quot;1&quot;}\" data-image-title=\"img_5106\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2021/03/img_5106.jpg?fit=646%2C250&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2021/03/img_5106.jpg?resize=646%2C250&#038;ssl=1\" alt=\"\" class=\"wp-image-22616\" /></a></figure>\n</div></div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\"><div class=\"wp-block-image\">\n<figure class=\"aligncenter\"><a href=\"https://apps.apple.com/us/app/fuji-x-weekly-film-recipes/id1539047257\" target=\"_blank\" rel=\"noreferrer noopener\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"500\" height=\"174\" data-attachment-id=\"20027\" data-permalink=\"https://fujixweekly.com/app/apple-app-store-icon-1/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2020/11/apple-app-store-icon-1.png?fit=500%2C174&amp;ssl=1\" data-orig-size=\"500,174\" data-comments-opened=\"1\" data-image-title=\"apple-app-store-icon-1\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2020/11/apple-app-store-icon-1.png?fit=500%2C174&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2020/11/apple-app-store-icon-1.png?resize=500%2C174&#038;ssl=1\" alt=\"\" class=\"wp-image-20027\" /></a></figure>\n</div></div>\n</div>\n\n\n\n<div class=\"jetpack-simple-payments-wrapper jetpack-simple-payments-13330\"><div class=\"jetpack-simple-payments-product\"><div class=\"jetpack-simple-payments-product-image\"><div class=\"jetpack-simple-payments-image\"><figure><img data-recalc-dims=\"1\" decoding=\"async\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2020/11/50557680816_8cb5645e93_c.jpg?w=1000&#038;ssl=1\" /></figure></div></div><div class=\"jetpack-simple-payments-details\"><div class=\"jetpack-simple-payments-title\"><p>Help Fuji X Weekly</p></div><div class=\"jetpack-simple-payments-description\"><p>Nobody pays me to write the content found on fujixweekly.com. There&#8217;s a real cost to operating and maintaining this site, not to mention all the time that I pour into it. If you appreciated this article, please consider making a one-time gift contribution. Thank you!</p></div><div class=\"jetpack-simple-payments-price\"><p>$2.00</p></div><a class=\"jetpack-simple-payments-purchase\" href=\"https://fujixweekly.com/?p=42697\" target=\"_blank\" rel=\"noopener noreferrer\">Click here to purchase.</a></div></div></div>\n\n\n\n<div style=\"height:30px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n"
+}

@@ -1,0 +1,36 @@
+{
+  "recipes": [
+    {
+      "imageIndex": 0,
+      "name": "Eddy's Point & Shoot",
+      "lowConfidence": ["grainRoughness", "grainSize"],
+      "rawText": "EDDY'S POINT & SHOOT\nFILM SIM: CLASSIC NEGATIVE\nGRAIN: STRONG, LARGE\nCOLOUR CHROME: OFF\nCOLOUR CHROME BLUE: WEAK\nWHITE BALANCE: AUTO R:4 B:-4\nDYNAMIC RANGE: 200\nTONE CURVE: H +1 / S 0\nCOLOUR: +3\nSHARPNESS: -4\nNOISE REDUCTION: -4\nCLARITY: 0\nI USE A TIFFEN BLACK PRO MIST 1/8 FILTER.\nWITHOUT ONE, SET CLARITY TO -3.",
+      "notes": "Shot with a Tiffen Black Pro Mist 1/8 filter. Without one, set clarity to −3.",
+      "recipe": {
+        "filmSim": "Classic Neg.",
+        "monoWC": null,
+        "monoMG": null,
+        "grainRoughness": "Strong",
+        "grainSize": "Large",
+        "colorChrome": "Off",
+        "colorChromeFxBlue": "Weak",
+        "smoothSkin": null,
+        "wbMode": "Auto",
+        "kelvin": null,
+        "wbRed": 4,
+        "wbBlue": -4,
+        "dynamicRange": "DR200",
+        "dRangePriority": null,
+        "highlight": 1,
+        "shadow": 0,
+        "color": 3,
+        "sharpness": -4,
+        "highIsoNR": -4,
+        "clarity": 0,
+        "notes": "Shot with a Tiffen Black Pro Mist 1/8 filter. Without one, set clarity to −3."
+      }
+    }
+  ],
+  "errors": [],
+  "_mockUnreadRawText": "link in bio\nfollow for more\n12.4K\nSave\nShare"
+}

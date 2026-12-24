@@ -1,0 +1,226 @@
+/* FujiLit — Load onto camera (U6): review sheet, progress, the Loaded moment, problems, confirm popover.
+   Shared bits (.fjb-ph, .fjb-tag, .fjb-pop) live in bag.css; buttons are the shell's .btn family; slot tiles are
+   components/slot.css. Sizes come from the type tokens, timings from the duration tokens (styles.css). */
+
+/* The sheet itself: centred 600px dialog; a bottom sheet on phone. The shell owns .sheet; we only size it. */
+.sheet.fjb-load-sheet, .fjb-sheet.fjb-load-sheet {
+  width: min(600px, calc(100vw - 32px)); max-width: 600px; max-height: min(760px, calc(100vh - 64px));
+  padding: 0; overflow: hidden; display: flex; flex-direction: column;
+  background: var(--cell); color: var(--label); border-radius: 12px; box-shadow: var(--shadow-float);
+}
+.fjb-sheet-layer { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; }
+.fjb-sheet-layer[hidden] { display: none; }
+.fjb-sheet-scrim { position: absolute; inset: 0; background: var(--scrim-sheet, rgba(0,0,0,.4)); }
+.fjb-sheet { position: relative; animation: fjb-sheet-in var(--dur-slow, 320ms) var(--spring) both; }
+@keyframes fjb-sheet-in { from { opacity: 0; transform: translateY(16px); } }
+
+.fjb-load { display: flex; flex-direction: column; min-height: 0; max-height: inherit; font: 400 var(--text-body)/var(--lh-body) var(--font-ui); color: var(--label); }
+.fjb-load[aria-busy="true"] { cursor: progress; }
+.fjb-grabber { display: none; }
+.fjb-load-head { padding: 24px 24px 12px; }
+.fjb-load-title { margin: 0; font: 600 var(--text-title)/var(--lh-title) var(--font-display, var(--font-ui)); letter-spacing: -.01em; outline: none; }
+.fjb-load-new, .fjb-load-sub { margin: 4px 0 0; color: var(--label-2); }
+.fjb-load-checking { display: flex; align-items: center; gap: 8px; padding: 8px 24px 32px; color: var(--label-2); }
+.fjb-load-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 24px 16px; display: grid; gap: 16px; align-content: start; scrollbar-width: thin; scrollbar-color: var(--fill-2) transparent; }
+.fjb-load-foot { padding: 16px 24px 24px; border-top: 1px solid var(--hairline); display: grid; gap: 12px; }
+.fjb-load-backup { margin: 0; color: var(--label-2); }
+/* A body FujiLit hasn't loaded onto before: said right above the red button (review P1-2). */
+.fjb-load-backup.is-untried {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start;
+  padding: 10px 12px; border-radius: 8px; border: 1px solid var(--hairline); background: var(--fill); color: var(--label);
+}
+.fjb-load-backup-icon { display: grid; padding-top: 1px; color: var(--label-2); }
+.fjb-load-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fjb-grow { flex: 1; }
+.fjb-sec-title { margin: 0 0 8px; font: 600 var(--text-body)/var(--lh-body) var(--font-ui); }
+
+/* ---------- slot strip (components/slot.js tiles) ---------- */
+.fjb-strip { display: grid; grid-template-columns: repeat(var(--fjb-cols, 7), 56px); gap: 4px; justify-content: start; }
+.fjb-strip-cell { display: grid; justify-items: center; gap: 2px; }
+.fjb-strip-cell .fl-slot { width: 44px; }
+.fjb-strip-n { margin-top: 4px; font: 600 var(--text-caption)/var(--lh-caption) var(--font-ui); color: var(--label); }
+/* Under each tile: "Slot 3", then what happens to it ("Changing", "Loaded", "Differs"…), never the code again. */
+.fjb-strip-state { min-height: 16px; font: 500 var(--text-caption)/var(--lh-caption) var(--font-ui); color: var(--label-2); white-space: nowrap; }
+.fjb-strip-cell.is-target .fjb-strip-state { color: var(--label); }
+.fjb-strip-cell.is-alert .fjb-strip-state { color: var(--red-text); }
+
+/* ---------- notes above the strip: demo, stale read, scope ---------- */
+.fjb-demo {
+  display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 12px; border-radius: 8px;
+  background: var(--rebate); color: var(--white, #ffffff); font-weight: 500;
+}
+.fjb-demo-tag { font: 600 var(--text-caption)/14px var(--font-edge); font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase; color: var(--edgeprint); }
+.fjb-note { margin: 0; color: var(--label-2); }
+.fjb-note.is-alert { color: var(--label); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--hairline); background: var(--fill); }
+
+/* ---------- what is on the camera now ---------- */
+.fjb-now-list { list-style: none; margin: 0; padding: 0; display: grid; border-radius: 8px; background: var(--grouped); border: 1px solid var(--hairline); }
+.fjb-now-list li { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 6px 12px; }
+.fjb-now-list li + li { border-top: 1px solid var(--hairline); }
+.fjb-now-what { flex: 1; white-space: normal; }
+.fjb-now-list li.is-warn .fjb-now-what { color: var(--red-text); font-weight: 500; }
+.fjb-now-list li.is-same .fjb-now-what { color: var(--label-2); }
+.fjb-byhand-why { display: block; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+.fjb-step.partial .fjb-step-mark { border-color: var(--red); background: transparent; }
+
+/* ---------- review rows ---------- */
+.fjb-rv-list { display: grid; border-radius: 8px; background: var(--grouped); border: 1px solid var(--hairline); overflow: hidden; }
+.fjb-rv-item + .fjb-rv-item { border-top: 1px solid var(--hairline); }
+.fjb-rv-row {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) auto 16px; align-items: center; gap: 12px;
+  width: 100%; min-height: 52px; padding: 10px 12px; border: 0; background: transparent; color: var(--label);
+  font: inherit; text-align: left; cursor: pointer; transition: background-color var(--dur-fast, 150ms) var(--ease);
+}
+.fjb-rv-row:hover { background: var(--fill); }
+.fjb-rv-row:active { background: var(--fill-2); }
+.fjb-rv-row:focus-visible { outline-offset: -2px; }
+.fjb-rv-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fjb-rv-text > * { white-space: pre; }
+.fjb-rv-slot { font-weight: 600; }
+.fjb-rv-new { font-weight: 600; white-space: normal; }
+.fjb-rv-count { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); white-space: nowrap; }
+.fjb-rv-chev { color: var(--label-3); display: grid; transition: transform var(--dur-base, 200ms) var(--ease); }
+.fjb-rv-row[aria-expanded="true"] .fjb-rv-chev { transform: rotate(90deg); }
+.fjb-rv-diff { padding: 0 12px 12px 72px; }
+.fjb-rv-diff[hidden] { display: none; }
+
+.fjb-diff { display: grid; }
+.fjb-diff-head, .fjb-diff-row { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; min-height: 28px; }
+.fjb-diff-head { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-3); border-bottom: 1px solid var(--hairline); padding-bottom: 4px; margin-bottom: 4px; }
+.fjb-diff-row + .fjb-diff-row { border-top: 1px solid var(--hairline); }
+.fjb-diff-label { color: var(--label-2); }
+.fjb-diff-now { color: var(--label-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.fjb-diff-now.missing { color: var(--label-3); font-weight: 400; }
+.fjb-diff-after { font-weight: 500; font-variant-numeric: tabular-nums; }
+.fjb-diff-scale { grid-column: 2 / 4; display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+.fjb-diff-was { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fjb-diff-same, .fjb-diff-none { margin: 8px 0 0; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+
+/* the engraved scale, diff mode (fallback when U2's scale isn't there) */
+.fjb-scale { display: inline-flex; align-items: center; gap: 4px; }
+.fjb-scale-svg { display: block; overflow: visible; }
+.fjb-tick { fill: var(--engrave); }
+.fjb-marker-was { fill: none; stroke: var(--label); stroke-width: 1; }
+.fjb-marker-fill, .fjb-marker-dot { fill: var(--red); }
+.fjb-scale-rule { fill: var(--red); opacity: .4; }
+.fjb-marker-new.go { transition: transform var(--dur-slow, 320ms) var(--spring); }
+.fjb-scale-val { width: 36px; text-align: right; font: 500 var(--text-body)/var(--lh-body) var(--font-ui); font-variant-numeric: tabular-nums; }
+
+/* ---------- by hand ---------- */
+.fjb-byhand-sub { margin: -4px 0 8px; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); max-width: 64ch; }
+.fjb-byhand-list { list-style: none; margin: 0; padding: 0; display: grid; border-radius: 8px; background: var(--grouped); border: 1px solid var(--hairline); }
+.fjb-byhand-list li { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 6px 12px; }
+.fjb-byhand-list li + li { border-top: 1px solid var(--hairline); }
+.fjb-byhand-list label { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; cursor: pointer; }
+.fjb-byhand-slot { font-weight: 600; flex: none; min-width: 48px; }
+.fjb-byhand-what { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+.fjb-check { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); flex: none; }
+.fjb-check:checked + label .fjb-byhand-what { color: var(--label-3); text-decoration: line-through; }
+
+/* ---------- progress ---------- */
+.fjb-load-status { margin: 0; font-weight: 600; }
+.fjb-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-radius: 8px; background: var(--grouped); border: 1px solid var(--hairline); }
+.fjb-step { display: grid; grid-template-columns: 16px auto minmax(0, 1fr); gap: 12px; align-items: center; min-height: 36px; padding: 6px 12px; color: var(--label-2); }
+.fjb-step + .fjb-step { border-top: 1px solid var(--hairline); }
+.fjb-step-slot { font-weight: 600; color: var(--label); }
+.fjb-step-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fjb-step-mark { width: 12px; height: 12px; border-radius: 50%; border: 1.6px solid var(--label-3); justify-self: center; }
+.fjb-step.writing .fjb-step-mark { border-color: var(--fill-2); border-top-color: var(--red); animation: fjb-spin 700ms linear infinite; width: 14px; height: 14px; }
+.fjb-step.writing { color: var(--label); }
+.fjb-step.done .fjb-step-mark { border: 0; width: 6px; height: 10px; border-radius: 0; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: translateY(-2px) rotate(45deg); }
+.fjb-step.failed .fjb-step-mark { border-color: var(--red); background: var(--red); }
+
+/* ---------- Loaded ---------- */
+.fjb-loaded-title { display: inline-flex; align-items: center; gap: 8px; }
+.fjb-loaded-check { color: var(--accent); }
+.fjb-loaded-check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.fjb-loaded-check.draw path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--dur-base, 240ms) var(--ease); }
+.fjb-loaded-sub { margin: 4px 0 0; color: var(--label-2); }
+.fjb-undo-status { margin: 0; color: var(--label-2); min-height: 18px; }
+.fjb-undo-status:empty { display: none; }
+.fjb-undo-status.is-error { color: var(--red-text); }
+
+/* The Loaded moment: the new photo, large, on the rebate black, naming its slot. The tiles below turn over first;
+   then each photo turns in on its vertical axis, once. Reduced motion: it fades in. */
+.fjb-hero { display: grid; grid-template-columns: repeat(var(--fjb-hero-n, 1), minmax(0, 1fr)); gap: 12px; perspective: 900px; }
+.fjb-hero-card { margin: 0; display: grid; gap: 8px; min-width: 0; }
+.fjb-hero-ph.fjb-ph { display: block; width: 100%; aspect-ratio: 3 / 2; max-height: 280px; background-color: var(--rebate); border-radius: 2px; }
+.fjb-hero.is-multi .fjb-hero-ph.fjb-ph { max-height: 180px; }
+.fjb-hero-ph .fjb-ph-tile span { font-size: var(--text-large); }
+.fjb-hero-cap { margin: 0; color: var(--label-2); }
+.fjb-hero-name { color: var(--label); font-weight: 600; user-select: text; }
+.fjb-hero.is-turning .fjb-hero-card {
+  transform-origin: 50% 50%; backface-visibility: hidden;
+  animation: fjb-hero-turn var(--dur-slow, 320ms) var(--spring) both;
+  animation-delay: calc(var(--fjb-hero-delay, 0ms) + var(--fjb-hero-i, 0) * 90ms);
+}
+@keyframes fjb-hero-turn { from { transform: rotateY(-90deg); opacity: 0; } 40% { opacity: 1; } }
+
+/* ---------- problems ---------- */
+.fjb-problem {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start;
+  padding: 12px; border-radius: 8px; background: color-mix(in srgb, var(--red), transparent 92%);
+  border: 1px solid color-mix(in srgb, var(--red), transparent 65%);
+}
+.fjb-problem-icon { color: var(--red-text); padding-top: 1px; display: grid; }
+.fjb-problem-lead { margin: 0; font-weight: 500; }
+.fjb-problem-detail { margin: 4px 0 0; color: var(--label-2); }
+.fjb-mm-main { display: grid; gap: 12px; min-width: 0; }
+.fjb-mm-table { display: grid; }
+.fjb-mm-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; min-height: 26px; align-items: center; font-variant-numeric: tabular-nums; }
+.fjb-mm-row + .fjb-mm-row { border-top: 1px solid var(--hairline); }
+.fjb-mm-head { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-3); }
+.fjb-mm-actual { color: var(--red-text); font-weight: 500; }
+.fjb-mm-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-left: -8px; }
+
+/* ---------- confirm popover ---------- */
+.fjb-pop.fjb-confirm { width: 300px; max-width: calc(100vw - 16px); z-index: 1300; }
+.fjb-confirm-q { margin: 0; font-weight: 600; }
+.fjb-confirm-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; color: var(--label-2); }
+.fjb-confirm-list li { display: flex; gap: 8px; min-width: 0; }
+.fjb-confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+/* ---------- phone: bottom sheet with a knurled grabber (body type switches to 16/22 through --text-body) ---------- */
+@media (max-width: 719px) {
+  .sheet.fjb-load-sheet, .fjb-sheet.fjb-load-sheet {
+    width: 100%; max-width: none; max-height: calc(100vh - 24px);
+    margin-top: auto; align-self: end; border-radius: 12px 12px 0 0; padding-bottom: env(safe-area-inset-bottom);
+  }
+  .fjb-sheet-layer { place-items: end stretch; }
+  .fjb-sheet .fjb-grabber {
+    display: block; width: 36px; height: 5px; margin: 8px auto 0; border-radius: 3px; flex: none;
+    background: var(--fill-2); box-shadow: inset 0 0 0 1px var(--hairline);
+  }
+  .fjb-load-head { padding: 12px 16px 8px; }
+  .fjb-load-body { padding: 4px 16px 16px; }
+  .fjb-load-foot { padding: 12px 16px 16px; }
+  .fjb-load-actions .btn-lg { height: 44px; flex: 1; }
+  .fjb-load-actions .fjb-grow { display: none; }
+  /* The one irreversible button gets its own full-width row; Cancel sits under it as a plain button. */
+  .fjb-load-actions.is-review { flex-direction: column-reverse; align-items: stretch; gap: 4px; }
+  .fjb-load-actions.is-review .btn-lg { flex: none; width: 100%; }
+  .fjb-load-actions.is-review .fjb-load-cancel { background: transparent; border-color: transparent; color: var(--accent); }
+  .fjb-rv-row { grid-template-columns: 48px minmax(0, 1fr) 16px; }
+  .fjb-rv-count { display: none; }
+  .fjb-rv-text > * { white-space: normal; }
+  .fjb-rv-diff { padding: 0 12px 12px; }
+  .fjb-diff-head, .fjb-diff-row { grid-template-columns: minmax(96px, 1fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .fjb-diff-scale { grid-column: 1 / 4; flex-wrap: wrap; }
+  /* Seven slots fit 398px: 52px cells, no carousel. */
+  .fjb-strip { gap: 2px; grid-template-columns: repeat(var(--fjb-cols, 7), minmax(0, 52px)); }
+  .fjb-load .btn, .fjb-confirm .btn { min-height: 44px; }
+  .fjb-hero.is-multi { grid-template-columns: 1fr; }
+  .fjb-hero.is-multi .fjb-hero-card { grid-template-columns: 120px minmax(0, 1fr); align-items: center; }
+  .fjb-hero.is-multi .fjb-hero-ph.fjb-ph { max-height: none; }
+  /* The result's actions stack: what to do about the camera first, then Done. */
+  .fjb-load-actions:not(.is-review) .btn-accent { flex-basis: 100%; order: 9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fjb-sheet { animation: none; }
+  .fjb-marker-new.go, .fjb-rv-chev { transition: none; }
+  .fjb-loaded-check path { stroke-dashoffset: 0; }
+  .fjb-step.writing .fjb-step-mark { animation: none; border-top-color: var(--red); }
+  .fjb-hero.is-turning .fjb-hero-card { animation-name: fjb-hero-fade; animation-timing-function: linear; }
+  @keyframes fjb-hero-fade { from { opacity: 0; } }
+}

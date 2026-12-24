@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- FujiLit native window (WebView2) around the xe5-studio local server.
+       Dev (Debug):  starts the server with `dotnet run` on ..\xe5-studio so UI edits in wwwroot show live.
+       Published:    the server assembly is referenced and bundled into this single exe; the window re-launches
+                     itself in server mode (a separate process running the server's own entry point with
+                     headless + parent-pid flags), so a camera/COM crash can't take the window down and the server
+                     keeps its own CLI contract. See ServerHost.cs. -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>false</UseWPF>
+    <RootNamespace>FujiLit.Desktop</RootNamespace>
+    <!-- Must differ from the server's AssemblyName ("FujiLit"); publish.ps1 names the final file dist\FujiLit.exe. -->
+    <AssemblyName>FujiLit.Desktop</AssemblyName>
+    <Product>FujiLit</Product>
+    <AssemblyTitle>FujiLit</AssemblyTitle>
+    <Company>FujiLit</Company>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\FujiLit.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- Same app-level settings as the server: in server mode this runtimeconfig is the one that applies. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <PublishTrimmed>false</PublishTrimmed>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- The server project is an exe that isn't self-contained on its own; it is only used as a library here. -->
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <DebugType>embedded</DebugType>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile Condition="'$(SelfContained)' == 'true'">true</EnableCompressionInSingleFile>
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Same version as the server project so restore stays offline. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+    <EmbeddedResource Include="HostBridge.js" LogicalName="HostBridge.js" />
+    <EmbeddedResource Include="Assets\FujiLit.ico" LogicalName="FujiLit.ico" />
+    <None Remove="Assets\make-icon.ps1" />
+  </ItemGroup>
+
+  <!-- Release only: bundle the server assembly (FujiLit.Server) so the single exe can run it in server mode.
+       Debug doesn't reference it, so building the window never touches xe5-studio\bin (another process may be running
+       the dev server from there); Debug starts the server with dotnet run instead.
+       The server is built into this project's obj folder, away from xe5-studio\bin. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DefineConstants>$(DefineConstants);BUNDLED_SERVER</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <ProjectReference Include="..\xe5-studio\XE5Studio.csproj"
+                      AdditionalProperties="OutDir=$(MSBuildThisFileDirectory)obj\server-build\$(Configuration)\" />
+  </ItemGroup>
+
+  <!-- WinForms only: drop the package's WPF assembly (it drags in a conflicting WindowsBase reference). -->
+  <Target Name="RemoveWebView2Wpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+
+</Project>

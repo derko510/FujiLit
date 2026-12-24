@@ -1,0 +1,157 @@
+{
+  "builtAt": "2026-12-01T05:24:17.943Z",
+  "count": 358,
+  "countsBySource": {
+    "Fuji X Weekly": 358
+  },
+  "added": 0,
+  "duplicatesMerged": 8,
+  "merges": [
+    {
+      "keptId": "fxw-111571",
+      "name": "Fujicolor C200 v2",
+      "mergedIds": [
+        "fxw-24311"
+      ],
+      "urls": [
+        "https://fujixweekly.com/2026/01/19/fujicolor-c200-v2-fujifilm-x100v-x-trans-iv-film-simulation-recipe/",
+        "https://fujixweekly.com/2021/05/13/fujifilm-x-trans-iv-film-simulation-recipe-fujicolor-c200/"
+      ]
+    },
+    {
+      "keptId": "fxw-81095",
+      "name": "Aerochrome v2",
+      "mergedIds": [
+        "fxw-79444"
+      ],
+      "urls": [
+        "https://fujixweekly.com/2024/08/29/aerochrome-v2-fujifilm-x-t4-es-full-spectrum-infrared-film-simulation-recipe/",
+        "https://fujixweekly.com/2024/07/26/aerochrome-v1-fujifilm-x-t4-es-full-spectrum-infrared-film-simulation-recipe/"
+      ]
+    },
+    {
+      "keptId": "fxw-36635",
+      "name": "Faux Classic Chrome",
+      "mergedIds": [
+        "fxw-14152"
+      ],
+      "urls": [
+        "https://fujixweekly.com/2022/07/28/fujifilm-x-trans-i-film-simulation-recipe-faux-classic-chrome/",
+        "https://fujixweekly.com/2020/04/10/classic-chrome-for-those-who-dont-have-it-x-trans-i/"
+      ]
+    },
+    {
+      "keptId": "fxw-28190",
+      "name": "Eterna v3",
+      "mergedIds": [
+        "fxw-8686"
+      ],
+      "urls": [
+        "https://fujixweekly.com/2021/10/31/fujifilm-x-t30-film-simulation-recipe-eterna-v3/",
+        "https://fujixweekly.com/2019/04/12/my-fujifilm-x-t30-eterna-film-simulation-recipe/"
+      ]
+    },
+    {
+      "keptId": "fxw-26574",
+      "name": "Kodak Portra 400 v2",
+      "mergedIds": [
+        "fxw-14721"
+      ],
+      "urls": [
+        "https://fujixweekly.com/2021/08/17/fujifilm-x-t3-x-t30-film-simulation-recipe-kodak-portra-400-v2/",
+        "https://fujixweekly.com/2020/05/10/my-fujifilm-x-t30-kodak-portra-400-film-simulation-recipe/"
+      ]
+    },
+    {
+      "keptId": "fxw-24504",
+      "name": "Kodak Portra 800 v2",
+      "mergedIds": [
+        "fxw-19669"
+      ],
+      "urls": [
+        "https://fujixweekly.com/2021/05/17/fujifilm-x-trans-iv-film-simulation-recipe-kodak-portra-800-v2/",
+        "https://fujixweekly.com/2020/11/03/fujifilm-x100v-film-simulation-recipe-kodak-portra-800/"
+      ]
+    },
+    {
+      "keptId": "fxw-22166",
+      "name": "Velvia v2",
+      "mergedIds": [
+        "fxw-8789"
+      ],
+      "urls": [
+        "https://fujixweekly.com/2021/02/16/fujifilm-x-t30-x-trans-iv-film-simulation-recipe-velvia-v2/",
+        "https://fujixweekly.com/2019/04/25/my-fujifilm-x-t30-velvia-film-simulation-recipe/"
+      ]
+    },
+    {
+      "keptId": "fxw-20866",
+      "name": "Kodak Portra 400 v2",
+      "mergedIds": [
+        "fxw-15654"
+      ],
+      "urls": [
+        "https://fujixweekly.com/2020/12/30/fujifilm-x100v-film-simulation-recipe-kodak-portra-400-v2/",
+        "https://fujixweekly.com/2020/06/10/fujifilm-x100v-film-simulation-kodak-portra-400/"
+      ]
+    }
+  ],
+  "mergedThisRun": 0,
+  "avgImages": 11.8,
+  "candidates": 368,
+  "failureRate": 0.0054,
+  "reviewDuplicates": [
+    {
+      "a": "fxw-26785",
+      "b": "fxw-26243",
+      "names": [
+        "Kodachrome I",
+        "Kodachrome II"
+      ],
+      "filmSim": "Pro Neg. Std"
+    }
+  ],
+  "bySource": {
+    "fxw": {
+      "name": "Fuji X Weekly",
+      "postsFound": 1961,
+      "postsScanned": 0,
+      "parsed": 366,
+      "complete": true,
+      "newestPostDate": "2026-11-24T20:40:05+00:00",
+      "skipped": {},
+      "failures": [
+        {
+          "id": "fxw-52168",
+          "source": "Fuji X Weekly",
+          "title": "Acting Like a Wes Anderson film in Sedona — Fujifilm X-T5 + Vibrant Arizona Recipe",
+          "url": "https://fujixweekly.com/2023/06/21/acting-like-a-wes-anderson-film-in-sedona-fujifilm-x-t5-vibrant-arizona-recipe/",
+          "reason": "labels present but no settings block found"
+        },
+        {
+          "id": "fxw-17882",
+          "source": "Fuji X Weekly",
+          "title": "With Other Film Simulations: Kodachrome 64",
+          "url": "https://fujixweekly.com/2020/09/02/with-other-film-simulations-kodachrome-64/",
+          "reason": "unrecognised film simulation (I’ll start with the Fujifilm X100V Kodachrome 64 film simula)"
+        }
+      ]
+    }
+  },
+  "failures": [
+    {
+      "id": "fxw-52168",
+      "source": "Fuji X Weekly",
+      "title": "Acting Like a Wes Anderson film in Sedona — Fujifilm X-T5 + Vibrant Arizona Recipe",
+      "url": "https://fujixweekly.com/2023/06/21/acting-like-a-wes-anderson-film-in-sedona-fujifilm-x-t5-vibrant-arizona-recipe/",
+      "reason": "labels present but no settings block found"
+    },
+    {
+      "id": "fxw-17882",
+      "source": "Fuji X Weekly",
+      "title": "With Other Film Simulations: Kodachrome 64",
+      "url": "https://fujixweekly.com/2020/09/02/with-other-film-simulations-kodachrome-64/",
+      "reason": "unrecognised film simulation (I’ll start with the Fujifilm X100V Kodachrome 64 film simula)"
+    }
+  ]
+}

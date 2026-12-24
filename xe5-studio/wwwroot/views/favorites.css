@@ -1,0 +1,239 @@
+/* FujiLit — Favorites: the panel My Sims shows under its Favorites filter. Tokens from DESIGN 7.2–7.5 only. Prefix: fv-.
+   Buttons are the shell's .btn / .btn-round, the popover is .fl-popover, the slot face is components/slot.js. */
+
+/* The panel sits inside My Sims, which owns the page frame and the scroller; the dock's bleed matches
+   that frame's inline padding so its sticky band reaches the window edges. */
+.fv {
+  --fv-gutter: var(--page-inline, 32px);
+  --fv-fast: var(--dur-fast, 150ms);
+  --fv-base: var(--dur-base, 200ms);
+  color: var(--label);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui);
+  display: flex;
+  flex-direction: column;
+}
+.fv > * { flex: none; }
+.fv-panel { flex: 1 0 auto; }
+.fv :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fv ::selection { background: var(--accent-30); }
+
+.fv-edge {
+  font-family: var(--font-edge);
+  font-stretch: 75%; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+}
+.fv-verbatim { white-space: pre; user-select: text; }
+.fv-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.fv-lede { margin: 0 0 16px; color: var(--label-2); max-width: 72ch; text-wrap: pretty; }
+.fv-none { margin: 0; color: var(--label-2); }
+.fv-h2 { margin: 0; font: 600 var(--text-lead)/var(--lh-lead) var(--font-ui); }
+
+/* ---------- On your camera (pinned) ---------- */
+.fv-dock {
+  position: sticky; top: 0; z-index: 3;
+  margin: 0 calc(var(--fv-gutter) * -1) 32px;
+  padding: 12px var(--fv-gutter) 16px;
+  background: var(--window);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--fv-fast) var(--ease);
+}
+.fv-dock.is-stuck { border-bottom-color: var(--hairline); }
+.fv-dock-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; min-height: 30px; }
+.fv-dock-meta { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); margin-right: auto; }
+.fv-dock-actions { display: flex; gap: 8px; }
+
+.fv-slots-wrap { position: relative; }
+.fv-slots {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(var(--fv-slots, 7), minmax(0, 1fr)); gap: 8px;
+}
+/* Compact slot (default): the 44px slot tile (photo, film colours or engraved code; its red index dot above it)
+   with Slot n / Cn beside it and the verbatim name below. */
+.fv-slot {
+  position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-areas: "tile meta" "text text"; column-gap: 8px; row-gap: 8px; align-items: end;
+  padding: 8px 12px 12px; border-radius: 8px; border: 1px solid var(--hairline); background: var(--cell); min-width: 0;
+  transition: background-color var(--fv-fast) var(--ease), border-color var(--fv-fast) var(--ease);
+}
+.fv-slot:hover { background: color-mix(in srgb, var(--cell), var(--label) 4%); }
+.fv-slot.is-disabled .fv-slot-media { opacity: .45; }
+.fv-slot-media { grid-area: tile; }
+.fv-slot-media.is-reading .fl-slot-tile { animation: fv-pulse 1.2s ease-in-out infinite; }
+@keyframes fv-pulse { 50% { opacity: .6; } }
+.fv-tile-fallback { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 5px; background: var(--plate); color: var(--engrave); }
+.fv-slot-rebate { display: none; }
+.fv-slot-meta { grid-area: meta; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; padding-bottom: 2px; }
+.fv-slot-text { grid-area: text; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fv-slot-label { font: 600 var(--text-caption)/var(--lh-caption) var(--font-ui); color: var(--label); }
+.fv-slot-code { font-size: var(--text-caption); line-height: 14px; color: var(--label-3); }
+.fv-slot-tag { font: 500 var(--text-caption)/var(--lh-caption) var(--font-ui); color: var(--red-text); }
+.fv-slot-name {
+  font: 500 var(--text-body)/var(--lh-body) var(--font-ui); color: var(--label);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  white-space: pre-wrap; overflow-wrap: anywhere; min-height: calc(var(--lh-body) * 2);
+}
+.fv-slot-name.is-unknown { color: var(--label-3); font-weight: 400; }
+/* The face shows the closest catalog sim: say so, quietly, under the slot's own name. */
+.fv-slot-near { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fv-slot:has(.fv-slot-near) .fv-slot-name { -webkit-line-clamp: 1; min-height: 0; }
+/* While a favorite is in hand, every slot shows itself as a place to drop. */
+.fv-dock.is-target .fv-slot { border-color: var(--hairline); }
+.fv-dock.is-target .fv-slot.is-hover { border-color: var(--accent); background: var(--fill-2); }
+.fv-dock.is-target .fv-slot.is-hover .fl-slot-tile { box-shadow: inset 0 0 0 2px var(--accent); }
+.fv-dock.is-target .fv-slot-act { opacity: 0; }
+
+.fv-slot-act {
+  position: absolute; top: 4px; right: 4px;
+  appearance: none; width: 24px; height: 24px; border-radius: 5px; border: 0; padding: 0;
+  display: grid; place-items: center; background: transparent; color: var(--label-3); cursor: pointer;
+  opacity: 0; transition: opacity var(--fv-fast) var(--ease), background-color var(--fv-fast) var(--ease), color var(--fv-fast) var(--ease), transform var(--fv-fast) var(--ease);
+}
+.fv-slot:hover .fv-slot-act, .fv-slot-act:focus-visible, .fv-slot-act.is-on { opacity: 1; }
+.fv-slot-act:hover { background: var(--fill-2); color: var(--label); }
+.fv-slot-act:active { background: var(--fill-2); transform: scale(var(--press-scale, .97)); }
+.fv-heart-mini.is-on { color: var(--accent); }
+.fv-heart-mini.is-on svg { fill: currentColor; }
+@media (hover: none) { .fv-slot-act { opacity: 1; } }
+
+/* Wide and tall windows: the same slot tile, grown to a 3:2 face across the column, then the rebate strip with
+   the film name, "Slot 3  C3" with the heart, then the name verbatim. No box around it (7.8). Gated on height
+   too, because the dock is sticky and must not eat the grid on a short window. */
+@media (min-width: 1500px) and (min-height: 860px) {
+  .fv-slots { gap: 16px; }
+  .fv-slot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "tile tile" "reb reb" "meta act" "text text";
+    column-gap: 8px; row-gap: 0; align-items: center;
+    padding: 0; border: 0; border-radius: 0; background: transparent;
+  }
+  .fv-slot:hover { background: transparent; }
+  .fv-slot .fl-slot { width: 100%; }
+  .fv-slot .fl-slot-tile { width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 2px 2px 0 0; }
+  .fv-slot .fl-slot-engrave { font-size: var(--text-title); line-height: var(--lh-title); }
+  .fv-slot-rebate { display: flex; grid-area: reb; }
+  .fv-slot-meta { padding: 8px 0 0; gap: 8px; }
+  .fv-slot-act { position: static; grid-area: act; align-self: end; margin-bottom: -4px; }
+  .fv-slot-text { padding-top: 4px; }
+  .fv-slot-name { font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 600; min-height: 0; -webkit-line-clamp: 1; }
+}
+
+.fv-chip {
+  position: absolute; z-index: 2; pointer-events: none;
+  max-width: 240px; padding: 4px 8px; border-radius: 5px;
+  background: var(--rebate); color: #fff; font: 500 var(--text-caption)/var(--lh-caption) var(--font-ui);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: var(--shadow-float);
+}
+.fv-chip-name { color: var(--edgeprint); }
+
+/* ---------- Grid of favorites ---------- */
+.fv-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 32px 16px;
+}
+.fv-card { position: relative; min-width: 0; }
+.fv-card.is-dragging { opacity: .35; }
+.fv-media { position: relative; cursor: grab; }
+.fv-dragging, .fv-dragging * { cursor: grabbing !important; }
+.fv-open {
+  appearance: none; display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none;
+  color: inherit; font: inherit; text-align: left; cursor: inherit; border-radius: 2px;
+  transition: opacity var(--fv-fast) var(--ease);
+}
+.fv-open:active { opacity: .85; }
+.fv-open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fv-photo { display: block; width: 100%; border-radius: 2px 2px 0 0; overflow: hidden; }
+.fv-photo-fallback { aspect-ratio: 3 / 2; background: var(--fill); }
+
+/* Knurled grip: things you can grab (7.6). Shows on hover. */
+.fv-knurl {
+  position: absolute; top: 8px; left: 8px; width: 10px; height: 24px; border-radius: 2px; pointer-events: none;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .85) 0 1px, transparent 1px 3px), rgba(0, 0, 0, .45);
+  opacity: 0; transition: opacity var(--fv-fast) var(--ease);
+}
+.fv-media:hover .fv-knurl { opacity: 1; }
+@media (hover: none) { .fv-knurl { display: none; } }
+
+/* The heart on a favorite's photo: the shell's .btn-round, placed top right. */
+.fv-round { position: absolute; top: 8px; right: 8px; }
+.fv-heart svg { fill: currentColor; }
+
+/* Name and look get the card's full width; Swap into… is its own row beneath them (P2-9). */
+.fv-text { display: flex; flex-direction: column; gap: 0; margin-top: 8px; min-width: 0; }
+.fv-name { font: 600 var(--text-name)/var(--lh-name) var(--font-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: text; }
+.fv-sub { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fv-swap { align-self: stretch; margin-top: 8px; padding: 0 8px 0 12px; gap: 4px; }
+.fv-swap[aria-expanded="true"] { background: var(--fill-2); }
+
+/* ---------- Empty ---------- */
+/* Whole-screen empty: the host takes the rest of the visible height; the shell's .fl-empty sits at its optical centre. */
+.fv-emptyhost {
+  display: flex; flex-direction: column; justify-content: center;
+  flex: 1 0 auto; padding-bottom: min(12vh, 120px);
+}
+.fv-emptyhost[hidden] { display: none; }
+
+/* ---------- Drag preview ---------- */
+.fv-drag {
+  position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none;
+  display: flex; width: 104px; border-radius: 2px; overflow: hidden; background: var(--rebate);
+  box-shadow: var(--shadow-float);
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(0deg) scale(.96);
+  opacity: 0;
+  transition: opacity var(--fv-fast) var(--ease), transform 0ms;
+}
+.fv-drag.is-lifted { opacity: 1; transform: translate(var(--x, 0), var(--y, 0)) rotate(4deg); }
+.fv-drag.is-over { transform: translate(var(--x, 0), var(--y, 0)) rotate(0deg) scale(.9); transition: opacity var(--fv-fast) var(--ease), transform var(--fv-fast) var(--spring); }
+.fv-drag.is-returning { opacity: 0; transform: translate(var(--x, 0), var(--y, 0)) scale(.8); transition: opacity var(--fv-base) var(--ease), transform var(--fv-base) var(--ease); }
+.fv-knurl.is-drag { position: static; flex: none; width: 8px; height: auto; opacity: 1; border-radius: 0; background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .5) 0 1px, transparent 1px 3px), #232524; }
+.fv-drag-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fv-drag-photo { display: grid; place-items: center; width: 96px; height: 64px; overflow: hidden; background: #232524; }
+.fv-drag-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fv-drag .fl-rebate { border-radius: 0; padding-right: 4px; }
+
+/* ---------- Swap into… (inside the shared .fl-popover) ---------- */
+.fl-popover.fv-pop { min-width: 300px; padding: 12px 16px; }
+.fv-pop-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; min-width: 0; }
+.fv-pop-title { margin: 0; font-weight: 600; flex: none; }
+.fv-pop-for { margin: 0; color: var(--label-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.fv-pop .fl-slotstrip { gap: 8px; }
+.fv-pop-hint { margin: 8px 0 0; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); min-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 360px; }
+.fv-pop-slot { color: var(--label); font-weight: 600; }
+.fv-pop-name { color: var(--label); }
+.fv-pop-note { margin: 8px 0 0; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); max-width: 340px; }
+.fv-pop-plain { display: flex; gap: 4px; flex-wrap: wrap; }
+
+/* ---------- Phone (about 430) ---------- */
+@media (max-width: 719px) {
+  /* 44px hit area around the 28px disc (P2-15). */
+  .fv-round { top: 0; right: 0; width: 44px; height: 44px; border: 8px solid transparent; background-clip: padding-box; box-sizing: border-box; }
+  /* On a phone the dock scrolls with the page: seven slots wrap into a grid, so pinned it would cover the favorites. */
+  .fv-dock { position: static; padding-top: 0; padding-bottom: 8px; margin-bottom: 24px; border-bottom: 0; }
+  .fv-dock-head { margin-bottom: 8px; }
+  .fv-dock-actions .btn { height: 44px; }
+  .fv-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .fv-slot {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "tile" "meta" "text";
+    justify-items: center; row-gap: 4px; padding: 8px 4px; text-align: center;
+  }
+  .fv-slot-meta { justify-content: center; padding: 0; }
+  .fv-slot-code, .fv-slot-tag { display: none; }
+  .fv-slot-text { align-items: center; width: 100%; }
+  .fv-slot-name { font-size: var(--text-caption); line-height: var(--lh-caption); -webkit-line-clamp: 1; min-height: 0; max-width: 100%; }
+  .fv-slot-near { display: none; }
+  /* The slot heart keeps its 24px look but takes a 44px hit area (P2-15). */
+  .fv-slot-act { top: -8px; right: -8px; width: 44px; height: 44px; background-clip: content-box; padding: 10px; box-sizing: border-box; }
+  .fv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 8px; }
+  .fv-swap { height: 44px; }
+  .fl-popover.fv-pop { min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fv *, .fv-pop, .fv-drag { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  .fv-drag.is-lifted { transform: translate(var(--x, 0), var(--y, 0)); }
+  .fv-slot-act:active { transform: none; }
+}
+
+/* A body with no custom slots over USB (review P1-1): one honest line where the slot strip would be. */
+.fv-dock.is-byhand .fv-slots { display: block; overflow: visible; }
+.fv-byhand { list-style: none; max-width: 64ch; padding: 4px 0 8px; color: var(--label-2); }
+.fv-byhand strong { color: var(--label); font-weight: 600; }

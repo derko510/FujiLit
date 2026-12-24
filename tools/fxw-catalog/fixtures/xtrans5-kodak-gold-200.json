@@ -1,0 +1,415 @@
+{
+ "ID": 58658,
+ "title": "Kodak Gold 200 — Fujifilm X-T5 (X-Trans V) Film Simulation Recipe",
+ "URL": "https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/",
+ "date": "2023-10-24T18:35:40+00:00",
+ "tags": {
+  "Camera blog": {
+   "ID": 38959472,
+   "name": "Camera blog",
+   "slug": "camera-blog",
+   "description": "",
+   "post_count": 855,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:camera-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:camera-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Camera Settings": {
+   "ID": 5189587,
+   "name": "Camera Settings",
+   "slug": "camera-settings",
+   "description": "",
+   "post_count": 227,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:camera-settings",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:camera-settings/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Classic Chrome": {
+   "ID": 71902344,
+   "name": "Classic Chrome",
+   "slug": "classic-chrome",
+   "description": "",
+   "post_count": 94,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Classic Chrome film simulation": {
+   "ID": 304207805,
+   "name": "Classic Chrome film simulation",
+   "slug": "classic-chrome-film-simulation",
+   "description": "",
+   "post_count": 70,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome-film-simulation",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome-film-simulation/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Classic Chrome settings": {
+   "ID": 668168166,
+   "name": "Classic Chrome settings",
+   "slug": "classic-chrome-settings",
+   "description": "",
+   "post_count": 58,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome-settings",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:classic-chrome-settings/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Film Simulation": {
+   "ID": 24761809,
+   "name": "Film Simulation",
+   "slug": "film-simulation",
+   "description": "",
+   "post_count": 779,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Film Simulation recipe": {
+   "ID": 668168168,
+   "name": "Film Simulation recipe",
+   "slug": "film-simulation-recipe",
+   "description": "",
+   "post_count": 766,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-recipe",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-recipe/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Film Simulation Recipe app": {
+   "ID": 707993561,
+   "name": "Film Simulation Recipe app",
+   "slug": "film-simulation-recipe-app",
+   "description": "",
+   "post_count": 166,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-recipe-app",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-recipe-app/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Film Simulation Recipes": {
+   "ID": 700781550,
+   "name": "Film Simulation Recipes",
+   "slug": "film-simulation-recipes",
+   "description": "",
+   "post_count": 392,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-recipes",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-recipes/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Film Simulation Settings": {
+   "ID": 646940799,
+   "name": "Film Simulation Settings",
+   "slug": "film-simulation-settings",
+   "description": "",
+   "post_count": 415,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-settings",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:film-simulation-settings/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fuji blog": {
+   "ID": 66063020,
+   "name": "Fuji blog",
+   "slug": "fuji-blog",
+   "description": "",
+   "post_count": 563,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fuji Recipes": {
+   "ID": 762019355,
+   "name": "Fuji Recipes",
+   "slug": "fuji-recipes",
+   "description": "",
+   "post_count": 248,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-recipes",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-recipes/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fuji X Weekly": {
+   "ID": 669145153,
+   "name": "Fuji X Weekly",
+   "slug": "fuji-x-weekly",
+   "description": "",
+   "post_count": 1007,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fuji X Weekly app": {
+   "ID": 707993563,
+   "name": "Fuji X Weekly app",
+   "slug": "fuji-x-weekly-app",
+   "description": "",
+   "post_count": 170,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly-app",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly-app/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fuji X Weekly blog": {
+   "ID": 727173989,
+   "name": "Fuji X Weekly blog",
+   "slug": "fuji-x-weekly-blog",
+   "description": "",
+   "post_count": 723,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fuji X Weekly film simulation": {
+   "ID": 712327191,
+   "name": "Fuji X Weekly film simulation",
+   "slug": "fuji-x-weekly-film-simulation",
+   "description": "",
+   "post_count": 335,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly-film-simulation",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly-film-simulation/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm": {
+   "ID": 51064,
+   "name": "Fujifilm",
+   "slug": "fujifilm",
+   "description": "",
+   "post_count": 1787,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm blog": {
+   "ID": 333524182,
+   "name": "Fujifilm blog",
+   "slug": "fujifilm-blog",
+   "description": "",
+   "post_count": 1544,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm Blogger": {
+   "ID": 687062553,
+   "name": "Fujifilm Blogger",
+   "slug": "fujifilm-blogger",
+   "description": "",
+   "post_count": 1438,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blogger",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blogger/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm camera blog": {
+   "ID": 670559657,
+   "name": "Fujifilm camera blog",
+   "slug": "fujifilm-camera-blog",
+   "description": "",
+   "post_count": 854,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-camera-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-camera-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm camera settings": {
+   "ID": 669241802,
+   "name": "Fujifilm camera settings",
+   "slug": "fujifilm-camera-settings",
+   "description": "",
+   "post_count": 416,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-camera-settings",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-camera-settings/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm Classic Chrome": {
+   "ID": 693920337,
+   "name": "Fujifilm Classic Chrome",
+   "slug": "fujifilm-classic-chrome",
+   "description": "",
+   "post_count": 36,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-classic-chrome",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-classic-chrome/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm Film Simulation": {
+   "ID": 668168165,
+   "name": "Fujifilm Film Simulation",
+   "slug": "fujifilm-film-simulation",
+   "description": "",
+   "post_count": 701,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-film-simulation",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-film-simulation/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm settings": {
+   "ID": 668168167,
+   "name": "Fujifilm settings",
+   "slug": "fujifilm-settings",
+   "description": "",
+   "post_count": 88,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-settings",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-settings/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm X-T5": {
+   "ID": 692595637,
+   "name": "Fujifilm X-T5",
+   "slug": "fujifilm-x-t5",
+   "description": "",
+   "post_count": 119,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-x-t5",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-x-t5/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Kodak Gold": {
+   "ID": 6020278,
+   "name": "Kodak Gold",
+   "slug": "kodak-gold",
+   "description": "",
+   "post_count": 5,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:kodak-gold",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:kodak-gold/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Kodak Gold 200": {
+   "ID": 4051693,
+   "name": "Kodak Gold 200",
+   "slug": "kodak-gold-200",
+   "description": "",
+   "post_count": 11,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:kodak-gold-200",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:kodak-gold-200/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Kodak Gold recipe": {
+   "ID": 731480953,
+   "name": "Kodak Gold recipe",
+   "slug": "kodak-gold-recipe",
+   "description": "",
+   "post_count": 3,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:kodak-gold-recipe",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:kodak-gold-recipe/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Photography blog": {
+   "ID": 184994,
+   "name": "Photography blog",
+   "slug": "photography-blog",
+   "description": "",
+   "post_count": 998,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:photography-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:photography-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  }
+ },
+ "content": "<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58681\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53281144780_6a2a8e789c_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281144780_6a2a8e789c_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53281144780_6a2a8e789c_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281144780_6a2a8e789c_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281144780_6a2a8e789c_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58681\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281144780_6a2a8e789c_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281144780_6a2a8e789c_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281144780_6a2a8e789c_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281144780_6a2a8e789c_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281144780_6a2a8e789c_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281144780_6a2a8e789c_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Field of Gold </em>&#8211; Flagstaff, AZ &#8211; Fujifilm X-T5 &#8211; Kodak Gold 200 Recipe</figcaption></figure>\n</div>\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">A favorite Film Simulation for the Fujifilm X-T3 and X-T30, plus X-Trans III cameras, is <a href=\"https://fujixweekly.com/2020/04/16/my-fujifilm-x-t30-kodak-gold-200-film-simulation-recipe/\" target=\"_blank\" rel=\"noreferrer noopener\">Kodak Gold 200</a>. I published this Recipe about two-and-a-half years ago, and have had many requests to adapt it for newer models, something that I just recently got around to doing. I took the opportunity to see if I could improve it, utilizing the options that have come out since. While it is still quite similar to the original, I really like how this Kodak Gold 200 Film Simulation Recipe came out.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Kodak introduced Gold color negative film in 1986, and it is still around today. It was originally called Kodacolor VR-G, then Kodacolor Gold, and finally Gold. It replaced Kodacolor VR, which actually (and interestingly) still exists today as ColorPlus. While the film has been improved a few times over the years, it still looks pretty much the same today as it did in the 1980’s. The film is prone to color shifts, and results can vary significantly depending on how i was shot, developed and printed or scanned. Unfortunately, it&#8217;s not possible to emulate all of the possible aesthetics of Gold in one Recipe, so this is only a facsimile of one particular Kodak Gold 200 look.</p>\n\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"683\" height=\"1024\" data-attachment-id=\"58742\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53207668272_2483658f9d_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668272_2483658f9d_h.jpg?fit=1067%2C1600&amp;ssl=1\" data-orig-size=\"1067,1600\" data-comments-opened=\"1\" data-image-title=\"53207668272_2483658f9d_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668272_2483658f9d_h.jpg?fit=683%2C1024&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668272_2483658f9d_h.jpg?resize=683%2C1024&#038;ssl=1\" alt=\"\" class=\"wp-image-58742\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668272_2483658f9d_h.jpg?resize=683%2C1024&amp;ssl=1 683w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668272_2483658f9d_h.jpg?resize=200%2C300&amp;ssl=1 200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668272_2483658f9d_h.jpg?resize=768%2C1152&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668272_2483658f9d_h.jpg?resize=1024%2C1536&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668272_2483658f9d_h.jpg?w=1067&amp;ssl=1 1067w\" sizes=\"auto, (max-width: 683px) 100vw, 683px\" /><figcaption class=\"wp-element-caption\"><em>Sonoran Saguaro </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-T5 &#8211; Kodak Gold 200 Recipe</figcaption></figure>\n</div>\n\n\n<div style=\"height:20px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">This Kodak Gold 200 Film Simulation Recipe, which will work best in sunny daylight situations, is intended for and is fully compatible with all fifth-generation X-Trans cameras, which (as of this writing) are the X-H2s, X-H2, X-T5, and X-S20 (<a href=\"https://fujixweekly.com/2023/08/07/is-the-fujifilm-x-s20-x-trans-iv-or-x-trans-v/\" data-type=\"post\" data-id=\"55179\" target=\"_blank\" rel=\"noreferrer noopener\">yes, X-S20</a>). Because <a href=\"https://fujixweekly.com/2022/11/25/ive-got-the-fujifilm-x-trans-v-blues/\" data-type=\"post\" data-id=\"41966\" target=\"_blank\" rel=\"noreferrer noopener\">X-Trans V renders blue more deeply on some film simulations</a>, setting Color Chrome FX Blue to Weak (instead of Off) will make this Recipe compatible with newer fourth-generation X-Trans cameras—specifically, the X-T4, X-S10, X-E4, and X-T30 II. This Recipe is not compatible with the X100V and X-Pro3; however, you can either try this one with Highlight set to -2 and Shadow set to +1 (and maybe increase exposure by 1/3 stop), or adapt the old Recipe by selecting Grain size Small, Color Chrome FX Blue Off, and Clarity set to 0. Those with newer GFX cameras can use this Recipe, too, but it will render slightly different (give it a try).</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Film Simulation: Classic Chrome</strong><br><strong>Grain Effect: Strong, Small</strong><br><strong>Color Chrome Effect: Weak</strong><br><strong>Color Chrome FX Blue: Off</strong><br><strong>White Balance: Daylight, +4 Red &amp; -5 Blue<br>Dynamic Range: DR400<br>Highlight: -1.5<br>Shadow: +0.5<br>Color: +3<br>Sharpness: -2</strong><br><strong>High ISO NR: -4<br>Clarity: -2<br>ISO: Auto, up to ISO 6400<br>Exposure Compensation: +2/3 to +1 (typically)</strong></p>\n\n\n\n<p class=\"wp-block-paragraph\">Example photographs, all camera-made JPEGs using this Kodak Gold 200 Film Simulation Recipe on my&nbsp;Fujifilm X-T5:</p>\n\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58672\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53207668327_21d28b82dd_h-1/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668327_21d28b82dd_h-1.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53207668327_21d28b82dd_h-1\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668327_21d28b82dd_h-1.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668327_21d28b82dd_h-1.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58672\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668327_21d28b82dd_h-1.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668327_21d28b82dd_h-1.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668327_21d28b82dd_h-1.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668327_21d28b82dd_h-1.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668327_21d28b82dd_h-1.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207668327_21d28b82dd_h-1.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Evening Hoop </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58671\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53208545321_98c76c7e75_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545321_98c76c7e75_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53208545321_98c76c7e75_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545321_98c76c7e75_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545321_98c76c7e75_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58671\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545321_98c76c7e75_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545321_98c76c7e75_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545321_98c76c7e75_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545321_98c76c7e75_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545321_98c76c7e75_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545321_98c76c7e75_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Jon on the Gold Coast </em>&#8211; Laguna Beach, CA &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58676\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53208543281_36720fc16e_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208543281_36720fc16e_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53208543281_36720fc16e_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208543281_36720fc16e_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208543281_36720fc16e_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58676\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208543281_36720fc16e_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208543281_36720fc16e_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208543281_36720fc16e_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208543281_36720fc16e_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208543281_36720fc16e_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208543281_36720fc16e_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Wave Crashing </em>&#8211; Laguna Beach, CA &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58674\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53207666842_ebc9658615_h-1/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207666842_ebc9658615_h-1.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53207666842_ebc9658615_h-1\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207666842_ebc9658615_h-1.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207666842_ebc9658615_h-1.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58674\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207666842_ebc9658615_h-1.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207666842_ebc9658615_h-1.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207666842_ebc9658615_h-1.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207666842_ebc9658615_h-1.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207666842_ebc9658615_h-1.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53207666842_ebc9658615_h-1.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Rainbows &amp; Palms </em>&#8211; Buena Park, CA &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58666\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53208849158_3536d3a221_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208849158_3536d3a221_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53208849158_3536d3a221_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208849158_3536d3a221_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208849158_3536d3a221_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58666\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208849158_3536d3a221_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208849158_3536d3a221_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208849158_3536d3a221_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208849158_3536d3a221_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208849158_3536d3a221_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208849158_3536d3a221_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Vines &amp; Cage </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"668\" data-attachment-id=\"58684\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53280937778_0d1eebccd3_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280937778_0d1eebccd3_h.jpg?fit=1600%2C1068&amp;ssl=1\" data-orig-size=\"1600,1068\" data-comments-opened=\"1\" data-image-title=\"53280937778_0d1eebccd3_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280937778_0d1eebccd3_h.jpg?fit=1000%2C668&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280937778_0d1eebccd3_h.jpg?resize=1000%2C668&#038;ssl=1\" alt=\"\" class=\"wp-image-58684\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280937778_0d1eebccd3_h.jpg?resize=1024%2C684&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280937778_0d1eebccd3_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280937778_0d1eebccd3_h.jpg?resize=768%2C513&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280937778_0d1eebccd3_h.jpg?resize=1536%2C1025&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280937778_0d1eebccd3_h.jpg?resize=1200%2C801&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280937778_0d1eebccd3_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Trumpet Blossom Day </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58687\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53280940808_88e1d98fea_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280940808_88e1d98fea_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53280940808_88e1d98fea_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280940808_88e1d98fea_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280940808_88e1d98fea_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58687\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280940808_88e1d98fea_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280940808_88e1d98fea_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280940808_88e1d98fea_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280940808_88e1d98fea_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280940808_88e1d98fea_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280940808_88e1d98fea_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Sun Pouring Over Tree Leaves </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"668\" data-attachment-id=\"58664\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53211943144_60f77e4204_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211943144_60f77e4204_h.jpg?fit=1600%2C1068&amp;ssl=1\" data-orig-size=\"1600,1068\" data-comments-opened=\"1\" data-image-title=\"53211943144_60f77e4204_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211943144_60f77e4204_h.jpg?fit=1000%2C668&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211943144_60f77e4204_h.jpg?resize=1000%2C668&#038;ssl=1\" alt=\"\" class=\"wp-image-58664\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211943144_60f77e4204_h.jpg?resize=1024%2C684&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211943144_60f77e4204_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211943144_60f77e4204_h.jpg?resize=768%2C513&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211943144_60f77e4204_h.jpg?resize=1536%2C1025&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211943144_60f77e4204_h.jpg?resize=1200%2C801&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211943144_60f77e4204_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Rays &amp; Leaf</em> &#8211; Buckeye, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58705\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53281291565_04972f5c89_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281291565_04972f5c89_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53281291565_04972f5c89_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281291565_04972f5c89_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281291565_04972f5c89_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58705\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281291565_04972f5c89_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281291565_04972f5c89_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281291565_04972f5c89_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281291565_04972f5c89_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281291565_04972f5c89_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281291565_04972f5c89_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Happy Thoughts </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"683\" height=\"1024\" data-attachment-id=\"58670\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53208545271_05f0d595ea_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545271_05f0d595ea_h.jpg?fit=1067%2C1600&amp;ssl=1\" data-orig-size=\"1067,1600\" data-comments-opened=\"1\" data-image-title=\"53208545271_05f0d595ea_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545271_05f0d595ea_h.jpg?fit=683%2C1024&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545271_05f0d595ea_h.jpg?resize=683%2C1024&#038;ssl=1\" alt=\"\" class=\"wp-image-58670\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545271_05f0d595ea_h.jpg?resize=683%2C1024&amp;ssl=1 683w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545271_05f0d595ea_h.jpg?resize=200%2C300&amp;ssl=1 200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545271_05f0d595ea_h.jpg?resize=768%2C1152&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545271_05f0d595ea_h.jpg?resize=1024%2C1536&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208545271_05f0d595ea_h.jpg?w=1067&amp;ssl=1 1067w\" sizes=\"auto, (max-width: 683px) 100vw, 683px\" /><figcaption class=\"wp-element-caption\"><em>Golden Hour Fountain </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58663\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53208847658_ed827f186a_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208847658_ed827f186a_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53208847658_ed827f186a_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208847658_ed827f186a_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208847658_ed827f186a_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58663\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208847658_ed827f186a_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208847658_ed827f186a_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208847658_ed827f186a_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208847658_ed827f186a_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208847658_ed827f186a_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208847658_ed827f186a_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Golden Bougainvillea </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58661\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53210678507_d9b813afba_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53210678507_d9b813afba_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53210678507_d9b813afba_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53210678507_d9b813afba_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53210678507_d9b813afba_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58661\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53210678507_d9b813afba_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53210678507_d9b813afba_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53210678507_d9b813afba_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53210678507_d9b813afba_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53210678507_d9b813afba_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53210678507_d9b813afba_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Bougainvillea Arm </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"683\" height=\"1024\" data-attachment-id=\"58677\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53209053005_b51cbb7859_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53209053005_b51cbb7859_h.jpg?fit=1067%2C1600&amp;ssl=1\" data-orig-size=\"1067,1600\" data-comments-opened=\"1\" data-image-title=\"53209053005_b51cbb7859_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53209053005_b51cbb7859_h.jpg?fit=683%2C1024&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53209053005_b51cbb7859_h.jpg?resize=683%2C1024&#038;ssl=1\" alt=\"\" class=\"wp-image-58677\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53209053005_b51cbb7859_h.jpg?resize=683%2C1024&amp;ssl=1 683w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53209053005_b51cbb7859_h.jpg?resize=200%2C300&amp;ssl=1 200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53209053005_b51cbb7859_h.jpg?resize=768%2C1152&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53209053005_b51cbb7859_h.jpg?resize=1024%2C1536&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53209053005_b51cbb7859_h.jpg?w=1067&amp;ssl=1 1067w\" sizes=\"auto, (max-width: 683px) 100vw, 683px\" /><figcaption class=\"wp-element-caption\"><em>Mission Inn &amp; Flag </em>&#8211; Riverside, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58702\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53208921789_919d153cb7_h-1/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208921789_919d153cb7_h-1.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53208921789_919d153cb7_h-1\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208921789_919d153cb7_h-1.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208921789_919d153cb7_h-1.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58702\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208921789_919d153cb7_h-1.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208921789_919d153cb7_h-1.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208921789_919d153cb7_h-1.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208921789_919d153cb7_h-1.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208921789_919d153cb7_h-1.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53208921789_919d153cb7_h-1.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Dodge Van Steering Wheel </em>&#8211; Buena Park, CA &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58679\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53211866788_4388c743ab_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211866788_4388c743ab_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53211866788_4388c743ab_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211866788_4388c743ab_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211866788_4388c743ab_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58679\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211866788_4388c743ab_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211866788_4388c743ab_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211866788_4388c743ab_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211866788_4388c743ab_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211866788_4388c743ab_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53211866788_4388c743ab_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Bird on a Twisted Dead Tree </em>&#8211; Buckeye, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58688\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53281032868_37074df4cf_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032868_37074df4cf_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53281032868_37074df4cf_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032868_37074df4cf_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032868_37074df4cf_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58688\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032868_37074df4cf_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032868_37074df4cf_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032868_37074df4cf_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032868_37074df4cf_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032868_37074df4cf_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032868_37074df4cf_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Leaf Alone</em> &#8211; Flagstaff, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58689\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53281034748_8091cd7760_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281034748_8091cd7760_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53281034748_8091cd7760_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281034748_8091cd7760_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281034748_8091cd7760_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58689\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281034748_8091cd7760_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281034748_8091cd7760_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281034748_8091cd7760_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281034748_8091cd7760_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281034748_8091cd7760_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281034748_8091cd7760_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Red Leaves </em>&#8211; Flagstaff, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58693\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53280742071_06912402c0_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280742071_06912402c0_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53280742071_06912402c0_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280742071_06912402c0_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280742071_06912402c0_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58693\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280742071_06912402c0_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280742071_06912402c0_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280742071_06912402c0_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280742071_06912402c0_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280742071_06912402c0_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280742071_06912402c0_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Golden Trees </em>&#8211; Flagstaff, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58691\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53279851117_f4e82f9518_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279851117_f4e82f9518_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53279851117_f4e82f9518_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279851117_f4e82f9518_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279851117_f4e82f9518_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58691\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279851117_f4e82f9518_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279851117_f4e82f9518_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279851117_f4e82f9518_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279851117_f4e82f9518_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279851117_f4e82f9518_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279851117_f4e82f9518_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Yellow Forest </em>&#8211; Flagstaff, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58695\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53281032963_2ec18ba6b3_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032963_2ec18ba6b3_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53281032963_2ec18ba6b3_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032963_2ec18ba6b3_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032963_2ec18ba6b3_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58695\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032963_2ec18ba6b3_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032963_2ec18ba6b3_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032963_2ec18ba6b3_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032963_2ec18ba6b3_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032963_2ec18ba6b3_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53281032963_2ec18ba6b3_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Autumn Woods </em>&#8211; Flagstaff, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58700\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53279815357_ccca182577_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279815357_ccca182577_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53279815357_ccca182577_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279815357_ccca182577_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279815357_ccca182577_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58700\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279815357_ccca182577_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279815357_ccca182577_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279815357_ccca182577_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279815357_ccca182577_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279815357_ccca182577_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53279815357_ccca182577_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Aspen Leaves </em>&#8211; Flagstaff, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58696\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53280976888_d84f1c2f65_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280976888_d84f1c2f65_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53280976888_d84f1c2f65_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280976888_d84f1c2f65_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280976888_d84f1c2f65_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58696\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280976888_d84f1c2f65_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280976888_d84f1c2f65_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280976888_d84f1c2f65_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280976888_d84f1c2f65_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280976888_d84f1c2f65_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280976888_d84f1c2f65_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Golden Aspen </em>&#8211; Flagstaff, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-large\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"667\" data-attachment-id=\"58698\" data-permalink=\"https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/53280960988_32fd9ea226_h/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280960988_32fd9ea226_h.jpg?fit=1600%2C1067&amp;ssl=1\" data-orig-size=\"1600,1067\" data-comments-opened=\"1\" data-image-title=\"53280960988_32fd9ea226_h\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280960988_32fd9ea226_h.jpg?fit=1000%2C667&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280960988_32fd9ea226_h.jpg?resize=1000%2C667&#038;ssl=1\" alt=\"\" class=\"wp-image-58698\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280960988_32fd9ea226_h.jpg?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280960988_32fd9ea226_h.jpg?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280960988_32fd9ea226_h.jpg?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280960988_32fd9ea226_h.jpg?resize=1536%2C1024&amp;ssl=1 1536w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280960988_32fd9ea226_h.jpg?resize=1200%2C800&amp;ssl=1 1200w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2023/10/53280960988_32fd9ea226_h.jpg?w=1600&amp;ssl=1 1600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /><figcaption class=\"wp-element-caption\"><em>Dream </em>&#8211; Flagstaff, AZ &#8211; Fujifilm X-T5</figcaption></figure>\n</div>\n\n\n<div style=\"height:40px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\"><em>This post contains affiliate links, and if you make a purchase using my links I’ll be compensated a small amount for it.</em></p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Fujifilm X-T5</strong> in black:  <strong><a href=\"https://amzn.to/3SXdXxd\" target=\"_blank\" rel=\"noreferrer noopener\">Amazon</a></strong>  <strong><a href=\"https://www.bhphotovideo.com/c/product/1731281-REG/fujifilm_16782301_x_t5_mirrorless_camera_black.html/BI/21517/KBID/25374/DFF/d10-v21-t1-x1202904/SID/DFF\" target=\"_blank\" rel=\"noreferrer noopener\">B&amp;H</a></strong>  <strong><a href=\"https://partner.shopmoment.com/rnVPn5\" target=\"_blank\" rel=\"noreferrer noopener\">Moment</a></strong><br><strong>Fujifilm X-T5</strong> in silver:  <strong><a href=\"https://amzn.to/3TZFoYm\" target=\"_blank\" rel=\"noreferrer noopener\">Amazon</a>  <a href=\"https://www.bhphotovideo.com/c/product/1731282-REG/fujifilm_16782337_x_t5_mirrorless_camera_silver.html/BI/21517/KBID/25374/SID/DFF\" target=\"_blank\" rel=\"noreferrer noopener\">B&amp;H</a></strong>  <strong><a href=\"https://partner.shopmoment.com/e4DW4D\" target=\"_blank\" rel=\"noreferrer noopener\">Moment</a></strong></p>\n\n\n\n<div style=\"height:30px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">Find this <a href=\"https://fujixweekly.com/recipes/\" target=\"_blank\" rel=\"noreferrer noopener\">Film Simulation Recipe</a> and over 300 more on the <a href=\"https://fujixweekly.com/app/\" target=\"_blank\" rel=\"noreferrer noopener\">Fuji X Weekly App</a>! Consider becoming a Patron subscriber to unlock the best App experience and to support Fuji X Weekly.</p>\n\n\n\n<div style=\"height:10px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-8f761849 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\"><div class=\"wp-block-image\">\n<figure class=\"aligncenter is-resized\"><a href=\"https://play.google.com/store/apps/details?id=com.fujixweekly.FujiXWeekly\" target=\"_blank\" rel=\"noreferrer noopener\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"646\" height=\"250\" data-attachment-id=\"22616\" data-permalink=\"https://fujixweekly.com/2021/03/01/its-here-introducing-the-fuji-x-weekly-film-recipes-app-for-android/img_5106-2/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2021/03/img_5106.jpg?fit=646%2C250&amp;ssl=1\" data-orig-size=\"646,250\" data-comments-opened=\"1\" data-image-meta=\"{&quot;orientation&quot;:&quot;1&quot;}\" data-image-title=\"img_5106\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2021/03/img_5106.jpg?fit=646%2C250&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2021/03/img_5106.jpg?resize=646%2C250&#038;ssl=1\" alt=\"\" class=\"wp-image-22616\" style=\"width:undefinedpx\"/></a></figure>\n</div></div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\"><div class=\"wp-block-image\">\n<figure class=\"aligncenter\"><a href=\"https://apps.apple.com/us/app/fuji-x-weekly-film-recipes/id1539047257\" target=\"_blank\" rel=\"noreferrer noopener\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"500\" height=\"174\" data-attachment-id=\"20027\" data-permalink=\"https://fujixweekly.com/app/apple-app-store-icon-1/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2020/11/apple-app-store-icon-1.png?fit=500%2C174&amp;ssl=1\" data-orig-size=\"500,174\" data-comments-opened=\"1\" data-image-title=\"apple-app-store-icon-1\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2020/11/apple-app-store-icon-1.png?fit=500%2C174&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2020/11/apple-app-store-icon-1.png?resize=500%2C174&#038;ssl=1\" alt=\"\" class=\"wp-image-20027\" style=\"object-fit:cover\"/></a></figure>\n</div></div>\n</div>\n\n\n\n<div style=\"height:50px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<div class=\"jetpack-simple-payments-wrapper jetpack-simple-payments-12984\"><div class=\"jetpack-simple-payments-product\"><div class=\"jetpack-simple-payments-product-image\"><div class=\"jetpack-simple-payments-image\"><figure><img data-recalc-dims=\"1\" decoding=\"async\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2020/10/50420721321_913cb090ac_c.jpg?w=1000&#038;ssl=1\"/></figure></div></div><div class=\"jetpack-simple-payments-details\"><div class=\"jetpack-simple-payments-title\"><p>Help Support Fuji X Weekly!</p></div><div class=\"jetpack-simple-payments-description\"><p>Nobody pays me to write the content found on the Fuji X Weekly blog. There’s a real cost to running this website. I also put a lot of my own time into writing the posts. If you’ve found something on Fuji X Weekly helpful to you and you’d like to give back, this is a good place to do it. You can donate to this blog using PayPal by clicking below. I appreciate it! Thank you for your support! Please do not feel obligated to give, but do so only if you want to.</p></div><div class=\"jetpack-simple-payments-price\"><p>$5.00</p></div><a class=\"jetpack-simple-payments-purchase\" href=\"https://fujixweekly.com/?p=58658\" target=\"_blank\" rel=\"noopener noreferrer\">Click here to purchase.</a></div></div></div>\n\n\n\n<div style=\"height:50px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n"
+}

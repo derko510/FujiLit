@@ -1,0 +1,192 @@
+/* FujiLit — My Sims (U7), plus the small kit shared with My Camera (.u7-*: type, rebate, photo, stock tile,
+   empty, the Put back popover's title and message). Buttons are the shell's .btn / .btn-round, popovers .fl-popover,
+   empty lines .fl-empty. Tokens from DESIGN 7.2 to 7.5; stock colours arrive as --tab-main / --tab-band / --tab-ink. */
+
+.u7-view {
+  --u7-fast: var(--dur-fast, 150ms);
+  --u7-base: var(--dur-base, 200ms);
+  /* The view is the full-bleed scroller; content is inset by the shell's page frame (styles.css). */
+  padding: var(--page-top, 32px) var(--page-inline, 32px) 48px;
+  color: var(--label);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui);
+  /* A column that fills the visible height, so whole-screen states can centre in what's left under the header. */
+  display: flex;
+  flex-direction: column;
+}
+.u7-view > * { flex: none; }
+@media (max-width: 719px) { .u7-view { padding-bottom: 32px; } }
+
+.u7-view :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Type ---------- */
+.u7-title { margin: 0; font: 700 var(--text-large)/var(--lh-large) var(--font-display); letter-spacing: -0.02em; }
+.u7-h2 { margin: 0; font: 600 var(--text-title)/var(--lh-title) var(--font-display); letter-spacing: -0.01em; }
+.u7-h3 { margin: 0 0 8px; font: 600 var(--text-body)/var(--lh-body) var(--font-ui); color: var(--label-2); }
+.u7-caption { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+.u7-edge {
+  font-family: var(--font-edge); font-stretch: 75%; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+/* Engraved slot code (My Camera's unread slot). */
+.u7-engrave {
+  color: var(--engrave); font-family: var(--font-edge); font-stretch: 75%; font-weight: 600;
+  letter-spacing: 0.06em; font-size: var(--text-caption); line-height: 14px;
+}
+.u7-verbatim { white-space: pre; overflow: hidden; text-overflow: ellipsis; user-select: text; }
+/* Fallback only, when the shell's emptyState() is missing. */
+.u7-inline-empty { margin: 0 0 12px; color: var(--label-2); max-width: 60ch; }
+
+/* ---------- Header + toolbar ---------- */
+.u7-head { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+.u7-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+/* The count reads with the filter it describes, not across the page from it. */
+.u7-count { padding-left: 4px; font-variant-numeric: tabular-nums; }
+
+/* The tabs are the shell's one segmented control (.fl-seg / .fl-seg-btn); only the scroll and the count are local. */
+.u7-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.u7-seg-btn { gap: 8px; }
+.u7-seg-count { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); font-variant-numeric: tabular-nums; font-weight: 400; }
+
+.u7-search {
+  position: relative; display: inline-flex; align-items: center; gap: 8px;
+  height: 30px; padding: 0 12px; border-radius: 5px; background: var(--fill);
+  color: var(--label-3); width: 240px; max-width: 100%;
+}
+.u7-search:focus-within { outline: 2px solid var(--accent); outline-offset: 0; }
+.u7-search-input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--label);
+  font: inherit; caret-color: var(--accent);
+}
+.u7-search-input::placeholder { color: var(--label-3); }
+.u7-search-input::-webkit-search-cancel-button { cursor: pointer; }
+
+/* ---------- Round photo buttons (.btn-round, pressed and disabled from the shell) on a card ---------- */
+.u7-round.is-on, .u7-round.is-on:disabled { background: var(--accent); color: var(--on-accent); opacity: 1; }
+.u7-round-remove:hover { color: #ff8f86; } /* the dark-theme red text: it always sits on a dark round */
+
+/* ---------- Stock tab, rebate strip, photo ---------- */
+.u7-tab {
+  flex: none; display: inline-flex; align-items: center; justify-content: flex-start;
+  width: 30px; height: 16px; border-radius: 2px; padding-left: 4px; box-sizing: border-box;
+  background: var(--tab-main); box-shadow: inset -5px 0 0 var(--tab-band);
+  color: var(--tab-ink); font-family: var(--font-edge); font-stretch: 75%; font-weight: 600;
+  font-size: var(--text-caption); line-height: 16px; letter-spacing: 0.06em;
+}
+.u7-rebate {
+  display: flex; align-items: center; gap: 8px; height: 22px; padding: 0 4px;
+  background: var(--rebate); border-radius: 0 0 2px 2px; min-width: 0;
+}
+.u7-rebate-name, .u7-rebate-right {
+  color: var(--edgeprint); font-family: var(--font-edge); font-stretch: 75%; font-weight: 600;
+  font-size: var(--text-caption); line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.u7-rebate-right { margin-left: auto; flex: none; }
+
+.u7-photo {
+  position: relative; overflow: hidden; border-radius: 2px 2px 0 0; background: var(--fill);
+  width: 100%;
+}
+.u7-photo-32 { aspect-ratio: 3 / 2; }
+.u7-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  opacity: 0; transition: opacity var(--u7-base, 200ms) var(--ease); user-select: none; -webkit-user-drag: none;
+}
+.u7-photo img.is-in { opacity: 1; }
+.u7-stocktile {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+  padding: 0 calc(12% + 12px) 0 16px; gap: 4px;
+  background: var(--tab-main);
+  color: var(--tab-ink);
+}
+.u7-stocktile::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 12%; background: var(--tab-band); }
+.u7-stocktile-code {
+  font-family: var(--font-edge); font-stretch: 75%; font-weight: 600; letter-spacing: 0.06em;
+  font-size: var(--text-large); line-height: var(--lh-large);
+}
+.u7-stocktile-name { font: 600 var(--text-name)/var(--lh-name) var(--font-ui); white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Card grid (per sim) ---------- */
+.u7-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
+  column-gap: 16px; row-gap: 32px;
+}
+@media (max-width: 719px) { .u7-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; row-gap: 24px; } }
+
+.u7-card { min-width: 0; transition: opacity var(--u7-fast) var(--ease); }
+.u7-card.is-removing { opacity: .4; pointer-events: none; }
+.u7-card-media { position: relative; }
+.u7-card-open {
+  appearance: none; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: 2px 2px 0 0; color: inherit; text-align: left; font: inherit;
+  transition: opacity var(--dur-fast, 150ms) var(--ease);
+}
+.u7-card-open:active { opacity: .85; }
+.u7-card-actions {
+  position: absolute; right: 8px; bottom: 8px; display: flex; gap: 8px;
+  opacity: 0; transition: opacity var(--u7-fast) var(--ease);
+}
+.u7-card:hover .u7-card-actions, .u7-card:focus-within .u7-card-actions { opacity: 1; }
+@media (hover: none) { .u7-card-actions { opacity: 1; } }
+/* The heart: always visible at the top right, since it is how a sim is kept (green and filled once kept). */
+.u7-card-heart { position: absolute; top: 8px; right: 8px; }
+.u7-round.u7-heart[aria-pressed="true"], .u7-round.u7-heart[aria-pressed="true"]:hover { color: var(--accent); }
+.u7-round.u7-heart svg path { transition: fill var(--u7-fast) var(--ease); }
+.u7-round.u7-heart[aria-pressed="true"] svg path { fill: currentColor; }
+@media (max-width: 719px) {
+  /* 44px hit area around a 28px disc (P2-15). */
+  .u7-card-heart { top: 0; right: 0; }
+  .u7-card-heart .btn-round { width: 44px; height: 44px; border: 8px solid transparent; background-clip: padding-box; box-sizing: border-box; }
+}
+.u7-favhost { display: flex; flex-direction: column; flex: 1 0 auto; }
+.u7-card-slot {
+  position: absolute; left: 8px; bottom: 8px; height: 18px; padding: 0 4px; border-radius: 3px;
+  background: var(--rebate); color: var(--edgeprint); font-size: var(--text-caption); line-height: 18px;
+}
+.u7-card-name { margin: 8px 0 0; font: 600 var(--text-name)/var(--lh-name) var(--font-ui); }
+.u7-card-sub { margin: 0; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 719px) {
+  .u7-seg-btn { height: 40px; }
+  .u7-search { height: 44px; width: 100%; }
+}
+
+/* Skeleton */
+.u7-skel .u7-photo, .u7-skel-bar { animation: u7-pulse 1.2s ease-in-out infinite alternate; }
+.u7-skel-bar { height: 12px; border-radius: 3px; background: var(--fill); margin-top: 8px; width: 70%; }
+.u7-skel-bar.is-short { width: 45%; margin-top: 4px; }
+@keyframes u7-pulse { from { opacity: 1; } to { opacity: .6; } }
+
+/* Whole-screen empty: the host takes the rest of the visible height and the block sits at its optical
+   centre (a little above true centre, which the bottom padding buys). */
+.u7-gridhost:has(> .u7-empty), .u7-gridhost:has(> .fl-empty:not(.is-inline)) {
+  flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center;
+  padding-bottom: min(12vh, 120px);
+}
+/* Fallback whole-screen empty, when the shell's emptyState() is missing (My Camera uses it too). */
+.u7-empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px;
+  padding: 48px 16px; max-width: 420px; margin: 0 auto;
+}
+.u7-empty .u7-empty-icon { margin-bottom: 4px; }
+.u7-empty > button { margin-top: 4px; }
+.u7-empty-icon { color: var(--label-3); }
+.u7-empty-title { margin: 0; font: 600 var(--text-lead)/var(--lh-lead) var(--font-ui); }
+.u7-empty-body { margin: 0; color: var(--label-2); }
+
+/* ---------- Backups: one row per set, as on My Camera (.u7-bsets / .u7-bset rows are drawn there too) ---------- */
+.u7-backups { display: flex; flex-direction: column; gap: 12px; max-width: 880px; }
+.u7-backups .fl-empty.is-inline { margin: 0; }
+.u7-bgroup-note { margin: 0; max-width: 64ch; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+.u7-film-label { font-size: var(--text-caption); line-height: 14px; color: var(--label-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Put back confirm and the slot chooser (inside the shared .fl-popover) ---------- */
+.fl-popover.u7-confirm { width: min(320px, calc(100vw - 32px)); padding: 12px; }
+.fl-popover.u7-confirm.u7-chooser { width: min(360px, calc(100vw - 32px)); }
+.u7-pop-title { margin: 0 0 4px; font-weight: 600; white-space: pre-wrap; }
+.u7-pop-msg { margin: 0 0 12px; color: var(--label-2); }
+.u7-pop-msg.is-error { color: var(--red-text); }
+.u7-pop-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .u7-view *, .u7-confirm, .u7-confirm * { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}

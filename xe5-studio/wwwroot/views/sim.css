@@ -1,0 +1,642 @@
+/* FujiLit — Sim page (U5). DESIGN.md §4.2, §7.6. Tokens come from the shell (styles.css): type from the six
+   --text-* steps, motion from the duration tokens (fallbacks only until the shell defines them), buttons from .btn. */
+
+.sim-view {
+  --sim-gutter: 32px;
+  --sim-fast: var(--dur-fast, 150ms);
+  --sim-base: var(--dur-base, 200ms);
+  --sim-slow: var(--dur-slow, 280ms);
+}
+
+.sim-page {
+  min-height: 100%;
+  background: var(--window);
+  color: var(--label);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui);
+  padding-bottom: 48px;
+}
+
+/* ---------- edge voice ---------- */
+.sim-rebate-name,
+.sim-rebate-count,
+.sim-stock-code,
+.sim-nophoto-code,
+.sim-slotcode {
+  font-family: var(--font-edge);
+  font-stretch: 75%;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+/* ---------- header ---------- */
+.sim-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(var(--sim-gutter) - 8px);
+  background: var(--window);
+}
+.sim-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--hit);
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--label);
+  font: 500 var(--text-body)/var(--lh-body) var(--font-ui);
+  cursor: default;
+  transition: background-color var(--sim-fast) var(--ease), transform var(--sim-fast) var(--ease);
+}
+.sim-back:hover { background: var(--fill); }
+.sim-back:active { background: var(--fill-2); transform: scale(var(--press-scale, .97)); }
+
+/* ---------- layout ---------- */
+.sim-body {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  gap: 32px;
+  align-items: start;
+  padding: 0 var(--sim-gutter);
+}
+.sim-main { min-width: 0; }
+.sim-aside {
+  position: sticky;
+  top: 72px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* ---------- gallery ---------- */
+.sim-stage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: var(--rebate);
+  border-radius: 2px 2px 0 0;
+  overflow: hidden;
+  outline-offset: 2px;
+  user-select: none;
+}
+.sim-stage:focus-visible { outline: 2px solid var(--accent); }
+.sim-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  opacity: 0;
+  transition: opacity var(--sim-fast) var(--ease);
+}
+.sim-layer.is-current { opacity: 1; z-index: 1; }
+.sim-layer::before {
+  content: "";
+  grid-area: 1 / 1;
+  width: min(100cqw, calc(100cqh * var(--arn, 1.5)));
+  aspect-ratio: var(--arn, 1.5);
+  background: var(--ph, transparent);
+}
+.sim-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity var(--sim-base) var(--ease);
+  -webkit-user-drag: none;
+}
+.sim-photo.is-shown { opacity: 1; }
+
+.sim-stage-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  opacity: 0;
+  cursor: default;
+  transition: opacity var(--sim-fast) var(--ease), background-color var(--sim-fast) var(--ease), transform var(--sim-fast) var(--ease);
+}
+.sim-stage-nav.prev { left: 12px; }
+.sim-stage-nav.next { right: 12px; }
+.sim-stage:hover .sim-stage-nav,
+.sim-stage-nav:focus-visible { opacity: 1; }
+.sim-stage-nav:hover { background: rgba(0, 0, 0, .75); }
+.sim-stage-nav:active { transform: scale(.92); }
+.sim-stage-nav:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (hover: none) { .sim-stage-nav { display: none; } }
+
+.sim-rebate {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  background: var(--rebate);
+  border-radius: 0 0 2px 2px;
+  color: var(--edgeprint);
+  font-size: var(--text-caption);
+  line-height: 14px;
+}
+.sim-rebate-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sim-rebate-count { margin-left: auto; white-space: nowrap; }
+
+.sim-thumbrow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+}
+.sim-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 2px;
+  margin: -2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  flex: 1;
+  min-width: 0;
+}
+.sim-thumbs::-webkit-scrollbar { display: none; }
+.sim-thumb {
+  flex: none;
+  width: 72px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--ph, var(--fill));
+  overflow: hidden;
+  scroll-snap-align: start;
+  cursor: default;
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition: outline-color var(--sim-fast) var(--ease), transform var(--sim-fast) var(--ease);
+}
+.sim-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+.sim-thumb:hover { outline-color: var(--hairline); }
+.sim-thumb:active { transform: scale(.96); }
+.sim-thumb[aria-selected="true"] { outline-color: var(--label); }
+.sim-thumb:focus-visible { outline-color: var(--accent); outline-offset: 2px; }
+.sim-thumb.is-skeleton { background: var(--fill); animation: sim-pulse 1.2s var(--ease) infinite alternate; }
+.sim-thumbs-more {
+  flex: none;
+  width: 30px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--label-2);
+  cursor: default;
+  transition: background-color var(--sim-fast) var(--ease);
+}
+.sim-thumbs-more:hover { background: var(--fill); color: var(--label); }
+.sim-thumbs-more:active { background: var(--fill-2); }
+.sim-thumbs-more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sim-thumbs-more[hidden] { display: none; }
+
+.sim-dots { display: none; }
+
+/* no-photo tile (large stock form) */
+.sim-stage.is-empty { background: var(--stock-main); }
+.sim-nophoto {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--stock-main);
+  color: var(--stock-ink);
+  padding-right: 12%;
+}
+.sim-nophoto::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12%;
+  background: var(--stock-band);
+}
+.sim-nophoto-kit { position: absolute; inset: 0; }
+.sim-nophoto-code { font-size: var(--text-large); line-height: var(--lh-large); }
+.sim-nophoto-name { font: 600 var(--text-name)/var(--lh-name) var(--font-ui); }
+.sim-nophoto-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  color: var(--label-2);
+}
+
+/* ---------- right column ---------- */
+.sim-name {
+  margin: 0;
+  font: 700 var(--text-large)/var(--lh-large) var(--font-display);
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  user-select: text;
+}
+.sim-look {
+  margin: 8px 0 0;
+  max-width: 44ch;
+  font-size: var(--text-lead);
+  line-height: var(--lh-lead);
+  color: var(--label-2);
+  user-select: text;
+}
+/* Film badge: the swatch and film name sit in one slim pill, like a canister label (stock.badge's look). */
+.sim-stockrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  height: 30px;
+  margin-top: 16px;
+  padding: 0 12px 0 8px;
+  border: 1px solid rgba(255, 255, 255, .17);
+  border-radius: 999px;
+  background: #151618;
+}
+.sim-stockrow .fl-stock, .sim-stockrow .sim-stock {
+  width: 10px; height: 14px; border-radius: 2px; box-shadow: none;
+  background: var(--stock-swatch, var(--stock-main));
+}
+.sim-filmsim {
+  min-width: 0;
+  font: 700 var(--text-body)/1 "Badge Condensed", "Arial Narrow", "Roboto Condensed", var(--font-edge), sans-serif;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+  color: #f6f3ed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Swatch: the film's box colours (fallback when components/stock.js is missing). */
+.sim-stock {
+  flex: none;
+  display: inline-block;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--stock-main) 0 62%, var(--stock-band) 62% 100%);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.sim-stock-code { display: none; }
+.sim-rebate .sim-stock { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24); }
+.sim-rebate .fl-stock { --fl-swatch-ring: rgba(255, 255, 255, .24); }
+.sim-fit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.sim-works,
+.sim-older { margin: 0; display: flex; align-items: center; gap: 8px; }
+.sim-works { color: var(--label); }
+.sim-works-check {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.sim-works-check svg { stroke-width: 2.4; width: 12px; height: 12px; }
+.sim-older { color: var(--label-2); max-width: 44ch; }
+.sim-aside > .sim-older { margin-top: 8px; }
+.sim-works.is-partly { align-items: flex-start; max-width: 44ch; }
+.sim-works.is-partly .sim-works-check { flex: none; margin-top: 2px; }
+/* No custom slots over USB: say so plainly, then point at the by-hand path. */
+.sim-byhand-line { margin: 0; max-width: 44ch; color: var(--label-2); }
+.sim-byhand-line strong { color: var(--label); font-weight: 600; }
+
+/* By-hand checklist: Recipe details with a tick per setting. */
+.sim-checklist-hint { margin: 0 0 8px; max-width: 52ch; color: var(--label-2); font-size: var(--text-caption); line-height: var(--lh-caption); }
+.sim-row.has-tick dt { display: flex; align-items: center; gap: 8px; }
+.sim-tick {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.sim-tick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sim-row.is-done dt,
+.sim-row.is-done dd { color: var(--label-3); }
+.sim-row.is-done .sim-value { text-decoration: line-through; text-decoration-color: var(--label-3); }
+
+.sim-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--orange) 50%, transparent);
+  background: color-mix(in srgb, var(--orange) 14%, transparent);
+  color: var(--orange);
+  font: 500 var(--text-caption)/var(--lh-caption) var(--font-ui);
+  white-space: nowrap;
+}
+
+/* The two actions: the main button (.btn-accent) fills the column beside the heart. */
+.sim-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  margin-top: 24px;
+}
+.sim-add { flex: 1; min-width: 0; }
+.sim-reason {
+  margin: 8px 0 0;
+  font-size: var(--text-caption);
+  line-height: var(--lh-caption);
+  color: var(--label-2);
+}
+.sim-reason[hidden] { display: none; }
+
+.sim-bagstate {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 12px;
+}
+.sim-bagstate[hidden] { display: none; }
+.sim-bagstate-text { display: inline-flex; align-items: baseline; gap: 4px; margin-right: 4px; }
+.sim-bagstate-text strong { font-weight: 600; }
+.sim-slotcode { font-size: var(--text-caption); line-height: 14px; color: var(--label-3); }
+.sim-link { padding: 0 4px; }
+
+.sim-credit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 0;
+  max-width: 100%;
+  font-size: var(--text-caption);
+  line-height: var(--lh-caption);
+  color: var(--label-2);
+  white-space: nowrap;
+}
+.sim-credit-text { overflow: hidden; text-overflow: ellipsis; }
+.sim-original {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  color: var(--accent);
+  text-decoration: none;
+  border-radius: 3px;
+  cursor: default;
+}
+.sim-original:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.sim-original:active { opacity: .7; }
+.sim-original:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- recipe details ---------- */
+/* In the right column, under the actions and credit (P2-10). */
+.sim-details { margin-top: 32px; }
+.sim-aside .sim-details { align-self: stretch; margin-top: 24px; }
+/* A film simulation this body doesn't have: the badge greys out (capabilities.filmSims). */
+.sim-stockrow.is-unavailable { opacity: .45; }
+.sim-nofilm { color: var(--label); }
+.sim-disclosure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 0 8px 0 4px;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  color: var(--label);
+  font: 600 var(--text-lead)/var(--lh-lead) var(--font-ui);
+  text-align: left;
+  cursor: default;
+  transition: background-color var(--sim-fast) var(--ease);
+}
+.sim-disclosure:hover { background: var(--fill); }
+.sim-disclosure:active { background: var(--fill-2); }
+.sim-disclosure:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sim-disclosure-chev { display: grid; place-items: center; color: var(--label-2); transition: transform var(--sim-fast) var(--ease); transform: rotate(-90deg); }
+.sim-disclosure[aria-expanded="true"] .sim-disclosure-chev { transform: none; }
+.sim-details-panel { padding-top: 8px; }
+.sim-details-panel[hidden] { display: none; }
+
+.sim-missing {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  color: var(--label-2);
+  max-width: 72ch;
+}
+.sim-groupwrap { margin-top: 16px; }
+.sim-groupwrap:first-of-type { margin-top: 8px; }
+.sim-group-title {
+  margin: 0 0 8px 12px;
+  font: 400 var(--text-caption)/var(--lh-caption) var(--font-ui);
+  color: var(--label-2);
+}
+.sim-group {
+  margin: 0;
+  border-radius: 8px;
+  background: var(--grouped);
+  overflow: hidden;
+}
+.sim-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+  padding: 4px 12px;
+}
+.sim-row + .sim-row { border-top: 1px solid var(--hairline); }
+.sim-row.is-sub + .sim-row.is-sub,
+.sim-row + .sim-row.is-sub { border-top: 0; }
+.sim-row dt { color: var(--label-2); }
+.sim-row dt.is-sub { padding-left: 12px; }
+.sim-row dd { margin: 0; text-align: right; }
+.sim-value {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+.sim-value.is-unknown { color: var(--label-3); font-weight: 400; }
+.sim-copy { margin-top: 12px; }
+
+/* engraved scale (plain stand-in for components/scale) */
+.sim-scale { display: inline-flex; align-items: center; gap: 8px; }
+.sim-scale-track { display: block; overflow: visible; }
+.sim-scale-track .tick { stroke: var(--engrave); stroke-width: 1; shape-rendering: crispEdges; }
+.sim-scale-track .tick.zero { stroke-width: 1.5; }
+.sim-scale-track .marker { fill: var(--label); }
+.sim-scale-value { width: 36px; text-align: right; }
+.sim-scale-empty { color: var(--label-3); }
+
+/* ---------- more like this ---------- */
+.sim-more { margin-top: 48px; padding: 0 var(--sim-gutter); }
+.sim-more[hidden] { display: none; }
+.sim-more-title {
+  margin: 0 0 12px;
+  font: 600 var(--text-title)/var(--lh-title) var(--font-display);
+  letter-spacing: -.01em;
+}
+.sim-more-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.sim-more-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: var(--ar, 3 / 2);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--ph, var(--fill));
+  color: #fff;
+  text-decoration: none;
+  cursor: default;
+}
+.sim-more-tile img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+.sim-more-tile:active img { opacity: .85; }
+.sim-more-name {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px 12px 8px;
+  background: var(--scrim);
+  font: 600 var(--text-name)/var(--lh-name) var(--font-ui);
+  opacity: 0;
+  transition: opacity var(--sim-fast) var(--ease);
+}
+.sim-more-tile:hover .sim-more-name,
+.sim-more-tile:focus-visible .sim-more-name { opacity: 1; }
+.sim-more-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- pinned bar (phone) ---------- */
+.sim-pinned { display: none; }
+
+/* ---------- loading ---------- */
+.sim-page[aria-busy="true"] .sim-stage { background: var(--ph, var(--fill)); }
+.sim-page[aria-busy="true"] .sim-stage .sim-photo { opacity: 1; }
+.sim-page[aria-busy="true"] .sim-aside { gap: 12px; }
+.sim-bar {
+  display: block;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--fill);
+  animation: sim-pulse 1.2s var(--ease) infinite alternate;
+}
+.sim-bar.tall { height: 28px; }
+.sim-bar.w90 { width: 90%; } .sim-bar.w70 { width: 70%; } .sim-bar.w50 { width: 50%; } .sim-bar.w40 { width: 40%; }
+.sim-bar.is-btn { height: 40px; flex: 1; border-radius: 5px; }
+.sim-bar.is-btn.short { flex: 0 0 96px; }
+@keyframes sim-pulse { from { opacity: 1; } to { opacity: .6; } }
+
+/* ---------- error ---------- */
+.sim-error { padding: 48px var(--sim-gutter); max-width: 72ch; }
+.sim-error-title { margin: 0; font: 600 var(--text-title)/var(--lh-title) var(--font-display); letter-spacing: -.01em; }
+.sim-error-detail { margin: 8px 0 0; color: var(--label-2); }
+.sim-error-actions { display: flex; gap: 8px; margin-top: 24px; }
+
+/* ---------- fly to bag ---------- */
+.sim-fly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+  background: var(--fill-2) center / cover no-repeat;
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1040px) {
+  .sim-view { --sim-gutter: 20px; }
+  .sim-body { gap: 24px; }
+}
+
+@media (max-width: 719px) {
+  .sim-view { --sim-gutter: 16px; }
+  .sim-page { padding-bottom: 0; }
+  .sim-back { height: 44px; font-size: var(--text-lead); }
+  .sim-body { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+  .sim-main { display: contents; }
+  .sim-gallery { order: 1; }
+  .sim-aside { order: 2; position: static; padding: 16px var(--sim-gutter) 0; }
+  .sim-aside .sim-details { margin: 24px 0 0; }
+  .sim-stage, .sim-rebate { border-radius: 0; }
+  .sim-thumbrow { display: none; }
+  .sim-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .sim-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--fill-2); transition: background-color var(--sim-fast) var(--ease); }
+  .sim-dot.is-current { background: var(--label); }
+  .sim-nophoto-copy { padding: 0 var(--sim-gutter); }
+  /* The rebate under the photo already prints the film: the badge would say it twice (review round 3, P2-13). */
+  .sim-body:has(.sim-rebate-name:not(:empty)) .sim-stockrow { display: none; }
+  .sim-aside .sim-actions { display: none; }
+  .sim-row { min-height: 44px; }
+  .sim-link { min-height: 44px; }
+  .sim-credit { white-space: normal; flex-wrap: wrap; gap: 4px 12px; }
+  .sim-original { min-height: 44px; }
+  .sim-more { margin-top: 32px; }
+  .sim-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sim-more-name { opacity: 1; }
+  .sim-pinned {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    height: 64px;
+    margin-top: 32px;
+    padding: 0 var(--sim-gutter) env(safe-area-inset-bottom);
+    box-sizing: content-box;
+    background: var(--plate);
+    box-shadow: inset 0 1px 0 var(--plate-edge);
+    border-top: 1px solid var(--hairline);
+  }
+  .sim-pinned .sim-add { flex: 1; height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sim-view *, .sim-fly { transition-duration: 1ms !important; }
+  .sim-back:active, .sim-thumb:active, .sim-stage-nav:active { transform: none; }
+  .sim-bar, .sim-thumb.is-skeleton { animation: none; }
+}
+
+/* What a partial fit means, under the fit line: settings to set by hand, settings this body leaves out. */
+.sim-fitlist { margin-top: 8px; max-width: 44ch; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+.sim-fitlist p { margin: 0; }
+.sim-fitlist p + p { margin-top: 4px; }

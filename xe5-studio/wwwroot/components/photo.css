@@ -1,0 +1,73 @@
+/* FujiLit world kit: photo box. Radius 2, no shadow, no zoom, no lift. */
+.fl-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--fill-2);
+  contain: paint;
+}
+.fl-photo.is-contain { background-color: var(--rebate, #0b0b0a); }
+
+.fl-photo-img,
+.fl-photo-tiny {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.fl-photo.is-contain .fl-photo-img { object-fit: contain; }
+
+/* The photo develops in: out of the blur, into focus (same as the feed tiles). */
+.fl-photo-img {
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.03);
+  transition: opacity var(--dur-base, 200ms) var(--ease, ease-out), filter var(--dur-slow, 320ms) var(--ease, ease-out), transform var(--dur-slow, 320ms) var(--ease, ease-out);
+}
+.fl-photo.is-loaded .fl-photo-img { opacity: 1; filter: none; transform: none; }
+.fl-photo.is-instant .fl-photo-img { transition: none; }
+
+/* On its way: the average colour with a slow sheen passing over it. */
+.fl-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.10) 50%, transparent 70%) no-repeat;
+  background-size: 250% 100%;
+  opacity: 0;
+  transition: opacity var(--dur-base, 200ms) linear;
+}
+.fl-photo[data-state="loading"]::after { opacity: 1; animation: fl-photo-sheen 1.6s var(--ease) infinite; }
+.fl-photo.is-contain[data-state="loading"]::after { background-image: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.06) 50%, transparent 70%); }
+@keyframes fl-photo-sheen { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+
+/* The only blur in the app: the 32px placeholder copy. */
+.fl-photo-tiny {
+  filter: blur(12px);
+  transform: scale(1.08);
+  opacity: 0;
+  transition: opacity var(--dur-fast, 120ms) linear;
+}
+.fl-photo-tiny.is-in { opacity: 1; }
+
+.fl-photo.is-skeleton {
+  background-color: var(--fill);
+  animation: fl-photo-pulse 1.2s var(--ease, ease-out) infinite alternate;
+}
+@keyframes fl-photo-pulse {
+  from { opacity: 1; }
+  to { opacity: .6; }
+}
+
+.fl-photo.is-empty { background-color: transparent; }
+.fl-photo-fallback { position: absolute; inset: 0; background: var(--fill-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-photo-img { transition-duration: 1ms; filter: none; transform: none; }
+  .fl-photo[data-state="loading"]::after { animation: none; opacity: 0; }
+  .fl-photo.is-skeleton { animation: none; opacity: .8; }
+}

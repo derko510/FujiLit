@@ -1,0 +1,379 @@
+{
+  "builtAt": "2026-12-01T17:10:16.744Z",
+  "shelfSize": 24,
+  "collections": [
+    {
+      "id": "snow-mountains",
+      "title": "Snow & Mountains",
+      "subtitle": "Crisp, cold looks for ski days, snowboarding and alpine trips",
+      "rule": {
+        "query": "snow winter ski mountain",
+        "tagsAny": [
+          "snow",
+          "winter",
+          "ski",
+          "snowboard"
+        ]
+      },
+      "total": 16,
+      "recipeIds": [
+        "fxw-30045",
+        "fxw-22301",
+        "fxw-22255",
+        "fxw-7891",
+        "fxw-31356",
+        "fxw-7764",
+        "fxw-32416",
+        "fxw-13936",
+        "fxw-21707",
+        "fxw-30739",
+        "fxw-21633",
+        "fxw-30927",
+        "fxw-14201",
+        "fxw-12869",
+        "fxw-26243",
+        "fxw-11381"
+      ]
+    },
+    {
+      "id": "night-neon",
+      "title": "Night & Neon",
+      "subtitle": "Recipes that love city lights, tungsten and after-dark scenes",
+      "rule": {
+        "query": "night neon city lights",
+        "tagsAny": [
+          "night"
+        ]
+      },
+      "total": 51,
+      "recipeIds": [
+        "fxw-13847",
+        "fxw-66122",
+        "fxw-74116",
+        "fxw-34237",
+        "fxw-5934",
+        "fxw-29774",
+        "fxw-34885",
+        "fxw-18681",
+        "fxw-54442",
+        "fxw-118609",
+        "fxw-111393",
+        "fxw-27305",
+        "fxw-18457",
+        "fxw-114910",
+        "fxw-116480",
+        "fxw-41863",
+        "fxw-32655",
+        "fxw-69048",
+        "fxw-18341",
+        "fxw-118246",
+        "fxw-118510",
+        "fxw-86737",
+        "fxw-47439",
+        "fxw-72897"
+      ]
+    },
+    {
+      "id": "warm-kodak",
+      "title": "Warm Kodak looks",
+      "subtitle": "Portra, Gold, Ektar and friends: golden, nostalgic color",
+      "rule": {
+        "query": "warm kodak gold portra",
+        "tagsAll": [
+          "kodak",
+          "warm"
+        ]
+      },
+      "total": 72,
+      "recipeIds": [
+        "fxw-25858",
+        "fxw-42822",
+        "fxw-58263",
+        "fxw-58658",
+        "fxw-14300",
+        "fxw-95975",
+        "fxw-87884",
+        "fxw-59876",
+        "fxw-14014",
+        "fxw-34717",
+        "fxw-112245",
+        "fxw-43488",
+        "fxw-13936",
+        "fxw-69604",
+        "fxw-43111",
+        "fxw-26574",
+        "fxw-6218",
+        "fxw-38228",
+        "fxw-24504",
+        "fxw-7764",
+        "fxw-20866",
+        "fxw-99593",
+        "fxw-103096",
+        "fxw-71563"
+      ]
+    },
+    {
+      "id": "black-white",
+      "title": "Black & White",
+      "subtitle": "Acros and Monochrome recipes, from soft to gritty",
+      "rule": {
+        "query": "black and white",
+        "tagsAny": [
+          "b&w"
+        ]
+      },
+      "total": 72,
+      "recipeIds": [
+        "fxw-17247",
+        "fxw-107937",
+        "fxw-18625",
+        "fxw-107190",
+        "fxw-13123",
+        "fxw-101267",
+        "fxw-21144",
+        "fxw-12869",
+        "fxw-4441",
+        "fxw-8748",
+        "fxw-13597",
+        "fxw-410",
+        "fxw-18752",
+        "fxw-26731",
+        "fxw-33200",
+        "fxw-50043",
+        "fxw-112399",
+        "fxw-30739",
+        "fxw-9264",
+        "fxw-13707",
+        "fxw-38428",
+        "fxw-6773",
+        "fxw-6870",
+        "fxw-88367"
+      ]
+    },
+    {
+      "id": "summer-beach",
+      "title": "Summer & Beach",
+      "subtitle": "Sunny, bright looks for the coast and long summer days",
+      "rule": {
+        "query": "summer beach sunny ocean",
+        "tagsAny": [
+          "summer",
+          "beach"
+        ]
+      },
+      "total": 57,
+      "recipeIds": [
+        "fxw-17961",
+        "fxw-42010",
+        "fxw-27646",
+        "fxw-114695",
+        "fxw-46957",
+        "fxw-47528",
+        "fxw-73678",
+        "fxw-76906",
+        "fxw-36921",
+        "fxw-40743",
+        "fxw-51563",
+        "fxw-39326",
+        "fxw-58263",
+        "fxw-99260",
+        "fxw-88946",
+        "fxw-58658",
+        "fxw-17740",
+        "fxw-68221",
+        "fxw-42583",
+        "fxw-43922",
+        "fxw-35678",
+        "fxw-32791",
+        "fxw-36315",
+        "fxw-33001"
+      ]
+    },
+    {
+      "id": "moody-cinematic",
+      "title": "Moody & Cinematic",
+      "subtitle": "Film-still color, deep shadows and dramatic contrast",
+      "rule": {
+        "query": "moody cinematic dramatic",
+        "tagsAny": [
+          "cinematic"
+        ]
+      },
+      "total": 67,
+      "recipeIds": [
+        "fxw-10016",
+        "fxw-40521",
+        "fxw-23872",
+        "fxw-28190",
+        "fxw-9130",
+        "fxw-34885",
+        "fxw-38100",
+        "fxw-88946",
+        "fxw-14789",
+        "fxw-65730",
+        "fxw-31354",
+        "fxw-14238",
+        "fxw-81402",
+        "fxw-44662",
+        "fxw-31550",
+        "fxw-14201",
+        "fxw-114695",
+        "fxw-28748",
+        "fxw-23543",
+        "fxw-9221",
+        "fxw-5934",
+        "fxw-27305",
+        "fxw-13089",
+        "fxw-67043"
+      ]
+    },
+    {
+      "id": "vintage-faded",
+      "title": "Vintage & Faded",
+      "subtitle": "Expired-film fades, retro color and soft contrast",
+      "rule": {
+        "query": "vintage faded retro",
+        "tagsAny": [
+          "vintage",
+          "faded"
+        ]
+      },
+      "total": 167,
+      "recipeIds": [
+        "fxw-37948",
+        "fxw-68104",
+        "fxw-38016",
+        "fxw-6390",
+        "fxw-29514",
+        "fxw-10234",
+        "fxw-116109",
+        "fxw-75025",
+        "fxw-114278",
+        "fxw-13149",
+        "fxw-114496",
+        "fxw-9221",
+        "fxw-22255",
+        "fxw-44348",
+        "fxw-114589",
+        "fxw-24504",
+        "fxw-35550",
+        "fxw-42232",
+        "fxw-95554",
+        "fxw-108136",
+        "fxw-24931",
+        "fxw-32416",
+        "fxw-37386",
+        "fxw-14564"
+      ]
+    },
+    {
+      "id": "portraits",
+      "title": "Portraits",
+      "subtitle": "Flattering skin tones for people and portraits",
+      "rule": {
+        "query": "portrait skin tones people",
+        "tagsAny": [
+          "portrait"
+        ]
+      },
+      "total": 97,
+      "recipeIds": [
+        "fxw-5428",
+        "fxw-3284",
+        "fxw-5359",
+        "fxw-13936",
+        "fxw-82920",
+        "fxw-112726",
+        "fxw-119482",
+        "fxw-70392",
+        "fxw-3603",
+        "fxw-16299",
+        "fxw-7596",
+        "fxw-34123",
+        "fxw-24931",
+        "fxw-99593",
+        "fxw-6335",
+        "fxw-47616",
+        "fxw-15579",
+        "fxw-59876",
+        "fxw-58263",
+        "fxw-118609",
+        "fxw-14014",
+        "fxw-5934",
+        "fxw-72304",
+        "fxw-50043"
+      ]
+    },
+    {
+      "id": "x-e5",
+      "title": "Made for your X-E5",
+      "subtitle": "Written for cameras like yours, newest first",
+      "rule": {
+        "sensor": "X-Trans V",
+        "sort": "date"
+      },
+      "total": 93,
+      "recipeIds": [
+        "fxw-119590",
+        "fxw-119482",
+        "fxw-118609",
+        "fxw-118510",
+        "fxw-118246",
+        "fxw-116480",
+        "fxw-116109",
+        "fxw-115153",
+        "fxw-114910",
+        "fxw-114449",
+        "fxw-114518",
+        "fxw-114496",
+        "fxw-114466",
+        "fxw-114589",
+        "fxw-114664",
+        "fxw-114695",
+        "fxw-114278",
+        "fxw-113037",
+        "fxw-112726",
+        "fxw-112399",
+        "fxw-112245",
+        "fxw-111393",
+        "fxw-110033",
+        "fxw-108136"
+      ]
+    },
+    {
+      "id": "new",
+      "title": "New this week",
+      "subtitle": "The latest recipes from Fuji X Weekly",
+      "rule": {
+        "sort": "date"
+      },
+      "total": 358,
+      "recipeIds": [
+        "fxw-119590",
+        "fxw-119482",
+        "fxw-118609",
+        "fxw-118510",
+        "fxw-118246",
+        "fxw-116480",
+        "fxw-116109",
+        "fxw-115153",
+        "fxw-114910",
+        "fxw-114449",
+        "fxw-114518",
+        "fxw-114496",
+        "fxw-114466",
+        "fxw-114589",
+        "fxw-114664",
+        "fxw-114695",
+        "fxw-114554",
+        "fxw-114278",
+        "fxw-113979",
+        "fxw-113037",
+        "fxw-112726",
+        "fxw-112399",
+        "fxw-112245",
+        "fxw-111571"
+      ]
+    }
+  ]
+}

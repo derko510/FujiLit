@@ -1,0 +1,177 @@
+{
+ "ID": 119665,
+ "title": "News: Fujifilm X Summit Paris 2026",
+ "URL": "https://fujixweekly.com/2026/11/20/news-fujifilm-x-summit-paris-2026/",
+ "date": "2026-11-20T04:27:36+00:00",
+ "tags": {
+  "Camera blog": {
+   "ID": 38959472,
+   "name": "Camera blog",
+   "slug": "camera-blog",
+   "description": "",
+   "post_count": 855,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:camera-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:camera-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "camera news": {
+   "ID": 650108,
+   "name": "camera news",
+   "slug": "camera-news",
+   "description": "",
+   "post_count": 62,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:camera-news",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:camera-news/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fuji blog": {
+   "ID": 66063020,
+   "name": "Fuji blog",
+   "slug": "fuji-blog",
+   "description": "",
+   "post_count": 563,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fuji X Weekly": {
+   "ID": 669145153,
+   "name": "Fuji X Weekly",
+   "slug": "fuji-x-weekly",
+   "description": "",
+   "post_count": 1007,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fuji X Weekly blog": {
+   "ID": 727173989,
+   "name": "Fuji X Weekly blog",
+   "slug": "fuji-x-weekly-blog",
+   "description": "",
+   "post_count": 723,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fuji-x-weekly-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm": {
+   "ID": 51064,
+   "name": "Fujifilm",
+   "slug": "fujifilm",
+   "description": "",
+   "post_count": 1787,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm blog": {
+   "ID": 333524182,
+   "name": "Fujifilm blog",
+   "slug": "fujifilm-blog",
+   "description": "",
+   "post_count": 1544,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm Blogger": {
+   "ID": 687062553,
+   "name": "Fujifilm Blogger",
+   "slug": "fujifilm-blogger",
+   "description": "",
+   "post_count": 1438,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blogger",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-blogger/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm camera blog": {
+   "ID": 670559657,
+   "name": "Fujifilm camera blog",
+   "slug": "fujifilm-camera-blog",
+   "description": "",
+   "post_count": 854,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-camera-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-camera-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Fujifilm news": {
+   "ID": 64481391,
+   "name": "Fujifilm news",
+   "slug": "fujifilm-news",
+   "description": "",
+   "post_count": 58,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-news",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:fujifilm-news/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "Photography blog": {
+   "ID": 184994,
+   "name": "Photography blog",
+   "slug": "photography-blog",
+   "description": "",
+   "post_count": 998,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:photography-blog",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:photography-blog/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  },
+  "X Summit": {
+   "ID": 119402686,
+   "name": "X Summit",
+   "slug": "x-summit",
+   "description": "",
+   "post_count": 14,
+   "meta": {
+    "links": {
+     "self": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:x-summit",
+     "help": "https://public-api.wordpress.com/rest/v1.1/sites/134343254/tags/slug:x-summit/help",
+     "site": "https://public-api.wordpress.com/rest/v1.1/sites/134343254"
+    }
+   }
+  }
+ },
+ "content": "<div class=\"wp-block-image\">\n<figure class=\"aligncenter size-full\"><img data-recalc-dims=\"1\" loading=\"lazy\" decoding=\"async\" width=\"1000\" height=\"666\" data-attachment-id=\"119666\" data-permalink=\"https://fujixweekly.com/2026/11/20/news-fujifilm-x-summit-paris-2026/fujifilm-x-summit-paris/\" data-orig-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2026/11/fujifilm-x-summit-paris.webp?fit=1076%2C717&amp;ssl=1\" data-orig-size=\"1076,717\" data-comments-opened=\"1\" data-image-title=\"fujifilm-x-summit-paris\" data-image-description=\"\" data-image-caption=\"\" data-large-file=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2026/11/fujifilm-x-summit-paris.webp?fit=1000%2C666&amp;ssl=1\" src=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2026/11/fujifilm-x-summit-paris.webp?resize=1000%2C666&#038;ssl=1\" alt=\"\" class=\"wp-image-119666\" srcset=\"https://i0.wp.com/fujixweekly.com/wp-content/uploads/2026/11/fujifilm-x-summit-paris.webp?w=1076&amp;ssl=1 1076w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2026/11/fujifilm-x-summit-paris.webp?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2026/11/fujifilm-x-summit-paris.webp?resize=1024%2C682&amp;ssl=1 1024w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2026/11/fujifilm-x-summit-paris.webp?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/fujixweekly.com/wp-content/uploads/2026/11/fujifilm-x-summit-paris.webp?resize=600%2C400&amp;ssl=1 600w\" sizes=\"auto, (max-width: 1000px) 100vw, 1000px\" /></figure>\n</div>\n\n\n<div style=\"height:30px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\"><a href=\"https://www.threads.com/@fujifilmx_us/post/Df5KGIGk1di?xmt=AQG08S15dPSKbNsK9HtdAwZADdECGevXbqy7HwBoDQAJRw\" target=\"_blank\" rel=\"noopener\">Fujifilm announced an X Summit</a> in Paris on December 2nd. It will take place at 5 am Eastern Time, 1 am Pacific Time. I guess I&#8217;ll have to brew a late pot of coffee to be awake for it. This X Summit is to celebrate 200 years of photography. While most X Summits have included new gear announcements, there was one that didn&#8217;t: <a href=\"https://www.youtube.com/live/W7fHsSOGmVE?si=aZsmaNnaj-64IIal\" target=\"_blank\" rel=\"noopener\">Dubai in 2019</a>. They shared some mockups, prototypes and concepts of potential future gear (some of which never happened), but they didn&#8217;t announce any new releases. There was another X Summit in 2019 that teased the development of a camera (X-Pro3), but didn&#8217;t actually announce the camera (that came later). Will this one be a typical X Summit with a camera and/or lens announcement? Or will it be more like the Dubai event? We&#8217;ll have to wait and see. It will be live on <a href=\"https://www.youtube.com/@fujifilmxseries4081\" target=\"_blank\" rel=\"noopener\">Fujifilm&#8217;s YouTube channel</a> on December 2nd, which is less than two weeks away.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In my opinion, Fujifilm should release an X-Pro camera next. Aside from an X70 follow-up, it&#8217;s the most overdue and I believe the one with the most pent-up demand. That&#8217;s probably not what is coming (if a camera is announced at all in 2026), but it is what I would release next if I were Fujifilm. What camera or lens would you like to see announced? What do you think Fujifilm will announce? Or do you think this X Summit might be like Dubai 2019? Let me know your thoughts in the comments!</p>\n\n\n\n<div style=\"height:40px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n"
+}

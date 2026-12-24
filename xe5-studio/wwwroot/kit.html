@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FujiLit World Kit</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="components/stock.css">
+<link rel="stylesheet" href="components/photo.css">
+<link rel="stylesheet" href="components/card.css">
+<link rel="stylesheet" href="components/scale.css">
+<link rel="stylesheet" href="components/slot.css">
+<style>
+  /* The kit uses the app's own tokens and shared controls (styles.css), so what you see here is what ships.
+     Only the page frame is the kit's: the app locks the body to the window; this page scrolls. */
+  html, body { height: auto; }
+  body { overflow: auto; user-select: text; -webkit-user-select: text; }
+
+  .bar {
+    position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px;
+    min-height: 40px; padding: 4px 16px; background: var(--plate);
+    box-shadow: inset 0 1px 0 var(--plate-edge), 0 1px 0 var(--hairline);
+  }
+  .bar .mark { font-size: var(--text-name); color: var(--label); }
+  .bar .sub { color: var(--label-2); font-size: var(--text-caption); }
+  .bar .spacer { flex: 1; }
+
+  main { max-width: 1216px; margin: 0 auto; padding: 32px 32px 64px; }
+  section { margin-top: 48px; }
+  section:first-child { margin-top: 0; }
+  h2 { margin: 0 0 4px; font: 600 var(--text-title)/var(--lh-title) var(--font-display); letter-spacing: -.01em; }
+  .lede { margin: 0 0 16px; color: var(--label-2); max-width: 72ch; }
+  h3 { margin: 24px 0 12px; font: 600 var(--text-name)/var(--lh-name) var(--font-ui); color: var(--label); }
+  .row { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }
+  .cap { margin-top: 8px; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+  .grid-stock { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 8px 16px; }
+  .stock-row { display: flex; align-items: center; gap: 12px; min-height: 32px; padding: 0 8px; border-radius: 5px; background: var(--grouped); }
+  .stock-row .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stock-row .hex { color: var(--label-3); font-size: var(--text-caption); font-variant-numeric: tabular-nums; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .tile-box { position: relative; aspect-ratio: 3 / 2; border-radius: 2px; overflow: hidden; }
+  .strips { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px 16px; }
+  .photo-demo { width: 220px; }
+  .photo-demo.tall { width: 150px; }
+  .cards { display: flex; flex-wrap: wrap; gap: 24px 16px; }
+  .group { background: var(--grouped); border-radius: 8px; padding: 4px 16px; }
+  .group .line { display: flex; align-items: center; min-height: 36px; border-top: 1px solid var(--hairline); }
+  .group .line:first-child { border-top: 0; }
+  .scales { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+  .slot-box { padding: 16px; border-radius: 8px; background: var(--grouped); display: inline-flex; flex-direction: column; gap: 12px; max-width: 100%; overflow-x: auto; }
+  .group { --fl-scale-label-w: 148px; }
+  .slot-box > .btn { align-self: flex-start; }
+  .slot-box .status { font-size: var(--text-body); color: var(--label); min-height: 20px; }
+  .conn {
+    width: 380px; max-width: 100%; padding: 24px; border-radius: 16px; background: var(--cell); box-shadow: var(--shadow-float);
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px;
+  }
+  .conn .t { margin-top: 12px; font: 600 var(--text-title)/var(--lh-title) var(--font-display); }
+  .conn .s { color: var(--label-2); }
+  .conn .acts { display: flex; gap: 8px; margin-top: 16px; }
+  .icons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .icons figure { margin: 0; width: 96px; padding: 12px 4px 8px; border-radius: 8px; background: var(--grouped); display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--label); }
+  .icons figcaption { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+
+  /* Controls section */
+  .type-scale { display: grid; gap: 8px; }
+  .type-scale .ts { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: baseline; gap: 16px; }
+  .type-scale code { color: var(--label-3); font: 400 var(--text-caption)/var(--lh-caption) var(--font-ui); }
+  .motion { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .motion .m { padding: 12px; border-radius: 8px; background: var(--grouped); }
+  .motion .track { position: relative; height: 24px; margin-top: 8px; border-radius: 5px; background: var(--fill); overflow: hidden; }
+  .motion .puck { position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--label); }
+  .motion.go .puck { transform: translateX(var(--d, 172px)); }
+  .empty-demo { padding: 16px; border-radius: 8px; background: var(--window); border: 1px solid var(--hairline); }
+
+  @media (max-width: 1040px) { main { padding: 24px 20px 48px; } }
+  @media (max-width: 720px) {
+    main { padding: 16px 16px 48px; }
+    .bar .sub { display: none; }
+    .group { --fl-scale-label-w: 88px; padding: 4px 12px; }
+    .cards { gap: 24px 12px; }
+    .type-scale .ts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="mark fl-edge">FujiLit</span>
+  <span class="sub">World kit, every component and state</span>
+  <span class="spacer"></span>
+  <div class="fl-seg" role="group" aria-label="Theme">
+    <button class="fl-seg-btn" type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+    <button class="fl-seg-btn" type="button" data-theme-set="light" aria-pressed="false">Silver</button>
+    <button class="fl-seg-btn" type="button" data-theme-set="dark" aria-pressed="false">Black</button>
+  </div>
+</header>
+<main>
+  <section id="stock">
+    <h2>Stock tabs</h2>
+    <p class="lede">Every film simulation has a two-colour tab and a code. The code ink is white or black, whichever reads better on the main colour.</p>
+    <div class="grid-stock" id="stock-list"></div>
+    <h3>Rebate strips</h3>
+    <div class="strips" id="stock-strips"></div>
+    <h3>No-photo tiles (large form)</h3>
+    <div class="tiles" id="stock-tiles"></div>
+  </section>
+
+  <section id="photo">
+    <h2>Photo</h2>
+    <p class="lede">The box is sized from w and h before anything loads, painted with the photo's colour, then the image fades in over 200ms.</p>
+    <div class="row" id="photo-row"></div>
+  </section>
+
+  <section id="card">
+    <h2>Shelf card</h2>
+    <p class="lede">Hover or tab into a card to see Save and Add to Camera.</p>
+    <div class="cards" id="card-row"></div>
+  </section>
+
+  <section id="scale">
+    <h2>Engraved scale</h2>
+    <p class="lede">Recipe details size (132px) and review size (160px). In diff mode the hollow marker is the current value and the red one is the new value.</p>
+    <h3>Values</h3>
+    <div class="group" id="scale-values"></div>
+    <h3>Diff mode (review sheet)</h3>
+    <div class="group" id="scale-diff"></div>
+    <div class="row" style="margin-top:12px"><button class="btn" type="button" id="replay">Replay diff</button></div>
+    <h3>States</h3>
+    <div class="group" id="scale-states"></div>
+  </section>
+
+  <section id="slot">
+    <h2>Slots</h2>
+    <p class="lede">The red index dot marks the slot in use or the slot being loaded. Hover or use the arrow keys for the hollow dot; keys 1 to 7 pick a slot.</p>
+    <h3>Tiles</h3>
+    <div class="row" id="slot-tiles"></div>
+    <h3>Slot picker</h3>
+    <div class="slot-box" id="slot-picker"></div>
+    <h3>Loading progress</h3>
+    <div class="slot-box" id="slot-progress"></div>
+    <h3>With names (My Camera)</h3>
+    <div class="slot-box" id="slot-names"></div>
+    <h3>No camera</h3>
+    <div class="slot-box" id="slot-disabled"></div>
+  </section>
+
+  <section id="drawing">
+    <h2>Camera drawing and icons</h2>
+    <p class="lede">The connection card's drawing: a generic rangefinder-style body, no lettering or logo.</p>
+    <div class="row">
+      <div class="conn" id="conn-ready"></div>
+      <div class="conn" id="conn-wrong"></div>
+    </div>
+    <h3>Icons</h3>
+    <div class="icons" id="icons"></div>
+  </section>
+
+  <section id="controls">
+    <h2>Controls, type and motion</h2>
+    <p class="lede">The shared controls from styles.css. Press and hold any of them: each settles a step smaller and darker while the pointer is down. With reduced motion they only darken.</p>
+    <h3>Buttons</h3>
+    <div class="row">
+      <button class="btn" type="button">Copy settings</button>
+      <button class="btn btn-accent" type="button">Add to Camera</button>
+      <button class="btn btn-commit" type="button">Load 2 sims</button>
+      <button class="btn btn-plain" type="button">View original</button>
+      <button class="btn btn-plain btn-danger" type="button">Remove</button>
+      <button class="btn" type="button" disabled>Disabled</button>
+      <button class="btn is-busy" type="button" aria-label="Loading">Loading</button>
+    </div>
+    <h3>Large, chips, segmented</h3>
+    <div class="row">
+      <button class="btn btn-accent btn-lg" type="button">Load onto camera</button>
+      <div class="chips" style="margin-top:0">
+        <button class="chip" type="button">snowboarding</button>
+        <button class="chip" type="button">night</button>
+        <button class="chip" type="button">kodak gold</button>
+      </div>
+      <div class="fl-seg" role="group" aria-label="Show">
+        <button class="fl-seg-btn" type="button" aria-pressed="true" data-seg>Favorites</button>
+        <button class="fl-seg-btn" type="button" aria-pressed="false" data-seg>From my camera</button>
+        <button class="fl-seg-btn" type="button" aria-pressed="false" data-seg>Backups</button>
+      </div>
+    </div>
+    <h3>Empty state, inline</h3>
+    <div class="empty-demo" id="empty-demo">
+      <div class="fl-empty is-inline">
+        <h2 class="fl-empty-title">This shelf is empty</h2>
+        <p class="fl-empty-text">Its sims will show here when the catalog next updates.</p>
+        <div class="fl-empty-actions"><a class="btn" href="#controls">Browse Sims</a></div>
+      </div>
+    </div>
+    <h3>Type scale</h3>
+    <div class="type-scale">
+      <div class="ts"><code>--text-large 28/34</code><span style="font: 700 var(--text-large)/var(--lh-large) var(--font-display); letter-spacing: -.02em">Winter Slide</span></div>
+      <div class="ts"><code>--text-title 20/24</code><span style="font: 600 var(--text-title)/var(--lh-title) var(--font-display); letter-spacing: -.01em">Snow &amp; Mountains</span></div>
+      <div class="ts"><code>--text-lead 15/22</code><span style="font: 400 var(--text-lead)/var(--lh-lead) var(--font-ui)">Neutral, subdued colour with deep shadows, built on Provia</span></div>
+      <div class="ts"><code>--text-name 14/20</code><span style="font: 600 var(--text-name)/var(--lh-name) var(--font-ui)">Kodak Ultramax 400</span></div>
+      <div class="ts"><code>--text-body 14/20</code><span>Your slots are backed up before every load.</span></div>
+      <div class="ts"><code>--text-caption 12/16</code><span class="caption">Recipe by Ritchie Roesch · Fuji X Weekly</span></div>
+      <div class="ts"><code>--text-edge 12/14</code><span class="edge" style="font-size: var(--text-edge); line-height: var(--lh-edge)">Classic Chrome</span></div>
+    </div>
+    <h3>Motion</h3>
+    <div class="motion" id="motion">
+      <div class="m"><span class="caption">--dur-fast, --ease: hover, press, leaving</span><div class="track"><span class="puck" style="transition: transform var(--dur-fast) var(--ease)"></span></div></div>
+      <div class="m"><span class="caption">--dur-base, --ease: state changes, HUD</span><div class="track"><span class="puck" style="transition: transform var(--dur-base) var(--ease)"></span></div></div>
+      <div class="m"><span class="caption">--dur-slow, --spring: sheets, drawers</span><div class="track"><span class="puck" style="transition: transform var(--dur-slow) var(--spring)"></span></div></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn" type="button" id="motion-play">Play motion</button></div>
+  </section>
+</main>
+
+<script src="components/stock.js"></script>
+<script src="components/photo.js"></script>
+<script src="components/camera-drawing.js"></script>
+<script src="components/card.js"></script>
+<script src="components/scale.js"></script>
+<script src="components/slot.js"></script>
+<script>
+(function () {
+  "use strict";
+  const K = window.FujiLitKit;
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  // ---- theme ----
+  const root = document.documentElement;
+  const qTheme = new URLSearchParams(location.search).get("theme");
+  if (qTheme === "light" || qTheme === "dark") {
+    root.setAttribute("data-theme", qTheme);
+    document.querySelectorAll("[data-theme-set]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.themeSet === qTheme ? "true" : "false"));
+  }
+  document.querySelectorAll("[data-theme-set]").forEach((b) => b.addEventListener("click", () => {
+    const v = b.dataset.themeSet;
+    if (v === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", v);
+    document.querySelectorAll("[data-theme-set]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  }));
+
+  // ---- synthetic sample photos (offline): landscape gradients with grain ----
+  function fakePhoto(w, h, sky, ground, horizon, seed) {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const g = c.getContext("2d");
+    const lg = g.createLinearGradient(0, 0, 0, h);
+    lg.addColorStop(0, sky[0]); lg.addColorStop(horizon, sky[1]); lg.addColorStop(horizon + .001, ground[0]); lg.addColorStop(1, ground[1]);
+    g.fillStyle = lg; g.fillRect(0, 0, w, h);
+    let r = seed || 7;
+    const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = ground[0];
+    g.beginPath(); g.moveTo(0, h * horizon);
+    for (let x = 0; x <= w; x += w / 12) g.lineTo(x, h * horizon - rnd() * h * .22);
+    g.lineTo(w, h * horizon); g.closePath(); g.fill();
+    const img = g.getImageData(0, 0, w, h);
+    let sr = 0, sg = 0, sb = 0;
+    for (let i = 0; i < img.data.length; i += 4) {
+      const n = (rnd() - .5) * 22;
+      img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n;
+      sr += img.data[i]; sg += img.data[i + 1]; sb += img.data[i + 2];
+    }
+    g.putImageData(img, 0, 0);
+    const px = img.data.length / 4;
+    const hex = (v) => Math.round(v / px).toString(16).padStart(2, "0");
+    return { src: c.toDataURL("image/jpeg", .85), w, h, color: "#" + hex(sr) + hex(sg) + hex(sb) };
+  }
+  const P = {
+    snow: fakePhoto(600, 400, ["#9fb6c9", "#dfe6ea"], ["#eef1f2", "#b9c4cc"], .55, 3),
+    dusk: fakePhoto(600, 400, ["#2d3550", "#d98a5a"], ["#3a2c2a", "#151112"], .6, 11),
+    forest: fakePhoto(400, 600, ["#a8b39a", "#d7d3b8"], ["#2f4433", "#16211a"], .45, 5),
+    beach: fakePhoto(600, 400, ["#7fb2c7", "#e8dcc0"], ["#d9c49a", "#a88c62"], .5, 19),
+    city: fakePhoto(600, 400, ["#1d2230", "#4a3b52"], ["#2a2a30", "#0e0e12"], .62, 23),
+  };
+
+  // ---- Stock ----
+  K.stock.table.forEach((s) => {
+    const r = el("div", "stock-row");
+    r.appendChild(K.stock.tab(s.name));
+    r.appendChild(el("span", "n", s.name));
+    r.appendChild(el("span", "hex", s.code));
+    $("stock-list").appendChild(r);
+  });
+  const unk = el("div", "stock-row");
+  unk.appendChild(K.stock.tab(null));
+  unk.appendChild(el("span", "n", "Unknown"));
+  $("stock-list").appendChild(unk);
+  [["Classic Neg.", null], ["Classic Chrome", "3 of 8"], ["Acros+R", null], ["Nostalgic Neg.", "12 of 12"], ["Eterna Bleach Bypass", null], ["PRO Neg. Hi", null]].forEach(([f, right]) => {
+    $("stock-strips").appendChild(K.stock.rebate(f, { right, round: "all" }));
+  });
+  [["Classic Neg.", "Vintage Bronze"], ["Velvia/Vivid", "Velvia Sunset"], ["Acros+Ye", "Tri-X Push"], ["Reala Ace", "Reala 100"], ["Sepia", "Old Paper"], ["Astia/Soft", "Spring Pastel"]].forEach(([f, n]) => {
+    const b = el("div", "tile-box");
+    b.appendChild(K.stock.tile(f, n));
+    $("stock-tiles").appendChild(b);
+  });
+
+  // ---- Photo ----
+  function photoDemo(label, opts, tall) {
+    const w = el("div", "photo-demo" + (tall ? " tall" : ""));
+    w.appendChild(K.photo(opts));
+    w.appendChild(el("div", "cap", label));
+    $("photo-row").appendChild(w);
+    return w;
+  }
+  photoDemo("Loaded, 3:2", Object.assign({ name: "Snow day" }, P.snow));
+  photoDemo("Loaded, 2:3", Object.assign({ name: "Forest" }, P.forest), true);
+  const held = photoDemo("Colour placeholder (deferred)", Object.assign({ defer: true }, P.dusk));
+  const heldBtn = el("button", "btn", "Load it");
+  heldBtn.type = "button";
+  heldBtn.style.marginTop = "8px";
+  heldBtn.addEventListener("click", () => held.querySelector(".fl-photo").flPhoto.load());
+  held.appendChild(heldBtn);
+  photoDemo("Skeleton", { skeleton: true, w: 3, h: 2 });
+  photoDemo("No photo", { filmSim: "Classic Chrome", name: "Thommy's Ektachrome" });
+  photoDemo("Failed image (no error text)", { src: "https://fujixweekly.com/wp-content/uploads/missing-photo.jpg", w: 3, h: 2, color: "#7a6a5a", filmSim: "Nostalgic Neg.", name: "Kodak Vericolor" });
+  photoDemo("Contain on rebate black", Object.assign({ fit: "contain", ratio: 1.5 }, P.forest));
+
+  // ---- Card ----
+  const sims = [
+    { simId: "a", name: "Vintage Bronze", look: "Warm, deep shadows with muted colour.", filmSim: "Classic Neg.", photo: P.dusk.src, w: 600, h: 400, color: P.dusk.color },
+    { simId: "b", name: "Thommy's Ektachrome", look: "Cool, clean colour with crisp contrast.", filmSim: "Classic Chrome", photo: P.snow.src, w: 600, h: 400, color: P.snow.color },
+    { simId: "c", name: "Kodak Portra 400 v2", look: "Warm, faded tones with soft highlights.", filmSim: "Classic Neg.", photo: P.beach.src, w: 600, h: 400, color: P.beach.color },
+    { simId: "d", name: "Night Neon", look: "Cool shadows, punchy colour.", filmSim: "Eterna/Cinema", photo: P.city.src, w: 600, h: 400, color: P.city.color },
+    { simId: "e", name: "Kentmere Pan 400", look: "Punchy black and white with heavy grain.", filmSim: "Acros+R" },
+    { simId: "f", name: "Kodak Vericolor III", look: "Soft, natural colour.", filmSim: "Pro Neg. Std", photo: "https://fujixweekly.com/wp-content/uploads/missing.jpg", w: 3, h: 2, color: "#8a7f74" },
+    { simId: "g", name: "A very long sim name that will not fit on one line at all", look: "A look line that is also much too long for a single line of caption text.", filmSim: "Nostalgic Neg.", photo: P.forest.src, w: 400, h: 600, color: P.forest.color },
+  ];
+  function cardDemo(label, opts) {
+    const w = el("div");
+    const c = K.card(Object.assign({ onOpen: () => {}, onSave: (s) => c.flCard.update({ saved: !c.classList.contains("is-saved") }), onAdd: () => {} }, opts));
+    w.appendChild(c);
+    w.appendChild(el("div", "cap", label));
+    $("card-row").appendChild(w);
+    return c;
+  }
+  cardDemo("Default", { sim: sims[0] });
+  cardDemo("Saved", { sim: sims[1], saved: true });
+  const inBag = cardDemo("In Camera bag, Slot 3", { sim: sims[2], inBag: { slot: 3 } });
+  cardDemo("Saved and in bag", { sim: sims[3], saved: true, inBag: { slot: 5 } });
+  cardDemo("No photo", { sim: sims[4] });
+  cardDemo("Photo failed", { sim: sims[5] });
+  cardDemo("Long text, 2:3 photo cropped", { sim: sims[6] });
+  cardDemo("Disabled", { sim: sims[0], disabled: true });
+  cardDemo("Skeleton", { skeleton: true });
+  // Toggle bag state from the + on the default card demo
+  $("card-row").addEventListener("fl-add", (e) => {
+    const c = e.target.closest(".fl-card");
+    if (c && c.flCard) c.flCard.update({ inBag: c.classList.contains("is-in-bag") ? null : { slot: 4 } });
+  });
+
+  // ---- Scale ----
+  function scaleLine(parent, opts) {
+    const line = el("div", "line");
+    line.appendChild(K.scale(Object.assign({ showLabel: true }, opts)));
+    parent.appendChild(line);
+  }
+  scaleLine($("scale-values"), { field: "highlight", value: 1.5 });
+  scaleLine($("scale-values"), { field: "shadow", value: -1 });
+  scaleLine($("scale-values"), { field: "color", value: 4 });
+  scaleLine($("scale-values"), { field: "sharpness", value: -2 });
+  scaleLine($("scale-values"), { field: "highIsoNR", value: -4 });
+  scaleLine($("scale-values"), { field: "clarity", value: 0 });
+  scaleLine($("scale-values"), { field: "wbRed", value: 7 });
+  scaleLine($("scale-values"), { field: "wbBlue", value: -8 });
+  scaleLine($("scale-values"), { field: "colorChrome", value: "Weak" });
+  scaleLine($("scale-values"), { field: "grainRoughness", value: "Strong" });
+
+  function renderDiff() {
+    const g = $("scale-diff");
+    g.textContent = "";
+    [["highlight", -2, 1], ["shadow", -1, 0.5], ["color", 4, 2], ["clarity", 0, -3], ["wbRed", -1, 7], ["wbBlue", -5, -8], ["colorChromeFxBlue", "Off", "Strong"], ["sharpness", 0, 0]]
+      .forEach(([f, from, to], i) => scaleLine(g, { field: f, from, to, size: "review", animate: true, animateDelay: i * 30 }));
+  }
+  renderDiff();
+  $("replay").addEventListener("click", renderDiff);
+
+  scaleLine($("scale-states"), { field: "highlight", value: null, label: "Highlight" });
+  scaleLine($("scale-states"), { field: "shadow", value: 2, state: "unverified" });
+  scaleLine($("scale-states"), { field: "clarity", value: -2, state: "unwritable" });
+  scaleLine($("scale-states"), { field: "color", value: 9 });
+
+  // ---- Slots ----
+  const slots = [
+    { n: 1, name: "Portra  800", photo: P.beach.src, color: P.beach.color },
+    { n: 2, name: "ALPINE NEGATIVE", photo: P.snow.src, color: P.snow.color },
+    { n: 3, name: "Kodak ultramax 400" },
+    { n: 4, name: "Summer Chrome", photo: P.forest.src, color: P.forest.color },
+    { n: 5, name: "Warm Film" },
+    { n: 6, name: "Rainny Day", photo: P.city.src, color: P.city.color },
+    { n: 7, name: "Night Fujifilm" },
+  ];
+  [["Photo", { n: 1, name: "Portra  800", photo: P.beach.src }], ["Engraved", { n: 3, name: "Kodak ultramax 400" }], ["In use", { n: 5, name: "Warm Film", inUse: true }],
+   ["Row size (40)", { n: 6, name: "Rainny Day", size: 40, photo: P.city.src }], ["Disabled", { n: 7, name: "Night Fujifilm", disabled: true }]].forEach(([label, o]) => {
+    const w = el("div");
+    w.appendChild(K.slot.tile(o));
+    w.appendChild(el("div", "cap", label));
+    $("slot-tiles").appendChild(w);
+  });
+
+  const pickStatus = el("div", "status", "Which slot?");
+  $("slot-picker").appendChild(pickStatus);
+  $("slot-picker").appendChild(K.slot.strip({ slots, inUse: 2, interactive: true, onPick: (n) => { pickStatus.textContent = "Slot " + n + " picked"; } }));
+
+  const progStatus = el("div", "status", "Ready to load Slots 3, 5 and 6");
+  const prog = K.slot.strip({ slots, inUse: 2 });
+  const progBtn = el("button", "btn btn-accent", "Play loading");
+  progBtn.type = "button";
+  $("slot-progress").append(progStatus, prog, progBtn);
+  progBtn.addEventListener("click", async () => {
+    progBtn.disabled = true;
+    const plan = [[3, P.dusk], [5, P.snow], [6, P.beach]];
+    for (const [n] of plan) {
+      prog.flStrip.setIndex(n);
+      progStatus.textContent = "Loading Slot " + n + "…";
+      await new Promise((r) => setTimeout(r, 700));
+    }
+    prog.flStrip.setIndex(null);
+    for (let i = 0; i < plan.length; i++) {
+      const [n, p] = plan[i];
+      prog.flStrip.tile(n).flSlot.flip({ photo: p.src, color: p.color }, 0);
+      await new Promise((r) => setTimeout(r, 90));
+    }
+    progStatus.textContent = "Loaded. 3 sims are on your X-E5.";
+    setTimeout(() => { progBtn.disabled = false; }, 400);
+  });
+
+  $("slot-names").appendChild(K.slot.strip({ slots, inUse: 4, showName: true }));
+  const dis = el("div", "status", "Connect your X-E5 to see what's on it.");
+  $("slot-disabled").append(dis, K.slot.strip({ slots, disabled: true }));
+
+  // ---- Camera drawing ----
+  function conn(id, opts, title, sub, primary) {
+    const c = $(id);
+    c.appendChild(K.cameraDrawing(opts));
+    c.appendChild(el("div", "t", title));
+    c.appendChild(el("div", "s", sub));
+    const a = el("div", "acts");
+    const p = el("button", "btn btn-accent", primary); p.type = "button";
+    const n = el("button", "btn", "Not now"); n.type = "button";
+    a.append(p, n);
+    c.appendChild(a);
+  }
+  conn("conn-ready", {}, "X-E5 connected", "Firmware 1.10", "Read my camera");
+  conn("conn-wrong", { dot: "amber" }, "X-E5 found, wrong USB mode", "Turn the camera off, plug it in, then turn it on.", "Check again");
+
+  K.icons.names.forEach((n) => {
+    const f = el("figure");
+    f.appendChild(K.icons(n));
+    f.appendChild(el("figcaption", null, n));
+    $("icons").appendChild(f);
+  });
+})();
+</script>
+<script>
+// Controls section: segmented demo and the three motion tokens side by side.
+document.querySelectorAll("[data-seg]").forEach((b) => b.addEventListener("click", () => {
+  b.parentElement.querySelectorAll("[data-seg]").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+}));
+document.getElementById("motion-play").addEventListener("click", () => {
+  const m = document.getElementById("motion");
+  const tr = m.querySelector(".track");
+  m.style.setProperty("--d", (tr.clientWidth - 24) + "px");
+  m.classList.toggle("go");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Build output
+bin/
+obj/
+dist/
+publish-staging/
+*.user
+*.suo
+.vs/
+
+# Node
+node_modules/
+
+# Local tooling / settings
+.claude/
+*.log
+
+# iOS build products
+ios/build/
+ios/*.xcodeproj/
+DerivedData/
+
+# OS junk
+Thumbs.db
+.DS_Store
+desktop.ini

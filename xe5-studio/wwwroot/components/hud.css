@@ -1,0 +1,77 @@
+/* FujiLit — HUD toasts (U8). DESIGN.md 8.2: bottom centre, 32px, rebate black in both themes,
+   white UI body/500, radius 6, optional action in edge-print amber; in --dur-base, out --dur-fast. */
+
+/* The shell's own toast is replaced by the HUD while this file is loaded. */
+.fl-hud-on #toast { display: none !important; }
+
+.fl-hud {
+  position: fixed;
+  left: 50%;
+  /* The lift above the connection card is a transform, never an animated `bottom` (review round 3, P2-4). */
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  --fl-hud-y: calc(-1 * var(--fl-hud-lift, 0px));
+  z-index: 2147482000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 32px;
+  max-width: calc(100vw - 32px);
+  padding: 0 16px;
+  border-radius: 6px;
+  background: var(--rebate);
+  color: var(--white);
+  font: 500 var(--text-body)/var(--lh-body) var(--font-ui);
+  box-shadow: var(--shadow-float);
+  white-space: nowrap;
+  transform: translate(-50%, calc(var(--fl-hud-y) + 8px));
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  transition: transform var(--dur-base) var(--ease);
+}
+.fl-hud[hidden] { display: none; }
+.fl-hud.in {
+  opacity: 1;
+  transform: translate(-50%, var(--fl-hud-y));
+  pointer-events: auto;
+  transition: opacity var(--dur-base) var(--spring), transform var(--dur-base) var(--spring);
+}
+.fl-hud.out {
+  opacity: 0;
+  transform: translate(-50%, calc(var(--fl-hud-y) + 4px));
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.fl-hud.in.swap { animation: fl-hud-swap var(--dur-base) var(--ease); }
+@keyframes fl-hud-swap { 50% { transform: translate(-50%, var(--fl-hud-y)) scale(1.03); } }
+
+.fl-hud-text { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+.fl-hud:has(.fl-hud-action) { padding-right: 6px; }
+.fl-hud-action {
+  flex: none;
+  height: 24px;
+  padding: 0 10px;
+  margin: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--edgeprint);
+  font: 600 var(--text-body)/var(--lh-body) var(--font-ui);
+  cursor: pointer;
+  position: relative;
+}
+/* 24px to look at, 44px to hit (review round 3, P2-14). */
+.fl-hud-action::after { content: ""; position: absolute; inset: -10px -4px; }
+.fl-hud-action:hover { background: rgba(255, 255, 255, .1); }
+.fl-hud-action:active { background: rgba(255, 255, 255, .16); }
+.fl-hud-action:focus-visible { outline: 2px solid var(--edgeprint); outline-offset: 2px; }
+
+/* Phone: clear the tab bar. */
+@media (max-width: 719px) {
+  .fl-hud { bottom: calc(24px + var(--tabbar-h, 56px) + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-hud, .fl-hud.in, .fl-hud.out { transform: translate(-50%, var(--fl-hud-y)); transition: opacity var(--dur-fast) linear; }
+  .fl-hud.in.swap { animation: none; }
+}

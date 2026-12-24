@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- FujiLit local service: ASP.NET Core on http://127.0.0.1:5185. The window lives in ..\FujiLit.Desktop, which starts
+       FujiLit.Server.exe (with -parent-pid) or the same code in-process. -->
+  <PropertyGroup>
+    <!-- Windows 10 TFM: WinRT projections for Windows.Media.Ocr (screenshot import). FujiLit.Desktop must match. -->
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>XE5Studio</RootNamespace>
+    <AssemblyName>FujiLit.Server</AssemblyName>
+    <Product>FujiLit</Product>
+    <Version>1.0.0</Version>
+    <OutputType>Exe</OutputType>
+    <UseWindowsForms>false</UseWindowsForms>
+    <UseWPF>false</UseWPF>
+    <ApplicationIcon>Assets\FujiLit.ico</ApplicationIcon>
+    <!-- COM interop (WPD camera, WIC images) uses [ComImport] interfaces (no tlbimp); built-in COM must stay enabled, so no trimming. -->
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <PublishTrimmed>false</PublishTrimmed>
+    <!-- wwwroot is served from a physical folder in development and from embedded resources in the published exe. -->
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <IsTransformWebConfigDisabled>true</IsTransformWebConfigDisabled>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- publish.ps1: dotnet publish -c Release -r win-x64 -self-contained true -p:PublishSingleFile=true  ->  one FujiLit.Server.exe -->
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <DebugType>embedded</DebugType>
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+    <AllowedReferenceRelatedFileExtensions>.pdb</AllowedReferenceRelatedFileExtensions>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile Condition="'$(SelfContained)' == 'true'">true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="wwwroot\**\*" LogicalName="wwwroot/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Update="wwwroot\**\*" CopyToPublishDirectory="Never" CopyToOutputDirectory="Never" />
+    <Content Update="appsettings*.json" CopyToPublishDirectory="Never" />
+    <EmbeddedResource Include="SelfTest\fxw-fixtures.json" LogicalName="selftest/fxw-fixtures.json" />
+    <!-- Fuji X Weekly catalog + shelves, embedded so the published exe works on its own (a file in ..\data wins at runtime). -->
+    <EmbeddedResource Include="..\data\fxw-catalog.json" LogicalName="data/fxw-catalog.json" Condition="Exists('..\data\fxw-catalog.json')" />
+    <EmbeddedResource Include="..\data\fxw-collections.json" LogicalName="data/fxw-collections.json" Condition="Exists('..\data\fxw-collections.json')" />
+    <Content Remove="SelfTest\**" />
+    <None Remove="SelfTest\**" />
+    <Content Remove="DESIGN.md;API.md" />
+    <Compile Remove="tests\**" />
+    <Content Remove="tests\**" />
+    <None Remove="tests\**" />
+  </ItemGroup>
+
+</Project>

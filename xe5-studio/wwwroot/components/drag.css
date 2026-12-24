@@ -1,0 +1,121 @@
+/* FujiLit — drag a sim (U8). DESIGN.md 8.2: 96px mini photo with rebate strip and knurled edge,
+   4° tilt, --shadow-float; the Bag button grows into a drop zone with the slot strip (--dur-slow, --spring);
+   returns in --dur-fast. */
+
+html.fl-dragging, html.fl-dragging * { cursor: grabbing !important; user-select: none !important; }
+.fl-drag-source { opacity: .45; transition: opacity var(--dur-fast) var(--ease); }
+
+/* Preview */
+.fl-drag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483200;
+  display: flex;
+  width: 104px;
+  pointer-events: none;
+  border-radius: 2px;
+  box-shadow: var(--shadow-float);
+  transform: translate(var(--x, 0), var(--y, 0)) rotate(0deg) scale(.96);
+  transition: transform var(--dur-fast) var(--spring);
+  will-change: transform;
+}
+.fl-drag.is-lifted { transform: translate(var(--x, 0), var(--y, 0)) rotate(4deg); transition: transform 60ms linear; }
+.fl-drag.is-lifted.is-over { transform: translate(var(--x, 0), var(--y, 0)) rotate(0deg) scale(.92); transition: transform var(--dur-fast) var(--spring); }
+.fl-drag.is-returning { transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); transform: translate(var(--x, 0), var(--y, 0)) rotate(0deg) scale(.9); opacity: 0; }
+.fl-drag.is-flying { transition: transform var(--dur-base) var(--spring), opacity var(--dur-base) var(--ease); transform: translate(var(--x, 0), var(--y, 0)) rotate(0deg) scale(.25); opacity: 0; }
+
+.fl-drag-knurl {
+  flex: none;
+  width: 8px;
+  border-radius: 2px 0 0 2px;
+  background-color: var(--rebate);
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, .22) 0 1px, transparent 1px 3px),
+                    repeating-linear-gradient(-45deg, rgba(255, 255, 255, .22) 0 1px, transparent 1px 3px);
+}
+.fl-drag-body { display: flex; flex-direction: column; width: 96px; overflow: hidden; border-radius: 0 2px 2px 0; background: var(--rebate); }
+.fl-drag-photo { position: relative; display: block; width: 96px; height: 64px; background: var(--fill-2); overflow: hidden; }
+.fl-drag-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fl-drag-strip { display: flex; align-items: center; gap: 4px; height: 18px; padding: 0 4px; }
+.fl-drag-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--edgeprint);
+  font: 600 var(--text-edge)/var(--lh-edge) var(--font-edge);
+  font-stretch: 75%;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.fl-drag-tab {
+  flex: none;
+  box-sizing: border-box;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--tab-main);
+  box-shadow: inset -3px 0 0 var(--tab-band), 0 0 0 1px rgba(255, 255, 255, .24);
+}
+
+/* Drop zone grown from the Bag button */
+.fl-dz-button { outline: 2px solid var(--accent); outline-offset: 2px; transform: scale(1.06); transition: transform var(--dur-slow) var(--spring); }
+.fl-dz {
+  position: fixed;
+  z-index: 2147483150;
+  box-sizing: border-box;
+  padding: 12px 16px 16px;
+  border-radius: 12px;
+  background: var(--cell);
+  color: var(--label);
+  box-shadow: var(--shadow-float), 0 0 0 1px var(--hairline);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui);
+  opacity: 0;
+  transform: scale(.4);
+  transition: transform var(--dur-slow) var(--spring), opacity var(--dur-base) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.fl-dz.is-in { opacity: 1; transform: scale(1); }
+.fl-dz.is-out { opacity: 0; transform: scale(.9); transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease); }
+.fl-dz.is-over { box-shadow: var(--shadow-float), 0 0 0 2px var(--accent); }
+.fl-dz-title { margin: 0 0 12px; font: 600 var(--text-body)/var(--lh-body) var(--font-ui); }
+.fl-dz-hint { margin: 12px 0 0; color: var(--label-2); font: 400 var(--text-caption)/var(--lh-caption) var(--font-ui); }
+.fl-dz-strip { display: flex; gap: 8px; padding-top: 8px; }
+.fl-dz-slot { position: relative; display: flex; flex-direction: column; align-items: center; width: 44px; }
+.fl-dz-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--plate);
+  box-shadow: inset 0 1px 0 var(--plate-edge), 0 0 0 1px var(--hairline);
+  transition: box-shadow var(--dur-fast) var(--ease);
+}
+.fl-dz-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fl-dz-code { font: 600 var(--text-title)/20px var(--font-edge); font-stretch: 75%; letter-spacing: .06em; color: var(--engrave); }
+.fl-dz-label { margin-top: 4px; font: 600 var(--text-caption)/var(--lh-caption) var(--font-ui); white-space: nowrap; }
+.fl-dz-sub { font: 600 var(--text-edge)/var(--lh-edge) var(--font-edge); font-stretch: 75%; letter-spacing: .06em; color: var(--label-3); }
+.fl-dz-dot {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.fl-dz-slot.is-in-use .fl-dz-dot { background: var(--red-fill); }
+.fl-dz-slot.is-hover .fl-dz-dot { background: transparent; border: 1.5px solid var(--label); }
+.fl-dz-slot.is-in-use.is-hover .fl-dz-dot { border-color: var(--red-fill); }
+.fl-dz-slot.is-hover .fl-dz-tile { box-shadow: inset 0 1px 0 var(--plate-edge), 0 0 0 2px var(--accent); }
+
+.fl-drop-hover { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.fl-drag-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-drag, .fl-drag.is-lifted, .fl-drag.is-lifted.is-over { transform: translate(var(--x, 0), var(--y, 0)); transition: none; }
+  .fl-dz, .fl-dz.is-in, .fl-dz.is-out { transform: none; transition: opacity var(--dur-fast) linear; }
+  .fl-dz-button { transform: none; }
+}

@@ -1,0 +1,263 @@
+/* FujiLit — search dropdown (U8). DESIGN.md 7.6 title bar: --cell, radius 12, --shadow-float,
+   rows 34px, group captions in --label-3; opens in --dur-base (8.2). */
+
+.fl-sd {
+  position: fixed;
+  z-index: 2147480000;
+  box-sizing: border-box;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 12px;
+  background: var(--cell);
+  color: var(--label);
+  box-shadow: var(--shadow-float), 0 0 0 1px var(--hairline);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui);
+  user-select: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fill-2) transparent;
+  transform-origin: top center;
+}
+.fl-sd[hidden] { display: none; }
+.fl-sd.is-in { animation: fl-sd-in var(--dur-base, 200ms) var(--spring); }
+@keyframes fl-sd-in { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
+
+.fl-sd-group { padding-top: 4px; }
+.fl-sd-group + .fl-sd-group { margin-top: 4px; border-top: 1px solid var(--hairline); padding-top: 8px; }
+.fl-sd-row.is-first + .fl-sd-group { margin-top: 4px; border-top: 1px solid var(--hairline); padding-top: 8px; }
+
+.fl-sd-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  padding: 0 8px;
+  color: var(--label-3);
+  font: 400 var(--text-caption)/var(--lh-caption) var(--font-ui);
+}
+.fl-sd-clear {
+  border: 0;
+  padding: 2px 4px;
+  margin-right: -4px;
+  border-radius: 5px;
+  background: none;
+  color: var(--accent);
+  font: 400 var(--text-caption)/var(--lh-caption) var(--font-ui);
+  cursor: pointer;
+}
+.fl-sd-clear:hover { background: var(--fill); }
+
+.fl-sd-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 8px;
+  border-radius: 5px;
+  cursor: default;
+}
+.fl-sd-row[aria-selected="true"] { background: var(--fill-2); }
+.fl-sd-row:active { background: var(--fill-2); }
+.fl-sd-lead { flex: none; display: grid; place-items: center; width: 30px; color: var(--label-2); }
+.fl-sd-icon { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.fl-sd-text { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+.fl-sd-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fl-sd-row.is-first .fl-sd-label { font-weight: 600; }
+.fl-sd-row.is-sim .fl-sd-label { font-weight: 600; }
+.fl-sd-row.is-slot .fl-sd-label { white-space: pre; }
+.fl-sd-sub { flex: none; color: var(--label-2); font-size: var(--text-caption); line-height: var(--lh-caption); }
+.fl-sd-hint {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--label-2);
+  font-size: var(--text-caption);
+  line-height: var(--lh-caption);
+}
+.fl-sd-kbd {
+  flex: none;
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  color: var(--label-2);
+  font: 500 var(--text-caption)/18px var(--font-ui);
+  text-align: center;
+}
+
+/* Sim thumb: a photo at radius 2 on its colour placeholder */
+.fl-sd-thumb {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 20px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--fill-2);
+}
+.fl-sd-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Stock tab, 30x16 (7.3), colours from FujiLit.stock() */
+.fl-sd-tab {
+  flex: none;
+  box-sizing: border-box;
+  width: 30px;
+  height: 16px;
+  padding-right: 5px;
+  border-radius: 2px;
+  background: var(--tab-main);
+  box-shadow: inset -5px 0 0 var(--tab-band);
+  color: var(--tab-ink, var(--cell));
+  font: 600 12px/16px var(--font-edge);
+  font-stretch: 75%;
+  letter-spacing: .06em;
+  text-align: center;
+}
+
+/* Slot code in the edge voice */
+.fl-sd-code {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--plate);
+  box-shadow: inset 0 1px 0 var(--plate-edge);
+  color: var(--engrave);
+  font: 600 13px/14px var(--font-edge);
+  font-stretch: 75%;
+  letter-spacing: .06em;
+}
+
+.fl-sd-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--label-3);
+  cursor: pointer;
+  opacity: 0;
+}
+.fl-sd-row:hover .fl-sd-x, .fl-sd-row[aria-selected="true"] .fl-sd-x { opacity: 1; }
+.fl-sd-x:hover { background: var(--fill-2); color: var(--label); }
+.fl-sd-x:active { background: var(--fill-2); color: var(--label); transform: scale(var(--press-scale, .97)); }
+.fl-sd-clear:active { background: var(--fill-2); }
+
+.fl-sd-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 8px 6px; }
+.fl-sd-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 5px;
+  background: var(--fill);
+  color: var(--label);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui);
+  cursor: default;
+}
+.fl-sd-chip:hover { background: var(--fill-2); }
+.fl-sd-chip:active { background: color-mix(in srgb, var(--fill-2), var(--label) 8%); }
+.fl-sd-chip[aria-selected="true"] { background: var(--fill-2); box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* My Sims rows: the heart marks a favorite */
+.fl-sd-row.is-fav .fl-sd-lead { color: var(--accent); }
+.fl-sd-row.is-fav .fl-sd-lead .fl-sd-icon path { fill: currentColor; }
+
+/* Keyboard shortcuts panel */
+.fl-sd-keys { padding-bottom: 4px; }
+.fl-sd-keyrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+  padding: 0 8px;
+}
+.fl-sd-keylabel { color: var(--label); }
+.fl-sd-keys-k { display: inline-flex; gap: 4px; flex: none; }
+.fl-sd-keys-k .fl-sd-kbd { display: inline-block; color: var(--label-2); font-size: var(--text-caption); min-width: 22px; }
+
+.fl-sd-empty { margin: 4px 8px 6px; color: var(--label-2); font-size: var(--text-body); line-height: var(--lh-body); text-wrap: pretty; }
+.fl-sd-live { margin: 4px 8px 2px; color: var(--label-2); font-size: var(--text-caption); line-height: var(--lh-caption); }
+
+.fl-sd-skel { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 8px; }
+.fl-sd-skel i, .fl-sd-skel b { display: block; border-radius: 2px; background: var(--fill-2); animation: fl-sd-pulse 1.2s var(--ease) infinite; }
+.fl-sd-skel i { width: 30px; height: 20px; margin: 0 0; }
+.fl-sd-skel b { width: 42%; height: 10px; }
+.fl-sd-skel:nth-child(odd) b { width: 30%; }
+@keyframes fl-sd-pulse { 50% { opacity: .6; } }
+
+.fl-sd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Spotlight overlay (no visible title-bar field: phone, or Ctrl+K without a shell field) */
+.fl-spot {
+  position: fixed;
+  inset: 0;
+  z-index: 2147480500;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: max(12vh, 24px) 16px 16px;
+}
+.fl-spot-box {
+  width: min(600px, 100%);
+  border-radius: 12px;
+  background: var(--cell);
+  box-shadow: var(--shadow-float), 0 0 0 1px var(--hairline);
+  overflow: hidden;
+  animation: fl-sd-in var(--dur-base, 200ms) var(--spring);
+}
+.fl-spot-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 16px;
+  color: var(--label-2);
+  border-bottom: 1px solid var(--hairline);
+}
+.fl-spot-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--label);
+  caret-color: var(--accent);
+  font: 400 var(--text-lead)/var(--lh-lead) var(--font-ui);
+}
+.fl-spot-input::placeholder { color: var(--label-3); }
+/* The input drops its own outline; the field carries the ring instead (review round 3, P2-5). */
+.fl-spot-field:has(.fl-spot-input:focus-visible) { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 12px 12px 0 0; }
+.fl-spot-input::-webkit-search-cancel-button { display: none; }
+.fl-sd.is-spot {
+  position: static;
+  max-height: min(60vh, 520px);
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+}
+.fl-sd.is-spot:empty, .fl-sd.is-spot[hidden] { display: none; }
+
+@media (max-width: 719px) {
+  .fl-sd-row { min-height: 44px; }
+  .fl-sd-chip { height: 44px; padding: 0 14px; }
+  .fl-sd-row .fl-sd-kbd { display: none; }
+  .fl-sd-x { opacity: 1; width: 36px; height: 36px; }
+  .fl-spot { padding-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-sd.is-in, .fl-spot-box { animation: fl-sd-fade var(--dur-fast, 120ms) linear; }
+  @keyframes fl-sd-fade { from { opacity: 0; } }
+  .fl-sd-skel i, .fl-sd-skel b { animation: none; }
+}

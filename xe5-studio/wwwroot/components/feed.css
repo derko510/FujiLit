@@ -1,0 +1,312 @@
+/* FujiLit feed (DESIGN.md 6.2, 7.6 Feed tile). Tokens come from styles.css; fallbacks keep it standalone. */
+
+.fl-feed {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  transition: opacity var(--dur-base, 200ms) var(--ease, cubic-bezier(.2,.8,.2,1));
+}
+.fl-feed.is-pending { opacity: .6; }
+
+.fl-feed__grid {
+  position: relative;
+  width: 100%;
+  contain: layout style;
+}
+
+.fl-feed__sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- tile ---------- */
+.fl-tile {
+  position: absolute;
+  top: 0; left: 0;
+  border-radius: 2px;
+  overflow: hidden;
+  background-color: var(--fill, rgba(255,255,255,.07));
+  contain: strict;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.fl-tile.is-parked { display: none; }
+
+.fl-tile__link {
+  position: absolute; inset: 0;
+  display: block;
+  border-radius: 2px;
+  outline: none;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fl-tile__tiny,
+.fl-tile__img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+/* 32px copy scaled up behind a 12px blur; the only blur in the app */
+.fl-tile__tiny {
+  opacity: 0;
+  filter: blur(12px);
+  transform: scale(1.08);
+}
+.fl-tile.has-tiny .fl-tile__tiny { opacity: 1; transition: opacity var(--dur-base, 200ms) linear; }
+.fl-tile.is-loaded .fl-tile__tiny { opacity: 0; transition: opacity var(--dur-slow, 320ms) linear var(--dur-fast, 120ms); }
+
+/* The photo develops in: out of the blur, into focus. */
+.fl-tile__img {
+  z-index: 2;
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.03);
+  transition: opacity var(--dur-base, 200ms) var(--ease, cubic-bezier(.2,.8,.2,1)), filter var(--dur-slow, 320ms) var(--ease, cubic-bezier(.2,.8,.2,1)), transform var(--dur-slow, 320ms) var(--ease, cubic-bezier(.2,.8,.2,1));
+}
+.fl-tile.is-loaded .fl-tile__img { opacity: 1; filter: none; transform: none; }
+/* Pressed (review round 3, P2-5): the photo darkens a step under the finger; it never moves. */
+.fl-tile.is-loaded .fl-tile__link:active .fl-tile__img { filter: brightness(.9); transition-duration: var(--dur-fast, 120ms); }
+
+/* While the photo is on its way: its own average colour with a slow sheen passing over it, so a cold
+   cache reads as loading, not as a wall of flat colour blocks. */
+.fl-tile__link::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.10) 50%, transparent 70%) no-repeat;
+  background-size: 250% 100%;
+  opacity: 0;
+  transition: opacity var(--dur-base, 200ms) linear;
+}
+.fl-tile:not(.is-loaded):not(.is-nophoto) .fl-tile__link::after {
+  opacity: 1;
+  animation: fl-tile-sheen 1.6s var(--ease) infinite;
+}
+@keyframes fl-tile-sheen { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+.fl-tile.is-nophoto .fl-tile__img,
+.fl-tile.is-nophoto .fl-tile__tiny { display: none; }
+
+/* scrim over the bottom third carrying the film badge and name */
+.fl-tile__scrim {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  min-height: 48%;
+  z-index: 3;
+  display: flex; align-items: flex-end;
+  padding: 12px 80px 12px 12px;
+  /* softer and taller than --scrim, so the badge and title read on bright photos without a hard band */
+  background: linear-gradient(to top, rgba(0,0,0,.66) 0%, rgba(0,0,0,.42) 36%, rgba(0,0,0,.14) 70%, rgba(0,0,0,0) 100%);
+  opacity: 0;
+  transition: opacity var(--dur-fast, 120ms) var(--ease, cubic-bezier(.2,.8,.2,1));
+  pointer-events: none;
+}
+.fl-tile__meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; max-width: 100%; }
+.fl-tile__namerow { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; max-width: 100%; }
+.fl-tile__namerow > .fl-tile__name { max-width: 100%; }
+.fl-tile__name {
+  color: #fff;
+  font: 600 var(--text-name)/var(--lh-name) var(--font-ui, "Segoe UI Variable Text", "Segoe UI", -apple-system, "SF Pro Text", system-ui, sans-serif);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+.fl-tile__hint {
+  display: none;
+  color: rgba(255,255,255,.88);
+  font: 400 var(--text-caption)/var(--lh-caption) var(--font-ui, "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, sans-serif);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+.fl-tile.has-hint .fl-tile__hint { display: block; }
+/* Search results (review P2-1): a short name-only scrim, always on, so the photo leads. The reason line shows
+   only when the match isn't the name; the film badge and the actions come back on hover or focus. */
+.fl-tile.is-matched .fl-tile__scrim { opacity: 1; }
+.fl-tile.is-matched:not(:hover):not(:focus-within) .fl-tile__scrim {
+  min-height: 0; padding: 24px 12px 10px;
+  background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0));
+}
+.fl-tile.is-matched:not(:hover):not(:focus-within) .fl-tile__namerow > :not(.fl-tile__name) { display: none; }
+.fl-tile.is-matched .fl-tile__hint { line-height: var(--lh-caption); }
+.fl-round[hidden] { display: none; }
+
+/* Film badge above the title: feed.js puts stock.badge({ overlay: true }) here (styled by stock.css).
+   Without the kit it prints the short film name as plain edge text. */
+.fl-tile__namerow > .fl-film { text-shadow: none; }
+.fl-tile__filmtext {
+  max-width: 100%;
+  color: #f4f3ef;
+  font: 600 12px/14px var(--font-edge, "Bahnschrift", "DIN Condensed", "Barlow Condensed", sans-serif);
+  font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+
+/* round actions */
+.fl-tile__actions {
+  position: absolute; right: 12px; bottom: 12px;
+  z-index: 4; /* above the photo (2) and the scrim (3) */
+  display: flex; gap: 8px;
+  opacity: 0;
+  transition: opacity var(--dur-fast, 120ms) var(--ease, cubic-bezier(.2,.8,.2,1));
+  pointer-events: none;
+}
+.fl-round {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 0; padding: 0;
+  display: inline-grid; place-items: center;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color var(--dur-fast, 120ms) var(--ease, cubic-bezier(.2,.8,.2,1)), color var(--dur-fast, 120ms) var(--ease, cubic-bezier(.2,.8,.2,1)), transform var(--dur-fast, 120ms) var(--ease, cubic-bezier(.2,.8,.2,1));
+}
+.fl-round:hover { background: rgba(0,0,0,.75); }
+.fl-round--add:hover { background: var(--accent, #35c27a); color: var(--on-accent, #0b0b0a); }
+.fl-round:active { transform: scale(var(--press-scale, .97)); }
+.fl-round:focus-visible { outline: 2px solid var(--accent, #35c27a); outline-offset: 2px; }
+
+/* favorite mark, top right: a small filled heart that stays when the pointer leaves */
+.fl-tile__saved {
+  position: absolute; top: 8px; right: 8px;
+  z-index: 4;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: none; place-items: center;
+  background: rgba(0,0,0,.55);
+  color: var(--accent, #35c27a);
+  pointer-events: none;
+}
+.fl-tile__saved svg { display: block; }
+.fl-tile.is-saved .fl-tile__saved { display: grid; }
+
+@media (hover: hover) {
+  .fl-tile:hover .fl-tile__scrim,
+  .fl-tile:hover .fl-tile__actions { opacity: 1; }
+  .fl-tile:hover .fl-tile__actions { pointer-events: auto; }
+  .fl-tile:hover .fl-tile__saved { display: none; }
+}
+.fl-tile:focus-within .fl-tile__scrim,
+.fl-tile:focus-within .fl-tile__actions { opacity: 1; }
+.fl-tile:focus-within .fl-tile__actions { pointer-events: auto; }
+
+/* focus ring: 2px accent, drawn inside so the clipped tile still shows it */
+/* (a ring on the tile itself, above the photo and scrim, which would cover an inset shadow on the link) */
+.fl-tile:has(.fl-tile__link:focus-visible) { z-index: 2; }
+.fl-tile:has(.fl-tile__link:focus-visible)::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: 2px;
+  box-shadow: inset 0 0 0 2px var(--accent, #35c27a), inset 0 0 0 4px var(--window, #161716);
+}
+
+/* no-photo tile: the large stock form */
+.fl-tile__nophoto {
+  --np-main: #1f5fae; --np-band: #d9dde2;
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  gap: 8px;
+  padding: 16px calc(12% + 16px) 16px 16px;
+  background: linear-gradient(to left, var(--np-band) 12%, var(--np-main) 12%);
+}
+/* the short film name, large (same size as stock.tile's) */
+.fl-tile__npcode {
+  max-width: 100%;
+  font: 600 28px/34px var(--font-edge, "Bahnschrift", "DIN Condensed", "Barlow Condensed", sans-serif);
+  font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.fl-tile__npname {
+  font: 600 var(--text-name)/var(--lh-name) var(--font-ui, "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, sans-serif);
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fl-tile.is-nophoto .fl-tile__scrim { display: none; }
+
+/* Touch (review P1-7): one heart with a 44px target at the tile's top right, always there; Add to Camera
+   and the rest stay in the long-press menu. Keyed off (hover: none) and the phone class, so a narrow
+   window with a mouse gets it too. */
+@media (hover: none) {
+  .fl-tile__actions { opacity: 1; pointer-events: auto; top: 0; right: 0; bottom: auto; gap: 0; }
+  .fl-tile__actions .fl-round--add { display: none; }
+  .fl-tile__actions .fl-round--fav { width: 44px; height: 44px; padding: 8px; background: transparent; }
+  .fl-tile__actions .fl-round--fav svg { box-sizing: content-box; width: 16px; height: 16px; padding: 6px; border-radius: 50%; background: rgba(0,0,0,.5); }
+  .fl-tile__saved { display: none !important; }
+}
+.fl-feed--phone .fl-tile__actions { opacity: 1; pointer-events: auto; top: 0; right: 0; bottom: auto; gap: 0; }
+.fl-feed--phone .fl-tile__actions .fl-round--add { display: none; }
+.fl-feed--phone .fl-tile__actions .fl-round--fav { width: 44px; height: 44px; padding: 8px; background: transparent; }
+.fl-feed--phone .fl-tile__actions .fl-round--fav svg { box-sizing: content-box; width: 16px; height: 16px; padding: 6px; border-radius: 50%; background: rgba(0,0,0,.5); }
+.fl-feed--phone .fl-tile__saved { display: none !important; }
+.fl-feed--phone .fl-round:hover { background: transparent; }
+
+/* Phone scrim: always on. Per-photo grids (the doomscroll) carry only the name on a short scrim so the
+   photo leads; per-sim grids (search, See all) keep the film badge and the reason it matched. */
+.fl-feed--phone .fl-tile__scrim { opacity: 1; padding: 8px; }
+.fl-feed--phone.fl-feed--photo .fl-tile__scrim {
+  min-height: 0; padding: 24px 8px 8px;
+  background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0));
+}
+.fl-feed--phone.fl-feed--photo .fl-tile__namerow > :not(.fl-tile__name) { display: none; }
+.fl-feed--phone.fl-feed--sim .fl-tile__scrim { min-height: 40%; }
+/* Phone search results: the same short scrim as the doomscroll; the badge is on the sim page. */
+.fl-feed--phone .fl-tile.is-matched .fl-tile__scrim {
+  min-height: 0; padding: 24px 8px 8px;
+  background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0));
+}
+.fl-feed--phone .fl-tile.is-matched .fl-tile__namerow > :not(.fl-tile__name) { display: none; }
+
+/* ---------- skeletons ---------- */
+.fl-feed__skel {
+  position: absolute; top: 0; left: 0;
+  border-radius: 2px;
+  background: var(--fill, rgba(255,255,255,.07));
+  animation: fl-feed-pulse 1.2s var(--ease, cubic-bezier(.2,.8,.2,1)) infinite alternate;
+  contain: strict;
+}
+@keyframes fl-feed-pulse { from { opacity: 1; } to { opacity: .6; } }
+
+/* ---------- foot: error and end ---------- */
+.fl-feed__foot:empty { display: none; }
+.fl-feed__foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  padding: 24px 0 32px;
+  color: var(--label-2, #a9aba6);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui, "Segoe UI Variable Text", "Segoe UI", -apple-system, system-ui, sans-serif);
+}
+.fl-feed__foot p { margin: 0; }
+.fl-feed__foot.is-end { flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 32px; padding-bottom: 48px; }
+.fl-feed__endrow { display: flex; gap: 8px; }
+
+/* Back to top, Shuffle and Try again are the shell's .btn family (review round 3, P2-3). */
+.fl-feed__foot .btn { flex: none; }
+
+/* ---------- flying copy and zoom fallback ---------- */
+.fl-fly {
+  position: fixed; z-index: 1000;
+  width: 24px; height: 24px;
+  border-radius: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: var(--shadow-float, 0 12px 32px rgba(0,0,0,.5), 0 2px 6px rgba(0,0,0,.3));
+}
+.fl-fly img, .fl-zoom-ghost img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fl-zoom-ghost {
+  position: fixed; z-index: 900;
+  border-radius: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+
+::view-transition-group(sim-hero) { animation-duration: var(--dur-slow, 320ms); animation-timing-function: var(--spring, cubic-bezier(.16,1,.3,1)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-feed__skel { animation: none; opacity: .8; }
+  .fl-round:active { transform: none; }
+  .fl-tile__img, .fl-tile__scrim, .fl-tile__actions, .fl-round { transition: opacity var(--dur-fast, 120ms) linear; }
+  .fl-tile__img { filter: none; transform: none; }
+  .fl-tile:not(.is-loaded):not(.is-nophoto) .fl-tile__link::after { animation: none; opacity: 0; }
+}
+
+@media (forced-colors: active) {
+  .fl-tile__link:focus-visible { outline: 2px solid CanvasText; }
+}

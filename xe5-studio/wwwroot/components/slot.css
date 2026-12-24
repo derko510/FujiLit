@@ -1,0 +1,139 @@
+/* FujiLit world kit: slot tile and slot strip. One tile everywhere (review P2-2): My Camera, My Sims, the bag's
+   slot picker and the load review all draw it from components/slot.js. */
+.fl-slot {
+  --slot-size: 44px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  width: var(--slot-size);
+  min-width: 0;
+}
+.fl-slot.is-row { --slot-size: 40px; }
+
+/* Dot row above the tile: red index dot, or a hollow pointer dot */
+.fl-slot-dots {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  margin-bottom: 4px;
+}
+.fl-slot-dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity var(--dur-fast, 150ms) var(--ease, ease-out);
+}
+.fl-slot-dot.is-index { background: var(--red-fill, var(--red)); }
+.fl-slot-dot.is-pointer { border: 1.5px solid var(--label-2); }
+.fl-slot.is-in-use .fl-slot-dot.is-index { opacity: 1; }
+.fl-slot.is-pointer .fl-slot-dot.is-pointer { opacity: 1; }
+
+.fl-slot-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--slot-size);
+  height: var(--slot-size);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--plate);
+  box-shadow: inset 0 1px 0 var(--plate-edge), inset 0 0 0 1px var(--hairline);
+  color: var(--engrave);
+  font: inherit;
+  transform-style: preserve-3d;
+}
+.fl-slot-tile .fl-photo { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+button.fl-slot-tile {
+  cursor: pointer;
+  transition: background-color var(--dur-fast, 150ms) var(--ease, ease-out), transform var(--dur-fast, 150ms) var(--ease, ease-out);
+}
+button.fl-slot-tile:hover:not(:disabled) { background: color-mix(in srgb, var(--plate) 88%, var(--label)); }
+button.fl-slot-tile:active:not(:disabled) { background: color-mix(in srgb, var(--plate) 80%, var(--label)); transform: scale(.96); }
+button.fl-slot-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button.fl-slot-tile[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+button.fl-slot-tile[aria-checked="true"].has-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.fl-slot-engrave {
+  font-size: var(--text-title, 20px);
+  line-height: 20px;
+  color: var(--engrave);
+  padding-top: 1px;
+}
+.fl-slot.is-row .fl-slot-engrave { font-size: var(--text-caption, 12px); line-height: 14px; }
+/* No photo: the slot's film colours, band on the right as on the stock tab; the code engraved in the film's ink. */
+.fl-slot-tile.is-stock,
+button.fl-slot-tile.is-stock:hover:not(:disabled),
+button.fl-slot-tile.is-stock:active:not(:disabled) { background: linear-gradient(to right, var(--stock-main) 0 86%, var(--stock-band) 86% 100%); }
+.fl-slot-tile.is-stock .fl-slot-engrave { color: var(--stock-ink); padding-right: 6px; }
+button.fl-slot-tile.is-stock:hover:not(:disabled) { filter: brightness(1.08); }
+button.fl-slot-tile.is-stock:active:not(:disabled) { filter: brightness(.94); }
+.fl-slot-label-code[hidden] { display: none; }
+
+/* The load's ring on a tile (setState): what is about to change, is being written, and how it ended. */
+.fl-slot.is-target .fl-slot-tile { box-shadow: inset 0 0 0 2px var(--window), 0 0 0 2px var(--label); }
+.fl-slot.is-writing .fl-slot-tile { box-shadow: 0 0 0 2px var(--red-fill, var(--red)); }
+.fl-slot.is-done .fl-slot-tile { box-shadow: 0 0 0 2px var(--accent); }
+.fl-slot.is-failed .fl-slot-tile { box-shadow: 0 0 0 2px var(--label-3); }
+.fl-slot.is-partial .fl-slot-tile, .fl-slot.is-unknown .fl-slot-tile { box-shadow: 0 0 0 2px var(--red-fill, var(--red)); }
+
+.fl-slot-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.fl-slot-label-name {
+  font-size: var(--text-caption, 12px);
+  line-height: var(--lh-caption, 16px);
+  font-weight: 600;
+  color: var(--label);
+}
+.fl-slot-label-code {
+  font-size: var(--text-caption, 12px);
+  line-height: 14px;
+  color: var(--label-3);
+}
+.fl-slot-name {
+  max-width: 100%;
+  margin-top: 4px;
+  font-size: var(--text-caption, 12px);
+  line-height: var(--lh-caption, 16px);
+  color: var(--label-2);
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: text;
+}
+
+.fl-slot.is-disabled { opacity: .45; }
+.fl-slot.is-disabled .fl-slot-tile { cursor: default; }
+
+/* Strip */
+.fl-slotstrip {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+.fl-slotstrip.has-names .fl-slot { width: 72px; }
+.fl-slotstrip.is-disabled .fl-slot { opacity: .45; }
+.fl-slotstrip.is-disabled .fl-slot.is-disabled { opacity: .45; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-slot-dot, button.fl-slot-tile { transition-duration: 1ms; }
+  button.fl-slot-tile:active:not(:disabled) { transform: none; }
+}

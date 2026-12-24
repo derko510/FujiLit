@@ -1,0 +1,245 @@
+/* FujiLit — My Camera (U7). Shared kit classes (.u7-btn, .u7-rebate, .u7-photo…) live in my-sims.css. */
+
+.u7-camhead { gap: 12px; }
+.u7-camrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.u7-cammeta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; min-height: 30px; }
+.u7-cam-model { font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 600; }
+.u7-cam-status { display: inline-flex; align-items: center; gap: 8px; font-size: var(--text-body); color: var(--label-3); }
+.u7-cam-status.is-on { color: var(--label); }
+.u7-dot-on { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.u7-dot-on.is-grey { background: var(--label-3); }
+
+/* Experimental body: a gentle note, not a warning. */
+.u7-note {
+  margin: 0 0 24px; padding: 8px 12px; border-radius: 8px; background: var(--grouped);
+  border: 1px solid var(--hairline); color: var(--label-2); max-width: 72ch;
+}
+
+.u7-error {
+  margin: 0 0 24px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--hairline);
+  background: var(--grouped); color: var(--red-text, var(--red)); max-width: 72ch;
+}
+
+/* ---------- Disconnected ---------- */
+.u7-connect {
+  display: flex; gap: 32px; align-items: flex-start; padding: 24px; margin-bottom: 40px;
+  border-radius: 8px; background: var(--grouped); border: 1px solid var(--hairline); max-width: 880px;
+}
+.u7-connect-art { flex: none; color: var(--label); padding-top: 4px; }
+.u7-camdraw .cd-plate { fill: var(--plate); }
+.u7-camdraw .cd-band { fill: var(--plate); filter: brightness(.86); }
+.u7-camdraw .cd-line { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.u7-camdraw .cd-plate.cd-line { fill: var(--plate); }
+.u7-camdraw .cd-glass { fill: var(--window); }
+.u7-camdraw .cd-dot { fill: var(--red); }
+.u7-connect-body { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.u7-connect-title { margin: 0; font-size: var(--text-lead); line-height: var(--lh-lead); font-weight: 600; }
+.u7-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 64ch; }
+.u7-steps li { padding-left: 4px; }
+.u7-steps li::marker { color: var(--label-2); font-variant-numeric: tabular-nums; }
+.u7-connect-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.u7-connect-art .fl-camera { display: block; }
+.u7-para { margin: 0; color: var(--label-2); max-width: 64ch; }
+.u7-unsupported .u7-connect-title { font-size: var(--text-title); line-height: var(--lh-title); letter-spacing: -0.01em; }
+@media (max-width: 719px) {
+  .u7-connect { flex-direction: column; gap: 16px; padding: 16px; }
+  .u7-connect-actions .btn { height: 44px; }
+}
+
+/* ---------- Shelf of slots ---------- */
+.u7-shelfsec { margin-bottom: 40px; }
+.u7-sechead { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+.u7-sechead .u7-h2 { margin-right: auto; }
+/* Every slot on screen at once (review P2-5): one row of 4, 6 or 7 when the column is wide enough,
+   otherwise rows of equal tiles. No carousel, no paging. Sized from the section's own width. */
+.u7-shelfsec { container-type: inline-size; }
+.u7-shelf {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: 16px 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(112px, 100%), 1fr));
+}
+@container (min-width: 880px) {
+  .u7-shelf { grid-template-columns: repeat(var(--u7-cols, 7), minmax(0, 1fr)); }
+  .u7-shelfsec.is-few .u7-shelf { grid-template-columns: repeat(var(--u7-cols, 4), minmax(0, 240px)); }
+}
+/* Narrow tiles: the slot name steps down a size so two lines fit on the photo. */
+@container (max-width: 1400px) {
+  .u7-shelf .u7-nametile-name, .u7-shelf .u7-photoname-name { font-size: var(--text-lead); line-height: var(--lh-lead); }
+  .u7-shelf .u7-nametile-name { -webkit-line-clamp: 3; }
+  .u7-shelf .u7-nametile { padding: 8px calc(12% + 8px) 8px 8px; }
+  .u7-shelf .u7-photoname-name { left: 8px; right: 8px; bottom: 6px; }
+}
+.u7-slotcard { min-width: 0; display: flex; flex-direction: column; }
+/* The red index dot sits inside the tile's top-left corner, ringed so it reads on any photo (review P2-13). */
+.u7-index {
+  position: absolute; top: 8px; left: 8px; z-index: 2; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red-fill, var(--red)); box-shadow: 0 0 0 2px rgba(11, 11, 10, .55);
+  opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) var(--ease);
+}
+.u7-index.is-on { opacity: 1; }
+.u7-slotcard-media { position: relative; }
+.u7-slotcard.is-selected .u7-card-open { outline: 2px solid var(--label); outline-offset: 2px; }
+.u7-slotcard.is-stale .u7-slotcard-media { opacity: .72; }
+
+.u7-slot-empty {
+  background: var(--plate); box-shadow: inset 0 1px 0 var(--plate-edge);
+  display: grid; place-items: center;
+}
+.u7-slot-empty .u7-engrave { font-family: var(--font-edge); font-size: var(--text-title); line-height: var(--lh-title); }
+.u7-slot-empty.is-pulse { animation: u7-pulse 1.2s var(--ease) infinite alternate; }
+
+/* The slot's own name is the tile's large text (review P1-6). No photo: the film's stock colours with
+   its band down the right 12%, the name in the UI voice, verbatim ("Portra  800" keeps its two spaces). */
+.u7-nametile {
+  background: var(--tab-main);
+  color: var(--tab-ink);
+  display: flex; align-items: flex-end;
+  padding: 12px calc(12% + 12px) 12px 12px; box-sizing: border-box;
+}
+.u7-nametile::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 12%; background: var(--tab-band);
+}
+.u7-nametile-name, .u7-photoname-name {
+  font-size: var(--text-title); line-height: var(--lh-title); font-weight: 600; letter-spacing: -0.01em;
+  white-space: pre-wrap; overflow-wrap: anywhere; user-select: text;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.u7-photoname { position: relative; }
+.u7-photoname::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60%;
+  background: var(--scrim, linear-gradient(to top, rgba(0, 0, 0, .6), transparent)); pointer-events: none;
+  border-radius: 0;
+}
+.u7-photoname-name {
+  position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 1; color: #fff;
+  -webkit-line-clamp: 2;
+}
+@media (max-width: 719px) {
+  .u7-nametile-name, .u7-photoname-name { font-size: var(--text-lead); line-height: var(--lh-lead); }
+  .u7-nametile { padding: 8px calc(12% + 8px) 8px 8px; }
+  .u7-photoname-name { left: 8px; right: 8px; bottom: 6px; }
+}
+
+.u7-slot-label { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.u7-slot-n { font-size: var(--text-body); line-height: var(--lh-body); font-weight: 600; }
+.u7-slot-code { font-size: var(--text-edge); line-height: var(--lh-edge); color: var(--label-3); }
+.u7-inuse { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--red-text, var(--red)); font-weight: 500; }
+.u7-tag {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 3px;
+  font-size: var(--text-caption); line-height: var(--lh-caption); font-weight: 500; color: var(--orange);
+  border: 1px solid var(--orange); background: transparent; align-self: center;
+}
+.u7-slot-name { margin: 4px 0 0; font-size: var(--text-body); line-height: var(--lh-body); font-weight: 600; }
+.u7-slot-name.is-muted { color: var(--label-3); font-weight: 400; }
+.u7-slot-action { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 4px; min-height: 18px; }
+.u7-match {
+  color: var(--accent); font-size: var(--text-caption); line-height: var(--lh-caption); text-decoration: none; border-radius: 3px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.u7-match:hover { text-decoration: underline; text-underline-offset: 3px; }
+.u7-match.is-near { color: var(--label-2); }
+.u7-match.is-near:hover { color: var(--label); }
+.u7-saved { display: inline-flex; align-items: center; gap: 4px; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+.u7-saved svg { color: var(--accent); }
+.u7-keep.btn { height: auto; min-height: 24px; padding: 2px 4px; margin-left: -4px; gap: 4px; font-size: var(--text-caption); line-height: var(--lh-caption); }
+@media (max-width: 719px) {
+  .u7-slot-action .u7-keep.btn { min-height: 44px; }
+}
+
+/* ---------- Inline rename ---------- */
+.u7-rename { margin-top: 4px; display: flex; flex-direction: column; gap: 8px; }
+.u7-rename-row { position: relative; }
+.u7-rename-input {
+  box-sizing: border-box; width: 100%; height: 30px; padding: 0 44px 0 8px; border-radius: 5px;
+  border: 1px solid var(--hairline); background: var(--cell); color: var(--label);
+  font: inherit; font-size: var(--text-body); font-weight: 600; white-space: pre; caret-color: var(--accent);
+}
+.u7-rename-input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+.u7-rename-input:disabled { opacity: .45; }
+.u7-rename-count {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-3); font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.u7-rename-actions { display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
+.u7-rename-go { height: auto; min-height: 30px; padding: 6px 12px; white-space: normal; text-align: left; justify-content: flex-start; }
+.u7-rename-go-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.u7-rename-actions .u7-rename-cancel { align-self: flex-start; }
+.u7-rename-hint { margin: 0; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+.u7-rename-hint:empty { display: none; }
+.u7-rename-hint.is-error { color: var(--red-text, var(--red)); }
+@media (max-width: 719px) {
+  .u7-rename-input { height: 44px; font-size: var(--text-body); }
+  .u7-rename-actions .btn { height: 44px; }
+}
+
+/* ---------- Slot detail ---------- */
+.u7-detail {
+  margin: -16px 0 40px; padding: 16px; border-radius: 8px; background: var(--grouped);
+  border: 1px solid var(--hairline); max-width: 880px; outline: none;
+}
+@media (min-width: 1700px) { .u7-detail { max-width: 1200px; } }
+.u7-detail:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.u7-detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.u7-detail-head > div { min-width: 0; }
+.u7-detail-sub { margin: 4px 0 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+.u7-detail-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 719px) { .u7-detail-cols { grid-template-columns: 1fr; } }
+.u7-glist { margin: 0; border-radius: 8px; background: var(--cell); border: 1px solid var(--hairline); }
+.u7-grow { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; }
+.u7-grow + .u7-grow { border-top: 1px solid var(--hairline); }
+.u7-grow dt { color: var(--label-2); }
+.u7-grow dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; user-select: text; }
+.u7-grow dd.is-muted { color: var(--label-3); font-weight: 400; }
+
+/* ---------- Backups on My Camera: one row per set, one "Put back…" ---------- */
+.u7-backsec { max-width: 880px; }
+.u7-bsets { list-style: none; margin: 0; padding: 0; border-radius: 8px; background: var(--grouped); border: 1px solid var(--hairline); }
+.u7-bset { display: flex; align-items: center; gap: 16px; padding: 12px 16px; min-height: 44px; }
+.u7-bset + .u7-bset { border-top: 1px solid var(--hairline); }
+.u7-bset-text { display: flex; flex-direction: column; min-width: 0; margin-right: auto; }
+.u7-bset-title { font-weight: 600; }
+.u7-bset-films { display: inline-flex; gap: 4px; flex: none; }
+@media (max-width: 719px) {
+  .u7-bset { flex-wrap: wrap; padding: 12px; }
+  .u7-bset-films { order: 3; width: 100%; }
+  .u7-bset .btn { height: 44px; }
+}
+
+/* Slot chooser for a backup set: the shared .fl-popover, placed against the viewport. */
+.u7-chooser.fl-popover { position: fixed; z-index: 60; padding: 12px; max-width: calc(100vw - 32px); transform-origin: top right; }
+.u7-chooser .u7-pop-title { margin: 0; padding: 4px 4px 0; font-weight: 600; }
+.u7-chooser .u7-pop-msg { margin: 4px 0 8px; padding: 0 4px; font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); }
+/* Another body: the caution line sits in a quiet filled box (no amber outside tags, no side bar). */
+.u7-chooser .u7-pop-msg.is-caution {
+  padding: 8px; border-radius: 5px; border: 1px solid var(--hairline); background: var(--fill); color: var(--label);
+}
+.u7-choices { display: flex; flex-direction: column; max-height: min(320px, 60vh); overflow-y: auto; scrollbar-width: thin; }
+.u7-choice.fl-popover-item {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  min-height: max(36px, var(--hit)); padding: 4px 8px; border-radius: 5px; cursor: pointer;
+}
+.u7-choice:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* A slot this body can't take: dimmed, but its reason stays readable. */
+.u7-choice.fl-popover-item:disabled { opacity: 1; cursor: default; }
+.u7-choice:disabled .u7-choice-slot, .u7-choice:disabled .u7-choice-name, .u7-choice:disabled > :last-child { opacity: .45; }
+.u7-choice-slot { color: var(--label-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.u7-choice-main { display: flex; flex-direction: column; min-width: 0; }
+.u7-choice-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+.u7-choice-why { font-size: var(--text-caption); line-height: var(--lh-caption); color: var(--label-2); white-space: normal; }
+@media (max-width: 719px) { .u7-choice.fl-popover-item { min-height: 44px; } }
+.u7-bset-title { overflow-wrap: anywhere; }
+.u7-empty.fl-empty { max-width: 72ch; }
+/* ---------- Wide windows: the chosen slot's settings beside the grid (review round 3, P1-4) ----------
+   At 1600px and up the seven tiles take two rows of four on the left and the slot's settings, on the engraved
+   scales, fill the right column, so the screen the owner comes back to has no empty two-thirds. */
+.u7-scale { display: flex; justify-content: flex-end; }
+.u7-grow.has-scale { align-items: center; }
+@media (min-width: 1600px) {
+  .u7-camlayout.is-side {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 34%); gap: 32px; align-items: start; margin-bottom: 40px;
+  }
+  .u7-camlayout.is-side .u7-shelfsec { margin-bottom: 0; }
+  .u7-camlayout.is-side .u7-shelfsec .u7-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .u7-camlayout.is-side .u7-shelfsec.is-few .u7-shelf { grid-template-columns: repeat(var(--u7-cols, 4), minmax(0, 1fr)); }
+  .u7-camlayout.is-side .u7-detail { margin: 36px 0 0; max-width: none; position: sticky; top: 16px; }
+  .u7-camlayout.is-side .u7-detail-cols { grid-template-columns: 1fr; gap: 16px; }
+}

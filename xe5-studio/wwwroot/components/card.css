@@ -1,0 +1,152 @@
+/* FujiLit world kit: shelf card. No box, no shadow, no lift or zoom. */
+.fl-card {
+  position: relative;
+  flex: none;
+  min-width: 0;
+}
+.fl-card-media { position: relative; }
+
+.fl-card-open {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 2px;
+  outline: none;
+  -webkit-user-drag: none;
+}
+.fl-card-open .fl-photo { border-radius: 2px 2px 0 0; }
+.fl-card-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.fl-card-open:active .fl-photo { filter: brightness(.9); }
+.fl-card-open .fl-photo { transition: filter var(--dur-fast, 120ms) var(--ease, ease-out); }
+
+/* In Favorites: a small filled heart at top right (hidden while the hover heart is showing) */
+.fl-card-saved {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .55);
+  color: var(--accent);
+  pointer-events: none;
+}
+.fl-card-saved svg { display: block; }
+.fl-card.is-saved .fl-card-saved { display: inline-flex; }
+@media (hover: hover) {
+  .fl-card.is-saved:hover .fl-card-saved,
+  .fl-card.is-saved:focus-within .fl-card-saved { display: none; }
+}
+
+/* Actions: two 28px round buttons at the photo's bottom right (above the 22px strip) */
+.fl-card-actions {
+  position: absolute;
+  right: 8px;
+  bottom: 30px;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast, 120ms) var(--ease, ease-out);
+}
+.fl-card:hover .fl-card-actions,
+.fl-card:focus-within .fl-card-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* In the bag the check + slot code stays visible */
+.fl-card.is-in-bag .fl-card-actions { opacity: 1; pointer-events: auto; }
+.fl-card.is-in-bag:not(:hover):not(:focus-within) .fl-card-save { opacity: 0; pointer-events: none; }
+/* Touch (review P1-7): the heart sits at the photo's top right, always there, with a 44px target;
+   "+" stays only as the in-bag marker; everything else is in the long-press menu and on the sim page. */
+@media (hover: none) {
+  .fl-card-actions { position: static; opacity: 1; pointer-events: none; }
+  .fl-card:not(.is-in-bag) .fl-card-add { display: none; }
+  .fl-card.is-in-bag .fl-card-add { position: absolute; right: 8px; bottom: 30px; pointer-events: auto; }
+  .fl-card .fl-card-save,
+  .fl-card.is-in-bag:not(:hover):not(:focus-within) .fl-card-save {
+    position: absolute; top: 0; right: 0;
+    width: 44px; height: 44px; padding: 8px;
+    opacity: 1; pointer-events: auto;
+    background: transparent;
+  }
+  .fl-card .fl-card-save svg { box-sizing: content-box; padding: 6px; border-radius: 50%; background: rgba(0, 0, 0, .5); }
+  .fl-card .fl-card-save:hover, .fl-card .fl-card-save:active { background: transparent; }
+  .fl-card-saved { display: none !important; }
+}
+
+.fl-round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, .55);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color var(--dur-fast, 120ms) var(--ease, ease-out), color var(--dur-fast, 120ms) var(--ease, ease-out), opacity var(--dur-fast, 120ms) var(--ease, ease-out), transform var(--dur-fast, 120ms) var(--ease, ease-out);
+}
+.fl-round:hover { background: rgba(0, 0, 0, .72); }
+.fl-round:active { background: rgba(0, 0, 0, .85); transform: scale(var(--press-scale, .97)); }
+.fl-round:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fl-round:disabled { opacity: .45; cursor: default; }
+.fl-round[hidden] { display: none; }
+.fl-card-add:not(:disabled):hover { background: var(--accent); color: var(--on-accent); }
+.fl-card-save[aria-pressed="true"] { color: var(--accent); }
+.fl-card-save svg { display: block; }
+.fl-card.is-in-bag .fl-card-add { padding: 0 9px 0 7px; }
+.fl-card.is-in-bag .fl-card-add:not(:disabled):hover { background: rgba(0, 0, 0, .72); color: #ffffff; }
+.fl-card-slot { font-size: 13px; line-height: 14px; padding-top: 1px; }
+
+/* Text: 8px under the strip; name one line, look one line */
+.fl-card-text { padding-top: 8px; min-width: 0; }
+.fl-card-name {
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  font-weight: 600;
+  color: var(--label);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: text;
+}
+.fl-card-look {
+  font-size: var(--text-caption);
+  line-height: var(--lh-caption);
+  color: var(--label-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fl-card.is-disabled { opacity: .45; }
+.fl-card.is-disabled .fl-card-open { cursor: default; }
+
+/* Skeleton: fill photo, black strip without print, two bars; opacity pulse 1 to .6 over 1.2s */
+.fl-card.is-skeleton { animation: fl-card-pulse 1.2s var(--ease, ease-out) infinite alternate; }
+.fl-card.is-skeleton .fl-photo.is-skeleton { animation: none; border-radius: 2px 2px 0 0; }
+.fl-rebate.is-blank { height: 22px; background: var(--rebate, #0b0b0a); border-radius: 0 0 2px 2px; }
+.fl-card-skel-photo { aspect-ratio: 3 / 2; background: var(--fill); border-radius: 2px 2px 0 0; }
+.fl-card-bar { height: 10px; border-radius: 2px; background: var(--fill-2); }
+.fl-card-bar.is-name { width: 70%; margin: 4px 0 8px; }
+.fl-card-bar.is-look { width: 88%; height: 8px; }
+@keyframes fl-card-pulse {
+  from { opacity: 1; }
+  to { opacity: .6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-card.is-skeleton { animation: none; opacity: .8; }
+  .fl-round:active { transform: none; }
+}

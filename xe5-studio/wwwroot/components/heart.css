@@ -1,0 +1,38 @@
+/* FujiLit — the Favorites heart (sim page actions, feed tile quick actions).
+   Outline heart in the button's ink; filled with --accent once it is a favorite. */
+.fl-heart svg { display: block; overflow: visible; }
+.fl-heart svg path { fill: none; transition: fill var(--dur-fast, 150ms) var(--ease); }
+.fl-heart[aria-pressed="true"] { color: var(--accent); }
+.fl-heart[aria-pressed="true"] svg path { fill: currentColor; }
+.fl-heart.is-busy { cursor: progress; }
+
+/* the one-beat pulse when it turns on (the bag count's 1.15 pulse, 180ms) */
+.fl-heart.is-pop svg { animation: fl-heart-pop var(--dur-fast, 150ms) var(--ease); }
+@keyframes fl-heart-pop { 50% { transform: scale(1.15); } }
+
+/* sim page: the partner to Add to Camera, the one way to keep a sim ("Favorite" / "In Favorites") */
+.fl-heart--sim { flex: none; width: 40px; padding: 0; }
+.fl-heart--sim.has-text { width: auto; padding: 0 16px 0 14px; }
+.fl-heart--sim.has-text[aria-pressed="true"] { border-color: color-mix(in srgb, var(--accent, #35c27a) 45%, transparent); }
+/* sim page phone header: 44px square beside Back */
+.fl-heart--head {
+  display: none;
+  align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 5px;
+  background: transparent; color: var(--label);
+  cursor: pointer;
+}
+.fl-heart--head:hover:not(:disabled) { background: var(--fill); }
+.fl-heart--head:active:not(:disabled) { background: var(--fill-2); }
+.fl-heart--head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fl-heart--head[aria-pressed="true"] { color: var(--accent); }
+@media (max-width: 719px) { .fl-heart--head { display: inline-flex; } }
+
+/* feed tile: the round photo button; on, the heart reads green on the dark disc */
+.fl-round.fl-heart[aria-pressed="true"] { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-heart svg path { transition: none; }
+  .fl-heart.is-pop svg { animation: none; }
+}

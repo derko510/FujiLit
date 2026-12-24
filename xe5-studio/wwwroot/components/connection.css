@@ -1,0 +1,378 @@
+/* FujiLit — camera connection card (U8). DESIGN.md 8.1, redesigned as a pairing card:
+   the camera sits large and centred on a soft spotlight with a status badge on it; title,
+   a quiet firmware line, the bag row, one full-width primary and a plain "Not now".
+   Bottom right on desktop (bottom centre above the tab bar on phone), at most about 360x340, no
+   scrim; the app stays usable. Springs up with a light backdrop blur (the one blur besides the
+   photo placeholder and the import backdrop), flashes once on connect, slides away on dismiss.
+   Reduced motion: opacity only. */
+
+.fl-conn {
+  --fl-conn-r: 16px;
+  --fl-conn-x: 0px;
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 15; /* above the page, below the bag drawer (20) and sheets (40): review P2-8 */
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 0 0 12px;
+  border-radius: var(--fl-conn-r);
+  background: color-mix(in srgb, var(--cell) 86%, transparent);
+  -webkit-backdrop-filter: blur(0px) saturate(1);
+  backdrop-filter: blur(0px) saturate(1);
+  color: var(--label);
+  box-shadow: var(--shadow-float), inset 0 0 0 1px var(--hairline);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui);
+  text-align: center;
+  user-select: none;
+  opacity: 0;
+  transform: translate(var(--fl-conn-x), 48px) scale(.96);
+  transform-origin: 100% 100%;
+  transition:
+    opacity var(--dur-base) var(--ease),
+    transform 420ms var(--spring),
+    backdrop-filter 420ms var(--ease),
+    -webkit-backdrop-filter 420ms var(--ease);
+}
+.fl-conn:focus { outline: none; }
+.fl-conn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fl-conn.is-in {
+  opacity: 1;
+  transform: translate(var(--fl-conn-x), 0) scale(1);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+}
+.fl-conn.is-leaving {
+  opacity: 0;
+  transform: translate(var(--fl-conn-x), calc(100% + 48px)) scale(.98);
+  transition: opacity var(--dur-fast) var(--ease), transform var(--dur-base) var(--ease);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- stage: spotlight + camera */
+.fl-conn-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 20px 24px 8px;
+}
+.fl-conn-spot {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 62% at 50% 56%, color-mix(in srgb, var(--label) 15%, transparent) 0%, color-mix(in srgb, var(--label) 6%, transparent) 52%, transparent 78%);
+}
+.fl-conn-art {
+  position: relative;
+  width: 184px;
+  max-width: 100%;
+  animation: fl-conn-art-in 640ms var(--spring) 80ms both;
+}
+.fl-conn-art > svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* Wordier states give the camera less room, so the card stays near 340px tall. */
+.fl-conn[data-kind="wrongMode"] .fl-conn-stage,
+.fl-conn[data-kind="inUse"] .fl-conn-stage,
+.fl-conn[data-kind="unsupported"] .fl-conn-stage { padding-top: 16px; }
+.fl-conn[data-kind="wrongMode"] .fl-conn-art { width: 120px; }
+.fl-conn[data-kind="inUse"] .fl-conn-art,
+.fl-conn[data-kind="unsupported"] .fl-conn-art { width: 152px; }
+.fl-conn[data-kind="wrongMode"] .fl-conn-badge { width: 28px; height: 28px; }
+.fl-conn:has(.fl-conn-bag, .fl-conn-note) .fl-conn-stage { padding-top: 16px; }
+.fl-conn:has(.fl-conn-bag, .fl-conn-note) .fl-conn-art { width: 144px; }
+.fl-conn:has(.fl-conn-bag):has(.fl-conn-note) .fl-conn-art { width: 112px; }
+@keyframes fl-conn-art-in {
+  from { opacity: 0; transform: translateY(14px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+.fl-conn-stage.is-snap .fl-conn-art { animation: fl-conn-snap 380ms var(--ease); }
+@keyframes fl-conn-snap {
+  0% { transform: none; }
+  18% { transform: scale(.985); }
+  100% { transform: none; }
+}
+
+/* Shutter flash */
+.fl-conn-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(50% 60% at 54% 60%, #fff 0%, rgba(255, 255, 255, .7) 40%, rgba(255, 255, 255, 0) 80%);
+  mix-blend-mode: screen;
+}
+.fl-conn-flash.is-on { animation: fl-conn-flash 420ms var(--spring); }
+@keyframes fl-conn-flash {
+  0% { opacity: 0; }
+  12% { opacity: .95; }
+  100% { opacity: 0; }
+}
+
+/* Lens shimmer while reading */
+.fl-conn-stage[data-state="reading"] .fl-camera-sheen { animation: fl-conn-sheen 1.5s var(--ease) infinite; }
+@keyframes fl-conn-sheen {
+  0% { opacity: 0; transform: translateX(0); }
+  15% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(56px); }
+}
+
+/* Fallback drawing (only if camera-drawing.js is missing) */
+.fl-cam-art { stroke-linecap: round; stroke-linejoin: round; }
+.fl-cam-art .p { fill: var(--plate); stroke: var(--label); stroke-width: 1.5; }
+.fl-cam-art .b { fill: color-mix(in srgb, var(--plate) 82%, var(--label)); stroke: none; }
+.fl-cam-art .o { fill: none; stroke: var(--label); stroke-width: 1.5; }
+.fl-cam-art .w { fill: var(--cell); stroke: var(--label); stroke-width: 1.5; }
+.fl-cam-art .k { stroke: var(--engrave); stroke-width: 1; }
+.fl-cam-art .g { fill: color-mix(in srgb, var(--label) 88%, var(--plate)); stroke: var(--label); stroke-width: 1.5; }
+.fl-cam-art .hl { fill: var(--plate); opacity: .55; }
+.fl-cam-art .dot { fill: var(--red-fill); }
+.fl-cam-art.is-amber .dot { fill: var(--orange); }
+
+/* ---------------------------------------------------------------- status badge */
+.fl-conn-badge {
+  position: absolute;
+  right: 4%;
+  bottom: 2%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--label-3);
+  box-shadow: 0 0 0 3px var(--cell), 0 4px 10px rgba(0, 0, 0, .22);
+  transition: background-color var(--dur-base) var(--ease);
+  animation: fl-conn-pop 420ms var(--spring) 360ms both;
+}
+@keyframes fl-conn-pop {
+  from { opacity: 0; transform: scale(.4); }
+  to { opacity: 1; transform: none; }
+}
+.fl-conn-glyph {
+  grid-area: 1 / 1;
+  display: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fl-conn-spin {
+  grid-area: 1 / 1;
+  display: none;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2.5px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-top-color: var(--accent);
+  animation: fl-conn-spin 800ms linear infinite;
+}
+
+@keyframes fl-conn-spin { to { transform: rotate(360deg); } }
+
+.fl-conn-stage[data-state="ok"] .fl-conn-badge { background: var(--accent); color: var(--on-accent); }
+.fl-conn-stage[data-state="ok"] .is-ok { display: block; stroke-dasharray: 18; animation: fl-conn-draw 360ms var(--ease) 560ms both; }
+.fl-conn-stage[data-state="warn"] .fl-conn-badge { background: var(--orange); color: var(--cell); }
+.fl-conn-stage[data-state="warn"] .is-warn { display: block; animation: fl-conn-pop 320ms var(--spring) both; }
+.fl-conn-stage[data-state="idle"] .fl-conn-badge { background: var(--label-3); color: var(--cell); }
+.fl-conn-stage[data-state="idle"] .is-idle { display: block; }
+.fl-conn-stage[data-state="error"] .fl-conn-badge { background: var(--red-fill, var(--red)); color: #fff; }
+.fl-conn-stage[data-state="error"] .is-error { display: block; animation: fl-conn-pop 320ms var(--spring) both; }
+.fl-conn-stage[data-state="reading"] .fl-conn-badge { background: var(--cell); }
+.fl-conn-stage[data-state="reading"] .fl-conn-spin { display: block; }
+@keyframes fl-conn-draw { from { stroke-dashoffset: 18; } to { stroke-dashoffset: 0; } }
+
+/* ---------------------------------------------------------------- text */
+.fl-conn-body { padding: 0 24px; }
+.fl-conn-title {
+  margin: 6px 0 0;
+  font: 600 var(--text-title)/var(--lh-title) var(--font-ui);
+  letter-spacing: -.01em;
+  color: var(--label);
+  text-wrap: balance;
+}
+.fl-conn-quiet {
+  margin: 4px 0 0;
+  color: var(--label-3);
+  font: 400 var(--text-caption)/var(--lh-caption) var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+.fl-conn-line {
+  margin: 8px auto 0;
+  max-width: 36ch;
+  color: var(--label-2);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui);
+  text-wrap: pretty;
+}
+.fl-conn-line.is-after { margin-top: 10px; }
+/* Experimental body: a gentle note, not a warning. */
+.fl-conn-note {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--fill);
+  color: var(--label-2);
+  font: 400 var(--text-caption)/var(--lh-caption) var(--font-ui);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+/* Bag row: the sim's photo and name */
+.fl-conn-bag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 8px 12px 8px 8px;
+  border-radius: 14px;
+  background: var(--fill);
+  text-align: left;
+}
+.fl-conn-thumbs { display: flex; flex: none; }
+.fl-conn-thumb {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--fl-thumb, var(--fill-2));
+}
+.fl-conn-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fl-conn-thumbs.is-stack .fl-conn-thumb { box-shadow: 0 0 0 2px color-mix(in srgb, var(--cell) 92%, var(--label)); }
+.fl-conn-thumbs.is-stack .fl-conn-thumb + .fl-conn-thumb { margin-left: -26px; }
+.fl-conn-thumbs.is-stack .fl-conn-thumb:nth-child(1) { z-index: 3; }
+.fl-conn-thumbs.is-stack .fl-conn-thumb:nth-child(2) { z-index: 2; transform: scale(.92); }
+.fl-conn-thumbs.is-stack .fl-conn-thumb:nth-child(3) { z-index: 1; transform: scale(.84); }
+.fl-conn-bag-text { display: flex; flex-direction: column; min-width: 0; }
+.fl-conn-bag-name, .fl-conn-bag-sub { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fl-conn-bag-name { font: 600 var(--text-name)/var(--lh-name) var(--font-ui); color: var(--label); }
+.fl-conn-bag-sub { font: 400 var(--text-caption)/var(--lh-caption) var(--font-ui); color: var(--label-2); }
+
+/* Wrong-mode menu path, in the camera's own menu lettering */
+.fl-conn-path {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 4px;
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--fill);
+}
+.fl-conn-path li { display: inline-flex; align-items: center; gap: 4px; }
+.fl-conn-path span {
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--cell);
+  box-shadow: 0 0 0 1px var(--hairline);
+  color: var(--label);
+  font-family: var(--font-edge, "Bahnschrift", "DIN Condensed", sans-serif);
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: .04em;
+  user-select: text;
+}
+.fl-conn-chev { display: block; width: 12px; height: 12px; stroke: var(--label-3); stroke-width: 2; }
+.fl-conn-path .fl-conn-glyph.fl-conn-chev { display: block; }
+
+/* Slot strip while reading */
+.fl-conn-strip {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 4px;
+  padding-top: 12px;
+}
+.fl-conn-slot { position: relative; display: flex; flex-direction: column; align-items: center; }
+.fl-conn-slot-tile {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 5px;
+  background: var(--plate);
+  box-shadow: inset 0 1px 0 var(--plate-edge), 0 0 0 1px var(--hairline);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.fl-conn-slot-code {
+  font-family: var(--font-edge);
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 14px;
+  letter-spacing: .06em;
+  color: var(--engrave);
+}
+.fl-conn-slot.is-done .fl-conn-slot-code { color: var(--label); }
+.fl-conn-slot-dot {
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red-fill);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease);
+}
+.fl-conn-slot.is-current .fl-conn-slot-dot { opacity: 1; }
+.fl-conn-slot.is-current .fl-conn-slot-code { color: var(--label); }
+
+/* Auto-read option */
+.fl-conn-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px auto 0;
+  color: var(--label);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui);
+  cursor: pointer;
+}
+.fl-conn-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+
+/* ---------------------------------------------------------------- buttons */
+.fl-conn-actions { display: flex; flex-direction: column; gap: 2px; margin-top: 16px; }
+/* The shared .btn family (styles.css) carries the look; the card only stacks them full width. */
+.fl-conn-btn.btn-plain { height: max(36px, var(--hit)); }
+.fl-conn-btn.btn-accent.is-busy::after { border-color: rgba(0, 0, 0, .25); border-top-color: var(--on-accent); }
+
+/* Phone: clear the tab bar, 44px targets. */
+@media (max-width: 719px) {
+  .fl-conn {
+    --fl-conn-x: -50%;
+    z-index: 3; /* the phone's bag screen is z 4, the tab bar 5 */
+    right: auto;
+    left: 50%;
+    transform-origin: 50% 100%;
+    max-height: calc(100vh - var(--tabbar-h, 56px) - 48px);
+    bottom: calc(16px + var(--tabbar-h, 56px) + var(--demo-strip-h, 0px) + env(safe-area-inset-bottom, 0px));
+  }
+  .fl-conn-body { padding: 0 16px; }
+  .fl-conn-stage { padding: 20px 16px 8px; }
+  .fl-conn-art { width: 184px; }
+  .fl-conn-btn.btn { height: 44px; }
+  .fl-conn-slot-tile { width: 32px; height: 32px; }
+  .fl-conn-strip { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-conn, .fl-conn.is-in, .fl-conn.is-leaving {
+    transform: translate(var(--fl-conn-x), 0);
+    transition: opacity var(--dur-fast) linear;
+  }
+  .fl-conn-art, .fl-conn-badge, .fl-conn-glyph, .fl-conn-stage.is-snap .fl-conn-art { animation: none !important; }
+  .fl-conn-flash { display: none; }
+  .fl-conn-stage[data-state="reading"] .fl-camera-sheen { animation: none; }
+  /* No endless motion: the badge holds a still ring while reading (the line says "Reading Slot 3…"). */
+  .fl-conn-spin { animation: none; border-color: var(--accent); }
+}

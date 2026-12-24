@@ -1,0 +1,1341 @@
+<title>X-E5 Recipes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recipes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one-screen iPhone app — large-title views over an aluminum ground, iOS grouped lists, a fixed tab bar, sheets that slide up. The one bold element is the engraved tick scale in Dial-in. */
+:root {
+  --plate: #F3F3F1;
+  --body: #FFFFFF;
+  --ink: #1A1B1A;
+  --engrave: #7F817D;
+  --hairline: #DEDFDB;
+  --mark: #C2362B;
+  --mark-ink: #FFFFFF;
+  --sunk: #E9EAE7;
+  --low: #B7791F;
+  --low-bg: #FBF3E4;
+  --ok: #2F7D4F;
+  --scrim: rgba(20, 21, 20, .38);
+  --font-ui: "Instrument Sans", -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-val: "Barlow Condensed", "SF Compact Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --r-row: 12px;
+  --r-card: 14px;
+  --tabbar-h: 64px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --plate: #121312; --body: #1D1E1D; --ink: #ECECE8; --engrave: #8D908A; --hairline: #2E2F2D;
+    --mark: #E0564A; --mark-ink: #FFFFFF; --sunk: #262725; --low: #E2A64B; --low-bg: #2E2717; --ok: #5FB27F;
+    --scrim: rgba(0, 0, 0, .55); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --plate: #121312; --body: #1D1E1D; --ink: #ECECE8; --engrave: #8D908A; --hairline: #2E2F2D;
+  --mark: #E0564A; --mark-ink: #FFFFFF; --sunk: #262725; --low: #E2A64B; --low-bg: #2E2717; --ok: #5FB27F;
+  --scrim: rgba(0, 0, 0, .55); color-scheme: dark;
+}
+
+html, body { min-height: 100%; }
+body {
+  background: var(--plate); color: var(--ink); font-family: var(--font-ui); font-size: 17px; line-height: 1.4;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+body.locked { overflow: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--plate); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; border-radius: 8px; }
+.num { font-family: var(--font-val); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+
+/* ---------- views ---------- */
+.view {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 8px calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 28px);
+  max-width: 1080px; margin: 0 auto;
+}
+.view.no-tabs { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 112px); }
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--plate);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 48px;
+  margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  padding: 0 max(8px, env(safe-area-inset-right, 0px)) 0 max(8px, env(safe-area-inset-left, 0px));
+  border-bottom: 1px solid transparent; transition: border-color .2s;
+}
+.topbar.scrolled { border-bottom-color: var(--hairline); }
+.topbar .mini { grid-column: 2; font-weight: 600; font-size: 17px; opacity: 0; transition: opacity .18s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; }
+.topbar.scrolled .mini { opacity: 1; }
+.topbar .left { grid-column: 1; justify-self: start; }
+.topbar .right { grid-column: 3; justify-self: end; display: flex; gap: 4px; }
+.navbtn {
+  min-height: 44px; min-width: 44px; padding: 0 10px; border: 0; background: none; color: var(--mark);
+  display: inline-flex; align-items: center; gap: 2px; font-size: 17px; border-radius: 10px;
+}
+.navbtn svg { width: 22px; height: 22px; }
+.navbtn.plain { color: var(--ink); }
+h1.large { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -.02em; margin: 4px 0 14px; text-wrap: balance; }
+.sub { color: var(--engrave); font-size: 15px; margin: -8px 0 16px; }
+
+/* ---------- search + chips ---------- */
+.search { position: relative; margin-bottom: 12px; }
+.search input {
+  width: 100%; min-height: 40px; border: 0; border-radius: 11px; background: var(--sunk);
+  padding: 8px 12px 8px 36px; font-size: 17px; box-sizing: border-box;
+}
+.search input::placeholder { color: var(--engrave); }
+.search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--engrave); }
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; min-height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid var(--hairline);
+  background: var(--body); font-size: 15px; white-space: nowrap;
+}
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--plate); border-color: var(--ink); }
+
+/* ---------- library grid ---------- */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; } }
+.rcard { display: flex; flex-direction: column; gap: 8px; border: 0; background: none; padding: 0; text-align: left; min-width: 0; }
+.rcard .ph {
+  position: relative; aspect-ratio: 4 / 5; max-width: 100%; border-radius: var(--r-card); overflow: hidden; background: var(--sunk);
+  display: grid; place-items: center;
+}
+.rcard .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rcard .ph .fs { font-family: var(--font-val); font-size: 26px; font-weight: 600; color: var(--engrave); padding: 12px; text-align: center; line-height: 1; }
+.slotbadge {
+  position: absolute; top: 8px; left: 8px; min-width: 30px; height: 24px; padding: 0 7px; border-radius: 7px;
+  background: rgba(20,21,20,.72); color: #fff; font-family: var(--font-val); font-weight: 600; font-size: 15px;
+  display: inline-flex; align-items: center; justify-content: center; backdrop-filter: blur(6px);
+}
+.exbadge { position: absolute; top: 8px; right: 8px; height: 22px; padding: 0 8px; border-radius: 6px; background: var(--body); color: var(--engrave); font-size: 12px; display: inline-flex; align-items: center; }
+.rcard .nm { font-weight: 600; font-size: 15px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.rcard .meta { font-size: 13px; color: var(--engrave); margin-top: -6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.section-h { font-size: 13px; color: var(--engrave); margin: 28px 4px 8px; font-weight: 500; }
+
+/* ---------- empty + status ---------- */
+.empty { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 28px 4px; max-width: 34ch; }
+.empty .glyph { width: 64px; height: 64px; color: var(--engrave); }
+.empty h2 { font-size: 22px; margin: 0; font-weight: 600; letter-spacing: -.01em; }
+.empty p { margin: 0; color: var(--engrave); font-size: 15px; }
+.notice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--r-row); background: var(--body); font-size: 15px; margin-bottom: 14px; }
+.notice svg { flex: none; width: 20px; height: 20px; color: var(--engrave); margin-top: 1px; }
+
+/* ---------- buttons ---------- */
+.btn {
+  min-height: 50px; padding: 0 20px; border-radius: 14px; border: 0; font-weight: 600; font-size: 17px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn.primary { background: var(--mark); color: var(--mark-ink); }
+.btn.secondary { background: var(--sunk); color: var(--ink); }
+.btn.ghost { background: none; color: var(--mark); }
+.btn.danger { background: none; color: var(--mark); }
+.btn.block { width: 100%; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn svg { width: 20px; height: 20px; }
+
+/* ---------- grouped lists ---------- */
+.group { background: var(--body); border-radius: var(--r-row); overflow: hidden; }
+.group + .group, .group-h + .group { margin-top: 0; }
+.group-h { font-size: 13px; color: var(--engrave); margin: 24px 16px 7px; }
+.group-f { font-size: 13px; color: var(--engrave); margin: 7px 16px 0; }
+.row {
+  display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 16px; position: relative;
+  width: 100%; box-sizing: border-box; border: 0; background: none; text-align: left; font-size: 17px;
+}
+.row + .row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--hairline); }
+.row .lbl { flex: 1; min-width: 0; }
+.row .val { color: var(--engrave); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.row .val.num { font-size: 20px; color: var(--ink); }
+.row .chev { width: 16px; height: 16px; color: var(--engrave); flex: none; }
+
+/* ---------- slots ---------- */
+.slotrow .sid { width: 44px; flex: none; font-family: var(--font-val); font-size: 24px; font-weight: 600; line-height: 1; }
+.slotrow .sname { flex: 1; min-width: 0; }
+.slotrow .sname b { display: block; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slotrow .sname small { display: block; color: var(--engrave); font-size: 13px; }
+.slotrow .sname .emptytxt { color: var(--engrave); }
+.slotrow .thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex: none; background: var(--sunk); }
+.slotrow.current .sid { color: var(--mark); }
+
+/* ---------- recipe detail ---------- */
+.gallery { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))) 16px; padding: 0 max(16px, env(safe-area-inset-left, 0px)); scrollbar-width: none; }
+.gallery::-webkit-scrollbar { display: none; }
+.gallery img { flex: none; width: min(86%, 520px); max-width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); scroll-snap-align: start; background: var(--sunk); }
+.gallery img.only { width: 100%; max-width: 640px; aspect-ratio: 3 / 2; }
+.dhead { display: flex; flex-direction: column; gap: 4px; margin-bottom: 4px; }
+.dhead .fsline { font-family: var(--font-val); font-size: 22px; font-weight: 500; color: var(--engrave); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+.tag { font-size: 13px; padding: 3px 10px; border-radius: 10px; background: var(--sunk); color: var(--ink); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 6px; }
+.actions .wide { grid-column: 1 / -1; }
+.compat { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--low); background: var(--low-bg); border-radius: 10px; padding: 10px 12px; margin-top: 12px; }
+.compat svg { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.settings-cols { display: grid; gap: 0 20px; }
+@media (min-width: 820px) { .settings-cols { grid-template-columns: 1fr 1fr; } .settings-cols .group-h:first-child { margin-top: 24px; } }
+.confirm { display: flex; flex-direction: column; gap: 10px; padding: 14px; background: var(--body); border-radius: var(--r-row); margin-top: 10px; }
+.confirm p { margin: 0; font-size: 15px; }
+.confirm .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* ---------- dial-in (signature) ---------- */
+.dialhead { display: flex; align-items: baseline; gap: 12px; margin: 4px 0 6px; }
+.dialhead .big { font-family: var(--font-val); font-weight: 600; font-size: 56px; line-height: .9; color: var(--mark); }
+.dialhead h1 { font-size: 24px; margin: 0; font-weight: 600; letter-spacing: -.01em; min-width: 0; text-wrap: balance; }
+.progress { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--engrave); margin: 8px 0 18px; }
+.progress .bar { flex: 1; height: 4px; border-radius: 2px; background: var(--hairline); overflow: hidden; }
+.progress .bar i { display: block; height: 100%; background: var(--ink); transition: width .25s ease; }
+.howto { font-size: 14px; color: var(--engrave); margin: -6px 0 16px; }
+.dial { display: flex; flex-direction: column; gap: 0; background: var(--body); border-radius: var(--r-card); overflow: hidden; }
+.drow { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 4px 12px; padding: 14px 16px 16px; border: 0; background: none; text-align: left; width: 100%; box-sizing: border-box; }
+.drow + .drow::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--hairline); }
+.drow .dl { font-size: 15px; color: var(--engrave); }
+.drow .dv { grid-column: 1; font-family: var(--font-val); font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: .01em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.drow .dv small { font-size: 20px; font-weight: 500; color: var(--engrave); margin-left: 6px; }
+.drow .tick {
+  grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid var(--hairline); display: grid; place-items: center; color: transparent; transition: background .15s, border-color .15s;
+}
+.drow .tick svg { width: 16px; height: 16px; }
+.drow[aria-pressed="true"] .tick { background: var(--ink); border-color: var(--ink); color: var(--plate); }
+.drow[aria-pressed="true"] .dv, .drow[aria-pressed="true"] .scale { opacity: .38; }
+.scale { grid-column: 1 / -1; position: relative; height: 30px; margin-top: 10px; }
+.scale .t { position: absolute; bottom: 12px; width: 1px; height: 7px; background: var(--engrave); transform: translateX(-.5px); opacity: .6; }
+.scale .t.major { height: 11px; opacity: .9; }
+.scale .t.zero { height: 15px; width: 1.5px; opacity: 1; }
+.scale .ix { position: absolute; bottom: 12px; width: 3px; height: 18px; border-radius: 1.5px; background: var(--mark); transform: translateX(-1.5px); transition: left .35s cubic-bezier(.3,1.3,.5,1); }
+.scale .sl { position: absolute; bottom: -2px; font-family: var(--font-val); font-size: 13px; color: var(--engrave); transform: translateX(-50%); white-space: nowrap; }
+.scale .sl.on { color: var(--ink); font-weight: 600; }
+.pair { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pair .scale { margin-top: 6px; }
+.pair .pl { font-size: 13px; color: var(--engrave); margin-top: 6px; }
+.offnote { font-size: 14px; color: var(--engrave); margin: 14px 4px 0; }
+.dockbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--plate);
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  border-top: 1px solid var(--hairline);
+}
+.dockbar .in { max-width: 680px; margin: 0 auto; }
+
+/* ---------- tab bar ---------- */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+  background: color-mix(in srgb, var(--plate) 86%, transparent); backdrop-filter: saturate(1.4) blur(18px); -webkit-backdrop-filter: saturate(1.4) blur(18px);
+  border-top: 1px solid var(--hairline);
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(16px, env(safe-area-inset-left, 0px));
+}
+.tabbar .in { height: var(--tabbar-h); max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.tab { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 500; color: var(--engrave); min-height: 50px; justify-content: center; }
+.tab svg { width: 26px; height: 26px; }
+.tab[aria-current="page"] { color: var(--ink); }
+.fab {
+  width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--mark); color: var(--mark-ink);
+  display: grid; place-items: center; margin-top: -18px; box-shadow: 0 6px 18px -6px rgba(194, 54, 43, .55);
+}
+.fab svg { width: 26px; height: 26px; }
+
+/* ---------- sheets ---------- */
+.scrim { position: fixed; inset: 0; z-index: 40; background: var(--scrim); opacity: 0; transition: opacity .28s; }
+.scrim.show { opacity: 1; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-height: calc(100% - env(safe-area-inset-top, 0px) - 18px);
+  background: var(--plate); border-radius: 14px 14px 0 0; display: flex; flex-direction: column;
+  transform: translateY(102%); transition: transform .34s cubic-bezier(.2,.9,.25,1);
+  max-width: 720px; margin: 0 auto; box-shadow: 0 -10px 40px -20px rgba(0,0,0,.4);
+}
+.sheet.show { transform: translateY(0); }
+.sheet.dragging { transition: none; }
+.sheet .grab { flex: none; padding: 8px 0 2px; display: grid; place-items: center; touch-action: none; cursor: grab; }
+.sheet .grab i { width: 36px; height: 5px; border-radius: 3px; background: var(--hairline); }
+.sheet .shead { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 8px; min-height: 48px; touch-action: none; }
+.sheet .shead .t { grid-column: 2; font-weight: 600; font-size: 17px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 56vw; }
+.sheet .shead .l { grid-column: 1; justify-self: start; }
+.sheet .shead .r { grid-column: 3; justify-self: end; }
+.sheet .sbody {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  padding: 4px max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+
+/* ---------- import ---------- */
+.drop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+  min-height: 200px; border-radius: var(--r-card); border: 1.5px dashed var(--hairline); background: var(--body); padding: 24px; margin-top: 6px;
+}
+.drop.over { border-color: var(--mark); }
+.drop svg { width: 44px; height: 44px; color: var(--engrave); }
+.drop p { margin: 0; color: var(--engrave); font-size: 15px; max-width: 30ch; }
+.thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.thumbs .th { position: relative; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: var(--sunk); }
+.thumbs .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumbs .th button { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: rgba(20,21,20,.7); color: #fff; display: grid; place-items: center; }
+.thumbs .th button svg { width: 14px; height: 14px; }
+.thumbs .th .role { position: absolute; left: 0; right: 0; bottom: 0; border: 0; padding: 6px 4px; font-size: 12px; font-weight: 600; background: rgba(20,21,20,.66); color: #fff; width: 100%; border-radius: 0; height: auto; display: block; top: auto; }
+.thumbs .th .role[data-role="sample"] { background: var(--mark); }
+.seg { display: flex; padding: 2px; border-radius: 10px; background: var(--sunk); gap: 2px; }
+.seg button { flex: 1; min-height: 34px; border: 0; background: none; border-radius: 8px; font-size: 15px; font-weight: 500; padding: 0 6px; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--body); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.reading { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 40px 12px; text-align: center; }
+.reading p { margin: 0; color: var(--engrave); font-size: 15px; }
+.spinner { width: 54px; height: 54px; position: relative; }
+.spinner i { position: absolute; left: 50%; top: 0; width: 2px; height: 8px; margin-left: -1px; background: var(--engrave); border-radius: 1px; transform-origin: 1px 27px; opacity: .25; animation: tickfade 1.2s linear infinite; }
+@keyframes tickfade { 0% { opacity: 1; background: var(--mark); } 100% { opacity: .2; } }
+.err { color: var(--mark); font-size: 15px; margin: 10px 4px 0; }
+
+/* ---------- review form ---------- */
+.frow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; padding: 10px 16px; position: relative; min-height: 48px; box-sizing: border-box; }
+.frow + .frow::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--hairline); }
+.frow .fl { font-size: 16px; min-width: 0; }
+.frow .fl em { display: block; font-style: normal; font-size: 12px; color: var(--low); margin-top: 1px; }
+.frow.low { background: var(--low-bg); }
+.frow.stack { grid-template-columns: 1fr; }
+.frow input[type="text"], .frow input[type="number"], .frow select, .frow textarea {
+  border: 0; background: var(--sunk); border-radius: 9px; min-height: 36px; padding: 6px 10px; font-size: 16px; box-sizing: border-box; max-width: 100%;
+}
+.frow select { padding-right: 28px; }
+.frow textarea { width: 100%; min-height: 70px; resize: vertical; }
+.frow input.wide { width: 100%; }
+.stepper { display: inline-flex; align-items: center; gap: 2px; background: var(--sunk); border-radius: 10px; padding: 2px; }
+.stepper button { width: 38px; height: 34px; border: 0; background: none; border-radius: 8px; font-size: 22px; line-height: 1; display: grid; place-items: center; }
+.stepper button:active { background: var(--body); }
+.stepper output { min-width: 50px; text-align: center; font-family: var(--font-val); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stepper output.unset { color: var(--engrave); }
+.frow .seg { grid-column: 1 / -1; }
+.titlein { width: 100%; border: 0; background: none; font-size: 24px; font-weight: 600; letter-spacing: -.01em; padding: 6px 0; box-sizing: border-box; }
+.titlein::placeholder { color: var(--engrave); }
+.pickrow { display: flex; align-items: center; gap: 12px; }
+.pickrow img, .pickrow .noimg { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex: none; background: var(--sunk); }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 16px); z-index: 60;
+  transform: translate(-50%, 20px); opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none;
+  background: var(--ink); color: var(--plate); padding: 10px 16px; border-radius: 12px; font-size: 15px; font-weight: 500; max-width: calc(100% - 32px); box-sizing: border-box;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.copybox { width: 100%; min-height: 260px; box-sizing: border-box; border: 0; border-radius: 12px; background: var(--body); padding: 12px; font-size: 15px; font-family: var(--font-ui); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+</style>
+
+<div id="app"></div>
+<nav class="tabbar" id="tabbar" aria-label="Main">
+  <div class="in">
+    <button class="tab" id="tab-library" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="8.5" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="8.5" rx="1.6"/><rect x="3.5" y="14.5" width="7" height="6" rx="1.6"/><rect x="13.5" y="14.5" width="7" height="6" rx="1.6"/></svg>
+      Library
+    </button>
+    <button class="fab" id="fab" type="button" aria-label="Import screenshots">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button class="tab" id="tab-slots" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.5M12 18v2.5M3.5 12H6M18 12h2.5"/></svg>
+      Slots
+    </button>
+  </div>
+</nav>
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+  <div class="grab" id="sheet-grab"><i></i></div>
+  <div class="shead" id="sheet-head"><div class="l" id="sheet-l"></div><div class="t" id="sheet-title"></div><div class="r" id="sheet-r"></div></div>
+  <div class="sbody" id="sheet-body"></div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="vh" tabindex="-1" aria-hidden="true">
+
+<script>
+(() => {
+"use strict";
+
+/* ================= camera model ================= */
+const FILM_SIMS = ["Provia/Standard","Velvia/Vivid","Astia/Soft","Classic Chrome","Reala Ace","Pro Neg. Hi","Pro Neg. Std","Classic Neg.","Nostalgic Neg.","Eterna/Cinema","Eterna Bleach Bypass","Acros","Acros+Ye","Acros+R","Acros+G","Monochrome","Monochrome+Ye","Monochrome+R","Monochrome+G","Sepia"];
+const WB_MODES = ["Auto","Auto White Priority","Auto Ambience Priority","Kelvin","Daylight","Shade","Fluorescent 1","Fluorescent 2","Fluorescent 3","Incandescent","Underwater"];
+const SEG3 = ["Off","Weak","Strong"];
+const SLOT_IDS = ["C1","C2","C3","C4","C5","C6","C7","FS1","FS2","FS3"];
+const SOURCES = ["Fuji X Weekly","Instagram","TikTok","Other"];
+const isMono = fs => !!fs && /^(Acros|Monochrome)/.test(fs);
+
+/* Review / detail fields, in the order of the camera's Edit/Save Custom Setting menu. */
+const FIELDS = [
+  { k: "filmSim", label: "Film simulation", t: "select", opts: FILM_SIMS, group: "Film" },
+  { k: "monoWC", label: "Monochromatic color WC", t: "num", min: -9, max: 9, step: 1, group: "Film", when: r => isMono(r.filmSim) },
+  { k: "monoMG", label: "Monochromatic color MG", t: "num", min: -9, max: 9, step: 1, group: "Film", when: r => isMono(r.filmSim) },
+  { k: "grainRoughness", label: "Grain effect", t: "seg", opts: SEG3, group: "Film" },
+  { k: "grainSize", label: "Grain size", t: "seg", opts: ["Small","Large"], group: "Film", when: r => r.grainRoughness && r.grainRoughness !== "Off" },
+  { k: "colorChrome", label: "Color chrome effect", t: "seg", opts: SEG3, group: "Film" },
+  { k: "colorChromeFxBlue", label: "Color chrome FX blue", t: "seg", opts: SEG3, group: "Film" },
+  { k: "wbMode", label: "White balance", t: "select", opts: WB_MODES, group: "White balance" },
+  { k: "kelvin", label: "Color temperature (K)", t: "kelvin", group: "White balance", when: r => r.wbMode === "Kelvin" },
+  { k: "wbRed", label: "WB shift red", t: "num", min: -9, max: 9, step: 1, group: "White balance" },
+  { k: "wbBlue", label: "WB shift blue", t: "num", min: -9, max: 9, step: 1, group: "White balance" },
+  { k: "dynamicRange", label: "Dynamic range", t: "seg", opts: ["DR-Auto","DR100","DR200","DR400"], group: "Tone" },
+  { k: "dRangePriority", label: "D range priority", t: "seg", opts: ["Off","Auto","Weak","Strong"], group: "Tone" },
+  { k: "highlight", label: "Highlight", t: "num", min: -2, max: 4, step: .5, group: "Tone" },
+  { k: "shadow", label: "Shadow", t: "num", min: -2, max: 4, step: .5, group: "Tone" },
+  { k: "color", label: "Color", t: "num", min: -4, max: 4, step: 1, group: "Tone" },
+  { k: "sharpness", label: "Sharpness", t: "num", min: -4, max: 4, step: 1, group: "Detail" },
+  { k: "highIsoNR", label: "High ISO NR", t: "num", min: -4, max: 4, step: 1, group: "Detail" },
+  { k: "clarity", label: "Clarity", t: "num", min: -5, max: 5, step: 1, group: "Detail" },
+  { k: "iso", label: "ISO", t: "text", group: "Shooting", hint: "e.g. Auto, up to ISO 6400" },
+  { k: "exposureComp", label: "Exposure compensation", t: "text", group: "Shooting", hint: "e.g. 0 to +2/3" }
+];
+const FIELD = Object.fromEntries(FIELDS.map(f => [f.k, f]));
+const SETTING_KEYS = FIELDS.map(f => f.k);
+
+const fmtNum = (v, step) => {
+  if (v === null || v === undefined || v === "") return "—";
+  const n = Number(v);
+  const s = step < 1 ? (Number.isInteger(n) ? String(Math.abs(n)) : Math.abs(n).toFixed(1)) : String(Math.abs(Math.round(n)));
+  return n > 0 ? "+" + s : n < 0 ? "−" + s : "0";
+};
+const has = v => v !== null && v !== undefined && v !== "";
+function fmtWB(r) {
+  if (!has(r.wbMode)) return null;
+  return r.wbMode === "Kelvin" ? (has(r.kelvin) ? r.kelvin + "K" : "Kelvin") : r.wbMode;
+}
+function fmtShift(r) {
+  if (!has(r.wbRed) && !has(r.wbBlue)) return null;
+  return fmtNum(r.wbRed ?? 0, 1) + " Red & " + fmtNum(r.wbBlue ?? 0, 1) + " Blue";
+}
+function fmtField(r, k) {
+  const f = FIELD[k], v = r[k];
+  if (!has(v)) return null;
+  if (f.t === "num") return fmtNum(v, f.step);
+  if (f.t === "kelvin") return v + "K";
+  return String(v);
+}
+
+/* ================= tiny DOM helper ================= */
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "style") el.setAttribute("style", v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat(Infinity)) {
+    if (c === null || c === undefined || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+const SVGNS = "http://www.w3.org/2000/svg";
+function icon(name) {
+  const paths = {
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    chev: '<path d="M9 5l7 7-7 7"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>',
+    photo: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="1.8"/><path d="M21 16l-5-5-8 8"/>',
+    info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+    warn: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+    copy: '<rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+    save: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+    dial: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.5"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+    trash: '<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',
+    camera: '<rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M8 7l1.5-2.5h5L16 7"/><circle cx="12" cy="13" r="3.5"/>'
+  };
+  const s = document.createElementNS(SVGNS, "svg");
+  s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor");
+  s.setAttribute("stroke-width", "1.8"); s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round");
+  s.setAttribute("aria-hidden", "true");
+  s.innerHTML = paths[name] || "";
+  return s;
+}
+
+const toastEl = document.getElementById("toast");
+let toastT;
+function toast(msg) {
+  toastEl.textContent = msg; toastEl.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 2200);
+}
+
+/* ================= state ================= */
+const S = {
+  ready: false, mode: "loading", // "live" | "local" | "loading"
+  uid: null, db: null, assets: null, sample: null, downloads: null, imageLimits: null,
+  recipes: [], slots: {}, examples: [],
+  q: "", tag: null, stale: false, sampleBlocked: false
+};
+const imgUrl = img => img.id ? "/_blob/" + img.id : (img.data || "");
+const coverOf = r => { const imgs = r.images || []; return (imgs.find(i => i.kind === "sample") || imgs[0]) || null; };
+const slotOf = id => SLOT_IDS.filter(s => S.slots[s] && S.slots[s].recipeId === id);
+const recipeById = id => S.recipes.find(r => r.id === id) || S.examples.find(r => r.id === id) || null;
+
+/* ---------- storage: live (db) or local fallback ---------- */
+const LS_KEY = "xe5-recipes-local-v1";
+function lsRead() { try { return JSON.parse(localStorage.getItem(LS_KEY) || "null") || { recipes: {}, slots: {} }; } catch { return { recipes: {}, slots: {} }; } }
+function lsWrite(d) { try { localStorage.setItem(LS_KEY, JSON.stringify(d)); return true; } catch { return false; } }
+
+let recipesCol = null, slotsDoc = null;
+const Store = {
+  async saveRecipe(rec) {
+    const body = JSON.parse(JSON.stringify(rec)); delete body.id; delete body.example;
+    if (S.mode === "live") {
+      const ref = rec.id ? recipesCol.doc(rec.id) : recipesCol.doc();
+      await ref.set(body); return ref.id;
+    }
+    const d = lsRead(); const id = rec.id || ("r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+    d.recipes[id] = body;
+    if (!lsWrite(d)) throw { code: "local_full" };
+    S.recipes = localRecipes(d); renderRoute(); return id;
+  },
+  async deleteRecipe(id) {
+    if (S.mode === "live") { await recipesCol.doc(id).delete(); return; }
+    const d = lsRead(); delete d.recipes[id]; lsWrite(d); S.recipes = localRecipes(d); renderRoute();
+  },
+  async setSlots(slots) {
+    if (S.mode === "live") { await slotsDoc.set({ slots }); return; }
+    const d = lsRead(); d.slots = slots; lsWrite(d); S.slots = slots; renderRoute();
+  }
+};
+function localRecipes(d) { return Object.entries(d.recipes).map(([id, r]) => ({ id, ...r })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); }
+let slotWriteChain = Promise.resolve();
+function writeSlots(next) {
+  S.slots = next; renderRoute();
+  slotWriteChain = slotWriteChain.then(() => Store.setSlots(next)).catch(() => toast("Couldn't save slots. Try again."));
+  return slotWriteChain;
+}
+
+async function boot() {
+  renderRoute();
+  const c = window.claude;
+  const use = n => (c && typeof c.use === "function") ? c.use(n).catch(() => null) : Promise.resolve(null);
+  const [db, user, assets, sample, downloads] = await Promise.all([use("db"), use("user"), use("assets"), use("sample"), use("downloads")]);
+  S.assets = assets; S.sample = sample; S.downloads = downloads;
+  if (sample && sample.limits) { try { const l = await sample.limits(); S.imageLimits = l && l.images ? l.images : null; } catch { S.imageLimits = null; } }
+  const uid = user ? await user.id() : null;
+  if (db && uid) {
+    S.db = db; S.uid = uid; S.mode = "live";
+    const base = db.doc("data/users/" + uid + "/library");
+    recipesCol = base.collection("recipes");
+    slotsDoc = db.doc("data/users/" + uid + "/slots");
+    let got = { r: false, s: false };
+    const timer = setTimeout(() => { if (!got.r) { S.stale = true; renderRoute(); } }, 10000);
+    recipesCol.onSnapshot(snap => {
+      S.recipes = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (!snap.metadata.fromCache) { got.r = true; S.stale = false; clearTimeout(timer); }
+      S.ready = true; renderRoute();
+    }, () => { got.r = true; clearTimeout(timer); S.ready = true; S.stale = true; renderRoute(); });
+    slotsDoc.onSnapshot(snap => {
+      const d = snap.exists ? snap.data() : null;
+      S.slots = (d && d.slots) ? JSON.parse(JSON.stringify(d.slots)) : {};
+      renderRoute();
+    }, () => {});
+    db.collection("examples").get().then(snap => {
+      S.examples = snap.docs.map(d => ({ id: "ex-" + d.id, example: true, ...d.data() }));
+      renderRoute();
+    }).catch(() => {});
+  } else {
+    S.mode = "local";
+    const d = lsRead(); S.recipes = localRecipes(d); S.slots = d.slots || {}; S.ready = true;
+    renderRoute();
+  }
+}
+
+/* ================= routing ================= */
+const app = document.getElementById("app");
+const tabbar = document.getElementById("tabbar");
+let depth = 0;
+function go(hash) { depth++; location.hash = hash; }
+function back(fallback) { if (depth > 0) { depth--; history.back(); } else location.hash = fallback || "#library"; }
+window.addEventListener("hashchange", () => { renderRoute(); window.scrollTo(0, 0); });
+document.getElementById("tab-library").onclick = () => { if (location.hash !== "#library" && location.hash) { depth = 0; location.hash = "#library"; } else window.scrollTo({ top: 0, behavior: "smooth" }); };
+document.getElementById("tab-slots").onclick = () => { depth = 0; location.hash = "#slots"; };
+document.getElementById("fab").onclick = () => openImport();
+
+let lastRouteKey = "";
+function renderRoute() {
+  const hsh = location.hash.replace(/^#/, "");
+  let view = "library", arg = null;
+  if (hsh === "slots") view = "slots";
+  else if (hsh.startsWith("recipe-")) { view = "recipe"; arg = hsh.slice(7); }
+  else if (hsh.startsWith("dial-")) { view = "dial"; arg = hsh.slice(5); }
+  const sy = window.scrollY, key = view + ":" + arg;
+  // keep the search field focus while typing
+  const active = document.activeElement && document.activeElement.id;
+  app.replaceChildren(
+    view === "slots" ? viewSlots() :
+    view === "recipe" ? viewRecipe(arg) :
+    view === "dial" ? viewDial(arg) : viewLibrary()
+  );
+  const tabs = view === "library" || view === "slots";
+  tabbar.hidden = !tabs;
+  document.getElementById("tab-library").setAttribute("aria-current", view === "library" ? "page" : "false");
+  document.getElementById("tab-slots").setAttribute("aria-current", view === "slots" ? "page" : "false");
+  if (key === lastRouteKey) window.scrollTo(0, sy);
+  lastRouteKey = key;
+  if (active) { const el = document.getElementById(active); if (el && el.tagName === "INPUT" && app.contains(el)) { el.focus(); const v = el.value; el.setSelectionRange(v.length, v.length); } }
+  watchTitle();
+}
+let titleObs;
+function watchTitle() {
+  if (titleObs) titleObs.disconnect();
+  const big = app.querySelector("[data-large]"), bar = app.querySelector(".topbar");
+  if (!big || !bar || !("IntersectionObserver" in window)) return;
+  titleObs = new IntersectionObserver(([e]) => bar.classList.toggle("scrolled", !e.isIntersecting), { rootMargin: "-56px 0px 0px 0px" });
+  titleObs.observe(big);
+}
+function topbar(title, left, right) {
+  return h("div", { class: "topbar" },
+    h("div", { class: "left" }, left || null),
+    h("div", { class: "mini", "aria-hidden": "true", text: title }),
+    h("div", { class: "right" }, right || null));
+}
+const backBtn = (label, fallback) => h("button", { class: "navbtn", type: "button", onclick: () => back(fallback) }, icon("back"), label);
+
+/* ================= Library ================= */
+function matches(r) {
+  if (S.tag && !(r.tags || []).includes(S.tag)) return false;
+  if (!S.q) return true;
+  const q = S.q.toLowerCase();
+  return [r.name, r.filmSim, r.source, r.author, ...(r.tags || [])].some(x => x && String(x).toLowerCase().includes(q));
+}
+function recipeCard(r) {
+  const cov = coverOf(r), slots = r.example ? [] : slotOf(r.id);
+  return h("button", { class: "rcard", type: "button", onclick: () => go("#recipe-" + r.id), "aria-label": (r.name || "Untitled recipe") + (r.filmSim ? ", " + r.filmSim : "") },
+    h("div", { class: "ph" },
+      cov ? h("img", { src: imgUrl(cov), alt: "", loading: "lazy", onerror: e => e.target.remove() }) : h("div", { class: "fs", text: r.filmSim || "No photo" }),
+      slots.length ? h("span", { class: "slotbadge", text: slots.join(" ") }) : null,
+      r.example ? h("span", { class: "exbadge", text: "Example" }) : null),
+    h("div", { class: "nm", text: r.name || "Untitled recipe" }),
+    h("div", { class: "meta", text: [r.filmSim, r.source].filter(Boolean).join(", ") }));
+}
+function viewLibrary() {
+  const v = h("main", { class: "view" });
+  v.append(topbar("Library", null, null));
+  v.append(h("h1", { class: "large", "data-large": true, text: "Library" }));
+  if (S.mode === "local" && S.ready) v.append(h("div", { class: "notice" }, icon("info"),
+    h("span", { text: "Saving on this device only. Open the app signed in to claude.ai to keep your library in sync across your phone and iPad." })));
+  if (S.stale) v.append(h("div", { class: "notice" }, icon("info"), h("span", { text: "Can't reach your library right now. What you see may be out of date." })));
+
+  if (!S.ready) { v.append(h("div", { class: "reading" }, spinner(), h("p", { text: "Loading your recipes" }))); return v; }
+
+  const mine = S.recipes;
+  if (mine.length) {
+    const search = h("input", { id: "q", type: "search", placeholder: "Search name, film sim, tag", value: S.q, "aria-label": "Search recipes", autocomplete: "off",
+      oninput: e => { S.q = e.target.value; renderRoute(); } });
+    v.append(h("div", { class: "search" }, icon("search"), search));
+    const tags = [...new Set(mine.flatMap(r => r.tags || []))].sort();
+    if (tags.length) v.append(h("div", { class: "chips", role: "group", "aria-label": "Filter by tag" },
+      tags.map(t => h("button", { class: "chip", type: "button", "aria-pressed": S.tag === t ? "true" : "false", text: t,
+        onclick: () => { S.tag = S.tag === t ? null : t; renderRoute(); } }))));
+    const list = mine.filter(matches);
+    if (list.length) v.append(h("div", { class: "grid" }, list.map(recipeCard)));
+    else v.append(h("div", { class: "empty" }, h("p", { text: "No recipes match. Try another word or clear the tag." }),
+      h("button", { class: "btn secondary", type: "button", text: "Clear search", onclick: () => { S.q = ""; S.tag = null; renderRoute(); } })));
+  } else {
+    const e = h("div", { class: "empty" });
+    const g = icon("camera"); g.classList.add("glyph"); g.setAttribute("stroke-width", "1.2");
+    e.append(g, h("h2", { text: "Import your first recipe" }),
+      h("p", { text: "Pick a screenshot from Fuji X Weekly, Instagram or TikTok. Claude reads the settings and builds a card you can load into C1 to C7." }),
+      h("button", { class: "btn primary", type: "button", onclick: () => openImport() }, icon("photo"), "Choose screenshots"));
+    v.append(e);
+  }
+  if (S.examples.length) {
+    v.append(h("div", { class: "section-h", text: "Example recipes to try" }));
+    v.append(h("div", { class: "grid" }, S.examples.map(recipeCard)));
+  }
+  return v;
+}
+
+/* ================= Slots ================= */
+function viewSlots() {
+  const v = h("main", { class: "view" });
+  v.append(topbar("Slots"));
+  v.append(h("h1", { class: "large", "data-large": true, text: "Slots" }));
+  v.append(h("p", { class: "sub", text: "What's loaded on your X-E5." }));
+  const row = sid => {
+    const a = S.slots[sid], r = a ? recipeById(a.recipeId) : null, cov = r ? coverOf(r) : null;
+    return h("button", { class: "row slotrow", type: "button", onclick: () => openSlotMenu(sid) },
+      h("span", { class: "sid", text: sid }),
+      h("span", { class: "sname" },
+        r ? [h("b", { text: r.name || "Untitled recipe" }), h("small", { text: [r.filmSim, a.loadedAt ? "Set on camera " + shortDate(a.loadedAt) : "Not dialed in yet"].filter(Boolean).join(" · ") })]
+          : h("span", { class: "emptytxt", text: a ? "Recipe was deleted" : "Empty" })),
+      cov ? h("img", { class: "thumb", src: imgUrl(cov), alt: "", onerror: e => e.target.remove() }) : null,
+      icon("chev"));
+  };
+  v.append(h("div", { class: "group-h", text: "Custom settings" }));
+  v.append(h("div", { class: "group" }, SLOT_IDS.filter(s => s.startsWith("C")).map(row)));
+  v.append(h("div", { class: "group-f", text: "Shooting menu, then Image quality setting, then Edit/Save custom setting." }));
+  v.append(h("div", { class: "group-h", text: "Film simulation dial" }));
+  v.append(h("div", { class: "group" }, SLOT_IDS.filter(s => s.startsWith("FS")).map(row)));
+  v.append(h("div", { class: "group-f", text: "Image quality setting, then Film simulation dial setting. Turn FS recipe on so the slot keeps grain, tone and color too." }));
+  return v;
+}
+function shortDate(ts) { try { return new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" }); } catch { return ""; } }
+
+function openSlotMenu(sid) {
+  const a = S.slots[sid], r = a ? recipeById(a.recipeId) : null;
+  if (!r) { openAssign({ slot: sid }); return; }
+  const body = h("div", null,
+    h("div", { class: "group" },
+      h("button", { class: "row", type: "button", onclick: () => { closeSheet(); go("#dial-" + sid); } }, h("span", { class: "lbl", text: "Dial in on camera" }), icon("chev")),
+      h("button", { class: "row", type: "button", onclick: () => { closeSheet(); go("#recipe-" + r.id); } }, h("span", { class: "lbl", text: "View recipe" }), icon("chev")),
+      h("button", { class: "row", type: "button", onclick: () => openAssign({ slot: sid }) }, h("span", { class: "lbl", text: "Load a different recipe" }), icon("chev"))),
+    h("div", { class: "group", style: "margin-top:16px" },
+      h("button", { class: "row", type: "button", style: "color:var(--mark)", onclick: () => {
+        const next = { ...S.slots }; delete next[sid]; writeSlots(next); closeSheet(); toast(sid + " cleared");
+      } }, h("span", { class: "lbl", text: "Clear " + sid }))));
+  openSheet({ title: sid + " · " + (r.name || "Recipe"), body, left: cancelBtn("Close") });
+}
+
+/* Pick a recipe for a slot, or a slot for a recipe. */
+function openAssign({ slot, recipeId }) {
+  if (recipeId) {
+    const r = recipeById(recipeId);
+    const body = h("div", null,
+      h("div", { class: "group" }, SLOT_IDS.map(sid => {
+        const cur = S.slots[sid] ? recipeById(S.slots[sid].recipeId) : null;
+        return h("button", { class: "row slotrow" + (cur && cur.id === recipeId ? " current" : ""), type: "button", onclick: () => assign(sid, recipeId) },
+          h("span", { class: "sid", text: sid }),
+          h("span", { class: "sname" }, cur ? h("b", { text: cur.id === recipeId ? "Loaded here" : cur.name || "Untitled" }) : h("span", { class: "emptytxt", text: "Empty" }),
+            cur && cur.id !== recipeId ? h("small", { text: "Will be replaced" }) : null));
+      })));
+    openSheet({ title: "Load " + (r ? (r.name || "recipe") : "recipe"), body, left: cancelBtn() });
+    return;
+  }
+  const mine = S.recipes;
+  const body = h("div", null,
+    mine.length ? h("div", { class: "group" }, mine.map(r => {
+      const cov = coverOf(r);
+      return h("button", { class: "row", type: "button", onclick: () => assign(slot, r.id) },
+        h("span", { class: "pickrow lbl" }, cov ? h("img", { src: imgUrl(cov), alt: "" }) : h("span", { class: "noimg" }),
+          h("span", null, h("b", { style: "display:block;font-weight:500", text: r.name || "Untitled" }), h("small", { style: "color:var(--engrave);font-size:13px", text: r.filmSim || "" }))));
+    })) : h("div", { class: "empty" }, h("p", { text: "Your library is empty. Import a screenshot first." }),
+      h("button", { class: "btn primary", type: "button", text: "Import screenshots", onclick: () => { closeSheet(); setTimeout(openImport, 360); } })));
+  openSheet({ title: "Load into " + slot, body, left: cancelBtn() });
+}
+function assign(sid, recipeId) {
+  const r = recipeById(recipeId);
+  if (r && r.example) { toast("Add this example to your library first"); return; }
+  const next = { ...S.slots, [sid]: { recipeId, loadedAt: null } };
+  writeSlots(next); closeSheet();
+  toast((r && r.name ? r.name : "Recipe") + " is in " + sid);
+  setTimeout(() => go("#dial-" + sid), 380);
+}
+
+/* ================= Recipe detail ================= */
+function compatNotes(r) {
+  const out = [];
+  if (r.sensor && /X-Trans (I|II|III)\b|Bayer|EXR/i.test(r.sensor)) out.push("Made for " + r.sensor + ", so colors may differ slightly on the X-E5.");
+  if (r.filmSim && !FILM_SIMS.includes(r.filmSim)) out.push("“" + r.filmSim + "” isn't on the X-E5. Pick the closest film simulation when you edit.");
+  return out;
+}
+function settingsGroups(r) {
+  const groups = {};
+  for (const f of FIELDS) {
+    if (f.k === "kelvin" || f.k === "wbRed" || f.k === "wbBlue") continue;
+    if (f.when && !f.when(r)) continue;
+    let val = f.k === "wbMode" ? fmtWB(r) : fmtField(r, f.k);
+    if (f.k === "grainRoughness" && has(r.grainRoughness) && r.grainRoughness !== "Off" && has(r.grainSize)) val = r.grainRoughness + ", " + r.grainSize;
+    if (f.k === "grainSize") continue;
+    if (!val) continue;
+    (groups[f.group] = groups[f.group] || []).push([f.label === "Grain effect" ? "Grain effect" : f.label, val, f.t === "num"]);
+    if (f.k === "wbMode") { const sh = fmtShift(r); if (sh) groups[f.group].push(["WB shift", sh, true]); }
+  }
+  return groups;
+}
+function viewRecipe(id) {
+  const r = recipeById(id);
+  const v = h("main", { class: "view" });
+  if (!r) {
+    v.append(topbar("", backBtn("Library")));
+    v.append(S.ready ? h("div", { class: "empty" }, h("h2", { text: "Recipe not found" }), h("p", { text: "It may have been deleted on another device." }))
+      : h("div", { class: "reading" }, spinner()));
+    return v;
+  }
+  v.append(topbar(r.name || "Recipe", backBtn("Library"), r.example ? null : h("button", { class: "navbtn", type: "button", text: "Edit", onclick: () => openReview({ recipe: r }) })));
+  const samples = (r.images || []).filter(i => i.kind === "sample");
+  const show = samples.length ? samples : (r.images || []).slice(0, 1);
+  if (show.length) v.append(h("div", { class: "gallery" }, show.map(i => h("img", { class: show.length === 1 ? "only" : "", src: imgUrl(i), alt: "Sample photo", loading: "lazy", onerror: e => e.target.remove() }))));
+  v.append(h("div", { class: "dhead" },
+    h("h1", { class: "large", "data-large": true, style: "margin:0", text: r.name || "Untitled recipe" }),
+    r.filmSim ? h("div", { class: "fsline", text: r.filmSim }) : null,
+    (r.source || r.author) ? h("div", { class: "sub", style: "margin:2px 0 0", text: [r.source, r.author ? "by " + r.author : null, r.sensor].filter(Boolean).join(" · ") }) : null));
+  if ((r.tags || []).length) v.append(h("div", { class: "tags" }, r.tags.map(t => h("span", { class: "tag", text: t }))));
+  for (const n of compatNotes(r)) v.append(h("div", { class: "compat" }, icon("warn"), h("span", { text: n })));
+
+  const slots = r.example ? [] : slotOf(r.id);
+  const acts = h("div", { class: "actions" });
+  if (r.example) {
+    acts.append(h("button", { class: "btn primary wide", type: "button", onclick: () => addExample(r) }, "Add to my library"));
+  } else {
+    acts.append(h("button", { class: "btn primary wide", type: "button", onclick: () => openAssign({ recipeId: r.id }) }, icon("dial"), slots.length ? "Loaded in " + slots.join(", ") + " · Change" : "Load into a slot"));
+    if (slots.length) acts.append(h("button", { class: "btn secondary wide", type: "button", onclick: () => go("#dial-" + slots[0]) }, "Dial in " + slots[0] + " on camera"));
+  }
+  acts.append(h("button", { class: "btn secondary", type: "button", onclick: e => copyRecipe(r, e.currentTarget) }, icon("copy"), "Copy text"));
+  if (S.downloads) acts.append(h("button", { class: "btn secondary", type: "button", onclick: e => saveCard(r, e.currentTarget) }, icon("save"), "Save image"));
+  else acts.lastChild.classList.add("wide");
+  v.append(acts);
+
+  const groups = settingsGroups(r), cols = h("div", { class: "settings-cols" });
+  for (const [g, rows] of Object.entries(groups)) {
+    cols.append(h("div", null, h("div", { class: "group-h", text: g }),
+      h("div", { class: "group" }, rows.map(([l, val, isNum]) => h("div", { class: "row" }, h("span", { class: "lbl", text: l }), h("span", { class: "val" + (isNum ? " num" : ""), text: val }))))));
+  }
+  if (!Object.keys(groups).length) cols.append(h("p", { class: "sub", style: "margin-top:20px", text: "No settings yet. Tap Edit to add them." }));
+  v.append(cols);
+  if (r.notes) v.append(h("div", null, h("div", { class: "group-h", text: "Notes" }), h("div", { class: "group" }, h("div", { class: "row", style: "white-space:pre-wrap", text: r.notes }))));
+
+  if (!r.example) {
+    const zone = h("div");
+    const del = h("button", { class: "btn danger block", type: "button", style: "margin-top:24px", onclick: () => {
+      zone.replaceChildren(h("div", { class: "confirm" },
+        h("p", { text: "Delete “" + (r.name || "this recipe") + "” and its photos? This can't be undone." }),
+        h("div", { class: "two" },
+          h("button", { class: "btn secondary", type: "button", text: "Keep", onclick: () => zone.replaceChildren(del) }),
+          h("button", { class: "btn primary", type: "button", text: "Delete", onclick: e => deleteRecipe(r, e.currentTarget) }))));
+    } }, icon("trash"), "Delete recipe");
+    zone.append(del); v.append(zone);
+  }
+  return v;
+}
+async function deleteRecipe(r, btn) {
+  btn.disabled = true;
+  try {
+    await Store.deleteRecipe(r.id);
+    const next = { ...S.slots }; let changed = false;
+    for (const s of SLOT_IDS) if (next[s] && next[s].recipeId === r.id) { delete next[s]; changed = true; }
+    if (changed) writeSlots(next);
+    if (S.assets) for (const i of r.images || []) if (i.id) S.assets.delete(i.id).catch(() => {});
+    toast("Recipe deleted"); depth = 0; location.hash = "#library";
+  } catch { btn.disabled = false; toast("Couldn't delete. Try again."); }
+}
+async function addExample(r) {
+  const copy = JSON.parse(JSON.stringify(r)); delete copy.id; delete copy.example;
+  copy.images = []; copy.createdAt = Date.now(); copy.updatedAt = Date.now();
+  try { const id = await Store.saveRecipe(copy); toast("Added to your library"); depth = 0; location.hash = "#recipe-" + id; }
+  catch { toast("Couldn't add it. Try again."); }
+}
+
+/* ---------- share ---------- */
+function recipeText(r) {
+  const L = [r.name || "Untitled recipe"];
+  const add = (k, v) => { if (v) L.push(k + ": " + v); };
+  add("Film Simulation", r.filmSim);
+  if (isMono(r.filmSim) && (has(r.monoWC) || has(r.monoMG))) add("Monochromatic Color", "WC " + fmtNum(r.monoWC ?? 0, 1) + ", MG " + fmtNum(r.monoMG ?? 0, 1));
+  if (has(r.grainRoughness)) add("Grain Effect", r.grainRoughness === "Off" ? "Off" : r.grainRoughness + (has(r.grainSize) ? ", " + r.grainSize : ""));
+  add("Color Chrome Effect", r.colorChrome);
+  add("Color Chrome FX Blue", r.colorChromeFxBlue);
+  const wb = fmtWB(r), sh = fmtShift(r);
+  if (wb || sh) add("White Balance", [wb, sh].filter(Boolean).join(", "));
+  add("Dynamic Range", r.dynamicRange);
+  if (has(r.dRangePriority) && r.dRangePriority !== "Off") add("D Range Priority", r.dRangePriority);
+  for (const k of ["highlight","shadow","color","sharpness","highIsoNR","clarity"]) add(FIELD[k].label === "High ISO NR" ? "High ISO NR" : FIELD[k].label, fmtField(r, k));
+  add("ISO", r.iso); add("Exposure Compensation", r.exposureComp);
+  return L.join("\n");
+}
+async function copyRecipe(r, btn) {
+  const text = recipeText(r);
+  try { await navigator.clipboard.writeText(text); toast("Recipe copied"); }
+  catch {
+    const ta = h("textarea", { class: "copybox", readonly: true, "aria-label": "Recipe text" }); ta.value = text;
+    openSheet({ title: "Copy recipe", body: h("div", null, h("p", { class: "sub", style: "margin:4px 0 12px", text: "Select the text and copy it." }), ta), left: cancelBtn("Done") });
+    setTimeout(() => { ta.focus(); ta.select(); }, 380);
+  }
+}
+async function saveCard(r, btn) {
+  btn.disabled = true;
+  try {
+    const blob = await drawCard(r);
+    const name = (r.name || "recipe").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "-").toLowerCase() || "recipe";
+    await S.downloads.save({ filename: name + ".png", data: blob });
+    toast("Image saved");
+  } catch (e) {
+    if (!(e && e.code === "declined")) toast(e && e.code === "host_unavailable" ? "Saving isn't available in this app. Open the page in a browser." : "Couldn't save the image.");
+  } finally { btn.disabled = false; }
+}
+function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+async function drawCard(r) {
+  try { await document.fonts.ready; } catch {}
+  const W = 1080, cv = document.createElement("canvas"), cov = coverOf(r);
+  const rows = [];
+  for (const [g, list] of Object.entries(settingsGroups(r))) for (const [l, v] of list) rows.push([l, v]);
+  const photoH = cov ? 760 : 0, rowH = 64, pad = 72;
+  const H = photoH + 210 + Math.ceil(rows.length / 1) * rowH + 120;
+  cv.width = W; cv.height = H;
+  const c = cv.getContext("2d");
+  c.fillStyle = "#F3F3F1"; c.fillRect(0, 0, W, H);
+  if (cov) {
+    try {
+      const im = await loadImg(imgUrl(cov));
+      const s = Math.max(W / im.width, photoH / im.height), dw = im.width * s, dh = im.height * s;
+      c.drawImage(im, (W - dw) / 2, (photoH - dh) / 2, dw, dh);
+    } catch {}
+  }
+  let y = photoH + 100;
+  c.fillStyle = "#1A1B1A"; c.font = "600 60px 'Instrument Sans', sans-serif"; c.textBaseline = "alphabetic";
+  c.fillText(clip(c, r.name || "Untitled recipe", W - pad * 2), pad, y);
+  y += 54; c.fillStyle = "#7F817D"; c.font = "500 38px 'Barlow Condensed', sans-serif";
+  c.fillText(clip(c, [r.filmSim, r.author ? "by " + r.author : null].filter(Boolean).join("  ·  "), W - pad * 2), pad, y);
+  y += 40;
+  for (const [l, v] of rows) {
+    y += rowH;
+    c.fillStyle = "#DEDFDB"; c.fillRect(pad, y - rowH + 18, W - pad * 2, 2);
+    c.fillStyle = "#7F817D"; c.font = "400 30px 'Instrument Sans', sans-serif"; c.fillText(l, pad, y);
+    c.fillStyle = "#1A1B1A"; c.font = "600 40px 'Barlow Condensed', sans-serif";
+    const t = clip(c, v.replace(/−/g, "-"), W / 2); c.fillText(t, W - pad - c.measureText(t).width, y);
+  }
+  c.fillStyle = "#C2362B"; c.fillRect(pad, H - 70, 36, 5);
+  c.fillStyle = "#7F817D"; c.font = "500 28px 'Instrument Sans', sans-serif"; c.fillText("Fujifilm X-E5 recipe", pad + 52, H - 60);
+  return await new Promise(res => cv.toBlob(res, "image/png"));
+}
+function clip(c, t, max) { if (c.measureText(t).width <= max) return t; while (t.length > 1 && c.measureText(t + "…").width > max) t = t.slice(0, -1); return t + "…"; }
+
+/* ================= Dial-in ================= */
+function numScale(val, min, max, step, labels) {
+  const sc = h("div", { class: "scale", "aria-hidden": "true" });
+  const n = Math.round((max - min) / step);
+  for (let i = 0; i <= n; i++) {
+    const x = min + i * step, pct = (i / n) * 100;
+    const t = h("i", { class: "t" + (Number.isInteger(x) ? " major" : "") + (x === 0 ? " zero" : ""), style: "left:" + pct + "%" });
+    sc.append(t);
+  }
+  for (const L of labels || [min, 0, max]) {
+    const pct = ((L - min) / (max - min)) * 100;
+    sc.append(h("span", { class: "sl" + (Number(val) === L ? " on" : ""), style: "left:" + pct + "%", text: fmtNum(L, step) }));
+  }
+  if (has(val)) {
+    const pct = ((Math.min(max, Math.max(min, Number(val))) - min) / (max - min)) * 100;
+    const ix = h("i", { class: "ix", style: "left:" + (min < 0 ? ((0 - min) / (max - min)) * 100 : 0) + "%" });
+    sc.append(ix);
+    requestAnimationFrame(() => requestAnimationFrame(() => { ix.style.left = pct + "%"; }));
+  }
+  return sc;
+}
+function segScale(val, opts) {
+  const sc = h("div", { class: "scale", "aria-hidden": "true" });
+  const n = opts.length - 1;
+  opts.forEach((o, i) => {
+    const pct = n ? (i / n) * 100 : 50;
+    sc.append(h("i", { class: "t major", style: "left:" + pct + "%" }));
+    sc.append(h("span", { class: "sl" + (o === val ? " on" : ""), style: "left:" + pct + "%", text: o.replace("DR-", "") }));
+  });
+  const idx = opts.indexOf(val);
+  if (idx >= 0) {
+    const ix = h("i", { class: "ix", style: "left:0%" });
+    sc.append(ix);
+    requestAnimationFrame(() => requestAnimationFrame(() => { ix.style.left = (n ? (idx / n) * 100 : 50) + "%"; }));
+  }
+  // keep edge labels inside the box
+  sc.querySelectorAll(".sl").forEach((s, i, all) => { if (i === 0) s.style.transform = "translateX(0)"; if (i === all.length - 1) s.style.transform = "translateX(-100%)"; });
+  return sc;
+}
+function dialRows(r) {
+  const rows = [];
+  const push = (key, label, value, extra) => { if (value !== null && value !== undefined && value !== "") rows.push({ key, label, value, ...extra }); };
+  push("filmSim", "Film simulation", r.filmSim);
+  if (isMono(r.filmSim) && (has(r.monoWC) || has(r.monoMG))) push("mono", "Monochromatic color", "WC " + fmtNum(r.monoWC ?? 0, 1) + "  MG " + fmtNum(r.monoMG ?? 0, 1), {
+    pair: [["Warm / cool", r.monoWC ?? 0, -9, 9, 1, [-9, 0, 9]], ["Magenta / green", r.monoMG ?? 0, -9, 9, 1, [-9, 0, 9]]] });
+  if (has(r.grainRoughness)) push("grain", "Grain effect", r.grainRoughness, { seg: SEG3, segVal: r.grainRoughness, small: r.grainRoughness !== "Off" && has(r.grainSize) ? r.grainSize : null });
+  push("colorChrome", "Color chrome effect", r.colorChrome, { seg: SEG3, segVal: r.colorChrome });
+  push("colorChromeFxBlue", "Color chrome FX blue", r.colorChromeFxBlue, { seg: SEG3, segVal: r.colorChromeFxBlue });
+  push("wb", "White balance", fmtWB(r));
+  if (has(r.wbRed) || has(r.wbBlue)) push("wbShift", "White balance shift", fmtNum(r.wbRed ?? 0, 1) + " R  " + fmtNum(r.wbBlue ?? 0, 1) + " B", {
+    pair: [["Red", r.wbRed ?? 0, -9, 9, 1, [-9, 0, 9]], ["Blue", r.wbBlue ?? 0, -9, 9, 1, [-9, 0, 9]]] });
+  push("dynamicRange", "Dynamic range", r.dynamicRange, { seg: ["DR-Auto","DR100","DR200","DR400"], segVal: r.dynamicRange });
+  if (has(r.dRangePriority)) push("dRangePriority", "D range priority", r.dRangePriority, { seg: ["Off","Auto","Weak","Strong"], segVal: r.dRangePriority });
+  for (const k of ["highlight","shadow","color","sharpness","highIsoNR","clarity"]) {
+    const f = FIELD[k];
+    if (has(r[k])) push(k, f.label, fmtNum(r[k], f.step), { num: [r[k], f.min, f.max, f.step] });
+  }
+  return rows;
+}
+function viewDial(sid) {
+  const v = h("main", { class: "view no-tabs" });
+  const a = S.slots[sid], r = a ? recipeById(a.recipeId) : null;
+  if (!SLOT_IDS.includes(sid) || !r) {
+    v.append(topbar("", backBtn("Slots", "#slots")));
+    v.append(S.ready ? h("div", { class: "empty" }, h("h2", { text: "Nothing loaded in " + sid }), h("p", { text: "Pick a recipe for this slot first." }),
+      h("button", { class: "btn primary", type: "button", text: "Choose a recipe", onclick: () => openAssign({ slot: sid }) })) : h("div", { class: "reading" }, spinner()));
+    return v;
+  }
+  const doneKey = "xe5-dial-" + sid + "-" + r.id;
+  let done; try { done = new Set(JSON.parse(sessionStorage.getItem(doneKey) || "[]")); } catch { done = new Set(); }
+  const rows = dialRows(r);
+  v.append(topbar(sid + " · " + (r.name || ""), backBtn("Back", "#slots"), h("button", { class: "navbtn", type: "button", text: "Recipe", onclick: () => go("#recipe-" + r.id) })));
+  v.append(h("div", { class: "dialhead", "data-large": true }, h("span", { class: "big", text: sid }), h("h1", { text: r.name || "Untitled recipe" })));
+  const barFill = h("i", { style: "width:0%" }), count = h("span", { class: "num", style: "font-size:17px" });
+  v.append(h("div", { class: "progress" }, h("span", { class: "bar" }, barFill), count));
+  v.append(h("p", { class: "howto", text: sid.startsWith("FS")
+    ? "On the camera: Image quality setting, Film simulation dial setting, " + sid + ". Set the film simulation, turn FS recipe on, then set each value below. Tap a row once it's set."
+    : "On the camera: Image quality setting, Edit/Save custom setting, " + sid + ". Set each value below, top to bottom. Tap a row once it's set." }));
+  const update = () => {
+    const nd = rows.filter(x => done.has(x.key)).length;
+    barFill.style.width = (rows.length ? (nd / rows.length) * 100 : 0) + "%";
+    count.textContent = nd + "/" + rows.length;
+    try { sessionStorage.setItem(doneKey, JSON.stringify([...done])); } catch {}
+    finish.textContent = nd === rows.length ? "Done, " + sid + " is set" : "Mark " + sid + " as set";
+  };
+  const list = h("div", { class: "dial" });
+  for (const x of rows) {
+    const btn = h("button", { class: "drow", type: "button", "aria-pressed": done.has(x.key) ? "true" : "false",
+      "aria-label": x.label + ": " + x.value.replace(/−/g, "minus ") + (x.small ? ", " + x.small : ""),
+      onclick: () => { done.has(x.key) ? done.delete(x.key) : done.add(x.key); btn.setAttribute("aria-pressed", done.has(x.key) ? "true" : "false"); update(); } },
+      h("span", { class: "dl", text: x.label }),
+      h("span", { class: "tick" }, icon("check")),
+      h("span", { class: "dv" }, x.value, x.small ? h("small", { text: x.small }) : null),
+      x.num ? numScale(x.num[0], x.num[1], x.num[2], x.num[3]) : null,
+      x.seg ? segScale(x.segVal, x.seg) : null,
+      x.pair ? h("span", { class: "pair" }, x.pair.map(([pl, val, mn, mx, st, labels]) => h("span", null, h("span", { class: "pl", text: pl + " " + fmtNum(val, st) }), numScale(val, mn, mx, st, labels)))) : null);
+    list.append(btn);
+  }
+  v.append(list);
+  if (!rows.length) v.append(h("p", { class: "sub", style: "margin-top:16px", text: "This recipe has no settings yet. Open it and tap Edit." }));
+  const offCam = [r.iso ? "ISO " + r.iso.replace(/^ISO\s*/i, "") : null, r.exposureComp ? "exposure compensation " + r.exposureComp : null].filter(Boolean);
+  if (offCam.length) v.append(h("p", { class: "offnote", text: "Not stored in the slot. Set while shooting: " + offCam.join(", ") + "." }));
+  const finish = h("button", { class: "btn primary block", type: "button", onclick: async () => {
+    const next = { ...S.slots, [sid]: { recipeId: r.id, loadedAt: Date.now() } };
+    writeSlots(next);
+    try { sessionStorage.removeItem(doneKey); } catch {}
+    toast(sid + " marked as set on camera"); depth = 0; location.hash = "#slots";
+  } });
+  v.append(h("div", { class: "dockbar" }, h("div", { class: "in" }, finish)));
+  update();
+  return v;
+}
+
+/* ================= Sheets ================= */
+const sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
+const sheetBody = document.getElementById("sheet-body");
+let sheetOnClose = null, sheetOpen = false, lastFocus = null;
+function cancelBtn(label) { return h("button", { class: "navbtn", type: "button", text: label || "Cancel", onclick: () => closeSheet() }); }
+function openSheet({ title, body, left, right, onClose }) {
+  if (!sheetOpen) lastFocus = document.activeElement;
+  sheetOnClose = onClose || null;
+  document.getElementById("sheet-title").textContent = title || "";
+  document.getElementById("sheet-l").replaceChildren(left || "");
+  document.getElementById("sheet-r").replaceChildren(right || "");
+  sheetBody.replaceChildren(body); sheetBody.scrollTop = 0;
+  if (!sheetOpen) {
+    sheet.hidden = false; scrim.hidden = false; document.body.classList.add("locked");
+    requestAnimationFrame(() => requestAnimationFrame(() => { sheet.classList.add("show"); scrim.classList.add("show"); }));
+    sheetOpen = true;
+    setTimeout(() => { const f = sheet.querySelector(".shead button, .sbody button, .sbody input"); if (f) f.focus({ preventScroll: true }); }, 340);
+  }
+}
+function setSheetHead({ title, left, right }) {
+  if (title !== undefined) document.getElementById("sheet-title").textContent = title;
+  if (left !== undefined) document.getElementById("sheet-l").replaceChildren(left || "");
+  if (right !== undefined) document.getElementById("sheet-r").replaceChildren(right || "");
+}
+function closeSheet() {
+  if (!sheetOpen) return;
+  sheetOpen = false;
+  sheet.classList.remove("show"); scrim.classList.remove("show"); sheet.style.transform = "";
+  document.body.classList.remove("locked");
+  const cb = sheetOnClose; sheetOnClose = null;
+  setTimeout(() => { if (!sheetOpen) { sheet.hidden = true; scrim.hidden = true; sheetBody.replaceChildren(); } }, 360);
+  if (cb) cb();
+  if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+}
+scrim.addEventListener("click", () => closeSheet());
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetOpen) closeSheet(); });
+(() => { // drag down to dismiss
+  let y0 = null, dy = 0;
+  const start = e => { if (e.target.closest("button")) return; y0 = e.clientY; dy = 0; sheet.classList.add("dragging"); e.currentTarget.setPointerCapture(e.pointerId); };
+  const move = e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); sheet.style.transform = "translateY(" + dy + "px)"; };
+  const end = () => { if (y0 === null) return; y0 = null; sheet.classList.remove("dragging"); if (dy > 110) closeSheet(); else sheet.style.transform = ""; };
+  for (const el of [document.getElementById("sheet-grab"), document.getElementById("sheet-head")]) {
+    el.addEventListener("pointerdown", start); el.addEventListener("pointermove", move);
+    el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+  }
+})();
+function spinner() { const s = h("div", { class: "spinner", "aria-hidden": "true" }); for (let i = 0; i < 12; i++) s.append(h("i", { style: "transform:rotate(" + i * 30 + "deg);animation-delay:" + (i * .1 - 1.2) + "s" })); return s; }
+
+/* ================= Import ================= */
+const fileIn = document.getElementById("file");
+let picked = []; // {blob, url}
+let groupMode = "one";
+function openImport() {
+  picked.forEach(p => URL.revokeObjectURL(p.url)); picked = []; groupMode = "one";
+  renderImport();
+}
+async function addFiles(files) {
+  for (const f of files) {
+    if (!/^image\//.test(f.type)) continue;
+    try { const blob = await downscale(f, 1600); picked.push({ blob, url: URL.createObjectURL(blob) }); } catch { toast("Couldn't open one of the images"); }
+  }
+  renderImport();
+}
+fileIn.addEventListener("change", () => { const fs = [...fileIn.files]; fileIn.value = ""; if (fs.length) addFiles(fs); });
+document.addEventListener("paste", e => {
+  if (!sheetOpen || !sheetBody.querySelector(".drop, .thumbs")) return;
+  const fs = [...(e.clipboardData ? e.clipboardData.files : [])].filter(f => /^image\//.test(f.type));
+  if (fs.length) { e.preventDefault(); addFiles(fs); }
+});
+async function downscale(file, maxEdge) {
+  let src;
+  try { src = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+  catch { src = await loadImg(URL.createObjectURL(file)); }
+  const w = src.width, hgt = src.height, s = Math.min(1, maxEdge / Math.max(w, hgt));
+  const cv = document.createElement("canvas"); cv.width = Math.round(w * s); cv.height = Math.round(hgt * s);
+  cv.getContext("2d").drawImage(src, 0, 0, cv.width, cv.height);
+  return await new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error("encode")), "image/jpeg", .86));
+}
+function renderImport(errMsg) {
+  const canRead = !!S.sample && !!S.imageLimits && !S.sampleBlocked;
+  const body = h("div");
+  const choose = () => fileIn.click();
+  if (!picked.length) {
+    const drop = h("div", { class: "drop" },
+      icon("photo"),
+      h("button", { class: "btn primary", type: "button", onclick: choose }, "Choose screenshots"),
+      h("p", { text: "Recipe screenshots from Fuji X Weekly, Instagram or TikTok. Add sample photos too and they'll be kept with the recipe." }));
+    drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); addFiles([...e.dataTransfer.files]); });
+    body.append(drop);
+  } else {
+    body.append(h("div", { class: "thumbs" }, picked.map((p, i) => h("div", { class: "th" },
+      h("img", { src: p.url, alt: "Screenshot " + (i + 1) }),
+      h("button", { type: "button", "aria-label": "Remove screenshot " + (i + 1), onclick: () => { URL.revokeObjectURL(p.url); picked.splice(i, 1); renderImport(); } }, icon("x"))))));
+    body.append(h("button", { class: "btn ghost", type: "button", style: "margin-top:6px;padding:0 4px", onclick: choose, text: "Add more" }));
+    if (picked.length > 1) {
+      const seg = h("div", { class: "seg", role: "group", "aria-label": "How to read these screenshots" },
+        h("button", { type: "button", "aria-pressed": groupMode === "one" ? "true" : "false", text: "One recipe", onclick: () => { groupMode = "one"; renderImport(); } }),
+        h("button", { type: "button", "aria-pressed": groupMode === "each" ? "true" : "false", text: "Each is a recipe", onclick: () => { groupMode = "each"; renderImport(); } }));
+      body.append(h("div", { class: "group-h", text: "These screenshots are" }), seg,
+        h("div", { class: "group-f", text: groupMode === "one" ? "Use this for an Instagram carousel or a recipe split across screens." : "Each screenshot becomes its own recipe." }));
+    }
+    if (S.imageLimits && groupMode === "one" && picked.length > S.imageLimits.maxCount) body.append(h("p", { class: "err", text: "Claude can read up to " + S.imageLimits.maxCount + " images at once. Remove a few." }));
+    body.append(h("div", { style: "margin-top:20px;display:grid;gap:10px" },
+      canRead ? h("button", { class: "btn primary block", type: "button", disabled: (S.imageLimits && groupMode === "one" && picked.length > S.imageLimits.maxCount) || null, onclick: () => runRead() }, "Read recipe") : null,
+      h("button", { class: canRead ? "btn ghost block" : "btn primary block", type: "button", text: "Enter settings myself", onclick: () => openReview({ draft: blankDraft(), files: picked.slice() }) })));
+  }
+  if (!canRead) body.append(h("div", { class: "notice", style: "margin-top:16px" }, icon("info"), h("span", { text: S.sampleBlocked
+    ? "Reading screenshots is turned off for this app. You can still enter the settings yourself."
+    : "Reading screenshots needs this app open in claude.ai. You can still enter the settings yourself." })));
+  if (errMsg) body.append(h("p", { class: "err", role: "alert", text: errMsg }));
+  if (!picked.length) body.append(h("button", { class: "btn ghost block", type: "button", style: "margin-top:10px", text: "Enter a recipe by hand", onclick: () => openReview({ draft: blankDraft(), files: [] }) }));
+  if (sheetOpen) { setSheetHead({ title: "Import", left: cancelBtn(), right: null }); sheetBody.replaceChildren(body); }
+  else openSheet({ title: "Import", body, left: cancelBtn() });
+}
+function blankDraft() { const d = { name: "", source: null, author: null, sensor: null, tags: [], notes: "", lowConfidence: [] }; for (const k of SETTING_KEYS) d[k] = null; return d; }
+
+const PROMPT = `You read screenshots of Fujifilm film simulation recipes (from Fuji X Weekly, Instagram, TikTok and similar) and convert them into settings for a Fujifilm X-E5.
+
+Reply with ONLY one JSON object, no other text:
+{
+  "name": string|null,            // recipe title as written, without "Recipe"/"Film Simulation Recipe" suffixes
+  "source": "Fuji X Weekly"|"Instagram"|"TikTok"|"Other"|null,
+  "author": string|null,          // creator handle or name if shown
+  "sensor": string|null,          // e.g. "X-Trans V", "X-Trans IV", "X-Trans III" if stated
+  "filmSim": one of ${JSON.stringify(FILM_SIMS)} | null,
+  "monoWC": integer -9..9 | null,         // Monochromatic Color warm/cool (only for Acros/Monochrome)
+  "monoMG": integer -9..9 | null,         // Monochromatic Color magenta/green
+  "grainRoughness": "Off"|"Weak"|"Strong"|null,
+  "grainSize": "Small"|"Large"|null,
+  "colorChrome": "Off"|"Weak"|"Strong"|null,
+  "colorChromeFxBlue": "Off"|"Weak"|"Strong"|null,
+  "wbMode": one of ${JSON.stringify(WB_MODES)} | null,   // a color temperature like 5200K means "Kelvin"
+  "kelvin": integer 2500..10000 | null,
+  "wbRed": integer -9..9 | null,
+  "wbBlue": integer -9..9 | null,
+  "dynamicRange": "DR-Auto"|"DR100"|"DR200"|"DR400"|null,
+  "dRangePriority": "Off"|"Auto"|"Weak"|"Strong"|null,
+  "highlight": number -2..4 in 0.5 steps | null,
+  "shadow": number -2..4 in 0.5 steps | null,
+  "color": integer -4..4 | null,
+  "sharpness": integer -4..4 | null,
+  "highIsoNR": integer -4..4 | null,
+  "clarity": integer -5..5 | null,
+  "iso": string|null,             // e.g. "Auto, up to ISO 6400"
+  "exposureComp": string|null,    // e.g. "0 to +2/3 (typically)"
+  "tags": string[],               // 2-4 short lowercase words describing the look, e.g. "warm", "b&w", "faded", "night"
+  "notes": string|null,           // anything useful that doesn't fit a field
+  "lowConfidence": string[],      // field names you were unsure about
+  "imageRoles": ("recipe"|"sample")[]  // one per image, in order: "recipe" if it shows the settings, "sample" if it's an example photo
+}
+
+Rules:
+- Map common notations: "WB: 5200K, +1 Red & -4 Blue" -> wbMode "Kelvin", kelvin 5200, wbRed 1, wbBlue -4. "Grain Effect: Strong, Small" -> grainRoughness "Strong", grainSize "Small". "Tone Curve: H-1 S+0.5" -> highlight -1, shadow 0.5. "Noise Reduction" means highIsoNR. "Classic Negative" -> "Classic Neg.". "Acros + R" -> "Acros+R". "Auto WB" -> "Auto".
+- Use null for anything not shown. Never guess a value; if you are unsure, give your best reading and list the field in lowConfidence.
+- If a film simulation isn't available on the X-E5, use the closest one from the list and say so in notes.`;
+
+let readCtl = null;
+async function runRead() {
+  const batches = groupMode === "each" ? picked.map(p => [p]) : [picked.slice()];
+  readCtl = new AbortController();
+  const status = h("p", { text: "Waiting for Claude" });
+  const stopBtn = h("button", { class: "btn secondary", type: "button", text: "Stop", onclick: () => readCtl && readCtl.abort() });
+  setSheetHead({ title: "Reading", left: null, right: null });
+  sheetBody.replaceChildren(h("div", { class: "reading" }, spinner(), h("p", { style: "color:var(--ink);font-weight:600", text: batches.length > 1 ? "Reading " + batches.length + " recipes" : "Reading the recipe" }), status, stopBtn));
+  const drafts = [];
+  try {
+    for (let i = 0; i < batches.length; i++) {
+      if (batches.length > 1) status.textContent = "Screenshot " + (i + 1) + " of " + batches.length;
+      const out = await S.sample.json(PROMPT + "\n\nThere " + (batches[i].length === 1 ? "is 1 image." : "are " + batches[i].length + " images."), {
+        images: batches[i].map(p => p.blob), modelTier: "default", signal: readCtl.signal,
+        onText: () => { status.textContent = batches.length > 1 ? "Screenshot " + (i + 1) + " of " + batches.length + ", writing" : "Writing it down"; }
+      });
+      drafts.push({ draft: normalize(out), files: batches[i], roles: Array.isArray(out && out.imageRoles) ? out.imageRoles : [] });
+    }
+  } catch (e) {
+    const code = e && e.code;
+    if (code === "cancelled") { renderImport(); return; }
+    if (code === "not_granted" || code === "sampling_disabled" || code === "images_unavailable" || code === "not_declared" || code === "capability_disabled") { S.sampleBlocked = true; renderImport(); return; }
+    const msg = code === "rate_limited" ? "Claude is busy or you've hit a usage limit. Try again in a little while."
+      : code === "image_rejected" ? "One of the images couldn't be read. Try a different screenshot."
+      : code === "invalid_json" ? "Claude couldn't turn that into a recipe. Try again, or enter it yourself."
+      : code === "session_expired" ? "Sign in to claude.ai again, then retry."
+      : "Something went wrong reading the screenshot. Try again.";
+    if (!drafts.length) { renderImport(msg); return; }
+    toast(msg);
+  }
+  reviewQueue(drafts);
+}
+function reviewQueue(drafts) {
+  if (!drafts.length) { closeSheet(); return; }
+  const [first, ...rest] = drafts;
+  openReview({ draft: first.draft, files: first.files, roles: first.roles, queue: rest, position: drafts.length });
+}
+function normalize(o) {
+  const d = blankDraft();
+  if (!o || typeof o !== "object") return d;
+  const str = v => (typeof v === "string" && v.trim()) ? v.trim().slice(0, 200) : null;
+  const pick = (v, opts) => { if (typeof v !== "string") return null; const s = v.trim().toLowerCase().replace(/\s+/g, " ");
+    return opts.find(o => o.toLowerCase() === s) || opts.find(o => o.toLowerCase().replace(/[^a-z0-9+]/g, "") === s.replace(/[^a-z0-9+]/g, "")) || null; };
+  const num = (v, f) => { const n = typeof v === "string" ? parseFloat(v.replace("−", "-")) : v; if (typeof n !== "number" || !isFinite(n)) return null;
+    const c = Math.min(f.max, Math.max(f.min, n)); return Math.round(c / f.step) * f.step; };
+  d.name = str(o.name) || ""; d.source = pick(o.source, SOURCES); d.author = str(o.author); d.sensor = str(o.sensor);
+  for (const f of FIELDS) {
+    const v = o[f.k];
+    if (f.t === "num") d[f.k] = num(v, f);
+    else if (f.t === "kelvin") { const n = Number(v); d[f.k] = isFinite(n) && n > 0 ? Math.round(Math.min(10000, Math.max(2500, n)) / 10) * 10 : null; }
+    else if (f.t === "text") d[f.k] = str(v);
+    else d[f.k] = pick(v, f.opts) ?? (f.k === "filmSim" ? str(v) : null);
+  }
+  d.tags = Array.isArray(o.tags) ? [...new Set(o.tags.filter(t => typeof t === "string").map(t => t.trim().toLowerCase()).filter(Boolean))].slice(0, 6) : [];
+  d.notes = str(o.notes) || "";
+  d.lowConfidence = Array.isArray(o.lowConfidence) ? o.lowConfidence.filter(k => typeof k === "string") : [];
+  if (d.filmSim && !FILM_SIMS.includes(d.filmSim)) d.lowConfidence.push("filmSim");
+  return d;
+}
+
+/* ================= Review / edit ================= */
+function openReview({ draft, recipe, files, roles, queue, position }) {
+  const editing = !!recipe;
+  const d = editing ? JSON.parse(JSON.stringify(recipe)) : draft;
+  d.tags = d.tags || []; d.lowConfidence = d.lowConfidence || [];
+  // images: existing {id|data, kind} plus new {blob,url,kind}
+  const imgs = editing ? (d.images || []).map(i => ({ ...i })) : (files || []).map((f, i) => ({ blob: f.blob, url: f.url, kind: roles && roles[i] === "sample" ? "sample" : "source" }));
+  const removed = [];
+  const total = position || 1, idx = total - (queue ? queue.length : 0);
+  const body = h("div");
+  const draw = () => {
+    body.replaceChildren();
+    const name = h("input", { id: "rv-name", class: "titlein", type: "text", placeholder: "Recipe name", value: d.name || "", "aria-label": "Recipe name", oninput: e => { d.name = e.target.value; } });
+    body.append(name);
+    if (d.lowConfidence.length) body.append(h("div", { class: "notice", style: "margin-top:6px" }, icon("info"), h("span", { text: "Highlighted rows are Claude's best guess. Check them against the screenshot." })));
+    if (imgs.length) {
+      body.append(h("div", { class: "group-h", text: "Photos" }));
+      body.append(h("div", { class: "thumbs" }, imgs.map((im, i) => h("div", { class: "th" },
+        h("img", { src: im.url || imgUrl(im), alt: "" }),
+        h("button", { type: "button", "aria-label": "Remove photo", onclick: () => { removed.push(...imgs.splice(i, 1)); draw(); } }, icon("x")),
+        h("button", { class: "role", type: "button", "data-role": im.kind, "aria-pressed": im.kind === "sample" ? "true" : "false",
+          text: im.kind === "sample" ? "Sample photo" : "Screenshot", onclick: () => { im.kind = im.kind === "sample" ? "source" : "sample"; draw(); } })))));
+      body.append(h("div", { class: "group-f", text: "Tap the label to mark a photo as a sample. Sample photos show on the recipe card." }));
+    }
+    const groups = {};
+    for (const f of FIELDS) {
+      if (f.when && !f.when(d)) continue;
+      (groups[f.group] = groups[f.group] || []).push(fieldRow(f, d, draw));
+    }
+    for (const [g, rows] of Object.entries(groups)) body.append(h("div", { class: "group-h", text: g }), h("div", { class: "group" }, rows));
+    if (d.dRangePriority && d.dRangePriority !== "Off") body.append(h("div", { class: "group-f", text: "With D range priority on, the camera ignores dynamic range, highlight and shadow." }));
+    body.append(h("div", { class: "group-h", text: "About" }), h("div", { class: "group" },
+      h("div", { class: "frow" }, h("label", { class: "fl", for: "rv-source", text: "Source" }),
+        h("select", { id: "rv-source", onchange: e => { d.source = e.target.value || null; } }, h("option", { value: "", text: "—" }), SOURCES.map(s => h("option", { value: s, selected: d.source === s || null, text: s })))),
+      h("div", { class: "frow" }, h("label", { class: "fl", for: "rv-author", text: "Creator" }),
+        h("input", { id: "rv-author", type: "text", value: d.author || "", placeholder: "@handle", style: "width:150px", oninput: e => { d.author = e.target.value.trim() || null; } })),
+      h("div", { class: "frow stack" }, h("label", { class: "fl", for: "rv-tags", text: "Tags" }),
+        h("input", { id: "rv-tags", class: "wide", type: "text", value: d.tags.join(", "), placeholder: "warm, faded, street", oninput: e => { d.tags = [...new Set(e.target.value.split(",").map(t => t.trim().toLowerCase()).filter(Boolean))].slice(0, 8); } })),
+      h("div", { class: "frow stack" }, h("label", { class: "fl", for: "rv-notes", text: "Notes" }),
+        h("textarea", { id: "rv-notes", oninput: e => { d.notes = e.target.value; } }, d.notes || ""))));
+    if (!editing && d.filmSim && !FILM_SIMS.includes(d.filmSim)) body.append(h("div", { class: "compat" }, icon("warn"), h("span", { text: "“" + d.filmSim + "” isn't on the X-E5. Choose the closest one above." })));
+    body.append(h("div", { style: "margin-top:24px" }, h("button", { class: "btn primary block", type: "button", text: editing ? "Save changes" : "Save recipe", onclick: e => save(e.currentTarget) })));
+  };
+  const save = async btn => {
+    btn.disabled = true; btn.textContent = "Saving";
+    try {
+      const out = [];
+      for (const im of imgs) {
+        if (im.id || im.data) { out.push({ id: im.id, data: im.data, kind: im.kind }); continue; }
+        if (S.assets) {
+          try { const up = await S.assets.upload(im.blob, { type: "image/jpeg" }); out.push({ id: up.id, kind: im.kind }); }
+          catch (e) { toast(e && e.code === "quota_or_state" ? "Photo storage is full. Saved without some photos." : "A photo didn't upload. Saved without it."); }
+        } else if (S.mode === "local" && im.kind === "sample") {
+          try { const small = await downscale(im.blob, 720); out.push({ data: await blobToDataUrl(small), kind: im.kind }); } catch {}
+        }
+      }
+      const rec = { ...d, images: out.map(o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined))), updatedAt: Date.now() };
+      if (!editing) rec.createdAt = Date.now();
+      rec.name = (rec.name || "").trim() || (rec.filmSim ? rec.filmSim + " recipe" : "Untitled recipe");
+      delete rec.lowConfidence; rec.lowConfidence = d.lowConfidence.filter(k => !touched.has(k));
+      const id = await Store.saveRecipe(rec);
+      if (S.assets) for (const im of removed) if (im.id) S.assets.delete(im.id).catch(() => {});
+      if (!editing) (files || []).forEach(f => URL.revokeObjectURL(f.url));
+      if (queue && queue.length) { toast("Saved. Next recipe"); reviewQueue(queue); return; }
+      closeSheet(); toast(editing ? "Changes saved" : "Recipe saved");
+      if (!editing) { picked = []; go("#recipe-" + id); }
+    } catch (e) {
+      btn.disabled = false; btn.textContent = editing ? "Save changes" : "Save recipe";
+      toast(e && e.code === "quota_exceeded" ? "Your library is full. Delete a few recipes first." : e && e.code === "local_full" ? "This device is out of space for recipes." : "Couldn't save. Try again.");
+    }
+  };
+  const touched = new Set();
+  Object.defineProperty(d, "__touch", { value: k => { touched.add(k); }, enumerable: false });
+  draw();
+  const title = editing ? "Edit recipe" : total > 1 ? "Recipe " + idx + " of " + total : "Check recipe";
+  const opts = { title, body, left: cancelBtn(editing ? "Cancel" : "Discard") };
+  if (sheetOpen) { setSheetHead({ title, left: opts.left, right: null }); sheetBody.replaceChildren(body); sheetBody.scrollTop = 0; }
+  else openSheet(opts);
+}
+function blobToDataUrl(b) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(b); }); }
+function fieldRow(f, d, redraw) {
+  const low = (d.lowConfidence || []).includes(f.k);
+  const touch = () => { if (d.__touch) d.__touch(f.k); };
+  const lbl = h("span", { class: "fl", id: "lbl-" + f.k }, f.label, low ? h("em", { text: "Check this" }) : null);
+  const row = h("div", { class: "frow" + (low ? " low" : "") });
+  if (f.t === "num") {
+    const out = h("output", { class: has(d[f.k]) ? "" : "unset", "aria-live": "polite", text: fmtNum(d[f.k], f.step) });
+    const stepBy = dir => { const cur = has(d[f.k]) ? Number(d[f.k]) : 0; const nx = has(d[f.k]) ? Math.min(f.max, Math.max(f.min, +(cur + dir * f.step).toFixed(1))) : 0; d[f.k] = nx; touch(); out.textContent = fmtNum(nx, f.step); out.className = ""; row.classList.remove("low"); };
+    row.append(lbl, h("span", { class: "stepper", role: "group", "aria-labelledby": "lbl-" + f.k },
+      h("button", { type: "button", "aria-label": "Decrease " + f.label, onclick: () => stepBy(-1) }, "−"), out,
+      h("button", { type: "button", "aria-label": "Increase " + f.label, onclick: () => stepBy(1) }, "+")));
+  } else if (f.t === "seg") {
+    row.classList.add("stack");
+    row.append(lbl, h("div", { class: "seg", role: "group", "aria-labelledby": "lbl-" + f.k }, f.opts.map(o => h("button", { type: "button", "aria-pressed": d[f.k] === o ? "true" : "false", text: o.replace("DR-", ""),
+      onclick: () => { d[f.k] = d[f.k] === o ? null : o; touch(); redraw(); } }))));
+  } else if (f.t === "select") {
+    const opts = f.opts.slice(); if (d[f.k] && !opts.includes(d[f.k])) opts.unshift(d[f.k]);
+    row.append(h("label", { class: "fl", for: "f-" + f.k }, f.label, low ? h("em", { text: "Check this" }) : null),
+      h("select", { id: "f-" + f.k, style: "max-width:58vw", onchange: e => { d[f.k] = e.target.value || null; touch(); redraw(); } },
+        h("option", { value: "", text: "—" }), opts.map(o => h("option", { value: o, selected: d[f.k] === o || null, text: o }))));
+  } else if (f.t === "kelvin") {
+    row.append(h("label", { class: "fl", for: "f-kelvin" }, f.label, low ? h("em", { text: "Check this" }) : null),
+      h("input", { id: "f-kelvin", type: "number", inputmode: "numeric", min: 2500, max: 10000, step: 10, value: has(d.kelvin) ? d.kelvin : "", placeholder: "5200", style: "width:96px",
+        onchange: e => { const n = parseInt(e.target.value, 10); d.kelvin = isFinite(n) ? Math.min(10000, Math.max(2500, Math.round(n / 10) * 10)) : null; e.target.value = has(d.kelvin) ? d.kelvin : ""; touch(); } }));
+  } else {
+    row.append(h("label", { class: "fl", for: "f-" + f.k }, f.label, low ? h("em", { text: "Check this" }) : null),
+      h("input", { id: "f-" + f.k, type: "text", value: d[f.k] || "", placeholder: f.hint ? f.hint.replace(/^e\.g\.\s*/, "") : "", style: "width:min(200px,48vw)",
+        oninput: e => { d[f.k] = e.target.value.trim() || null; touch(); } }));
+  }
+  return row;
+}
+
+boot();
+})();
+</script>

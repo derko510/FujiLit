@@ -1,0 +1,61 @@
+/* FujiLit — context menus (U8). DESIGN.md 8.2: app-drawn, --cell, radius 8, rows 28px with
+   shortcut hints, 120ms at the pointer. */
+
+.fl-menu {
+  position: fixed;
+  z-index: 2147483100;
+  box-sizing: border-box;
+  min-width: 200px;
+  max-width: 280px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--cell);
+  color: var(--label);
+  box-shadow: var(--shadow-float), 0 0 0 1px var(--hairline);
+  font: 400 var(--text-body)/var(--lh-body) var(--font-ui);
+  user-select: none;
+  outline: none;
+}
+.fl-menu.is-in { animation: fl-menu-in var(--dur-fast) var(--spring); }
+@keyframes fl-menu-in { from { opacity: 0; transform: scale(.96); } }
+
+.fl-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px 0 12px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+.fl-menu-item:focus { outline: none; }
+.fl-menu-item.is-active, .fl-menu-item:focus-visible { background: var(--accent); color: var(--on-accent); }
+.fl-menu-item:disabled { opacity: .45; }
+.fl-menu-item.is-danger { color: var(--red-text); }
+.fl-menu-item.is-danger.is-active { background: var(--red-fill); color: var(--on-red, var(--white)); }
+.fl-menu-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fl-menu-kbd { flex: none; color: var(--label-3); font: 400 var(--text-caption)/var(--lh-caption) var(--font-ui); }
+.fl-menu-item.is-active .fl-menu-kbd { color: inherit; opacity: .8; }
+.fl-menu-sep { height: 1px; margin: 4px 8px; background: var(--hairline); }
+
+/* The element the menu is about: a quiet focus outline, no lift */
+.fl-menu-target { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* No browser image dragging or text callouts on app chrome (4.3) */
+[data-sim-id] img, a[href^="#/sim/"] img { -webkit-user-drag: none; -webkit-touch-callout: none; }
+
+@media (max-width: 719px) {
+  .fl-menu-item { height: 44px; font-size: var(--text-body); }
+  .fl-menu-kbd { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-menu.is-in { animation: fl-menu-fade var(--dur-fast) linear; }
+  @keyframes fl-menu-fade { from { opacity: 0; } }
+}
